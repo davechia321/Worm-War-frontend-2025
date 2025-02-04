@@ -1,8 +1,8 @@
 interface Card {
-    id: String,
-    owner: String,
-    name: String,
-    imgUrl?: String,
+    id: string,
+    owner: string,
+    name: string,
+    imgUrl?: string,
     isNFT?: boolean,
     level?: number,
     exp?: number,
@@ -11,7 +11,7 @@ interface Card {
 
 interface InitState {
     myCard: Card[],
-    currentCardId: String,
+    currentCardId: string,
     signature: null,
     battle: Battle,
 
@@ -23,9 +23,9 @@ interface InitState {
 }
 
 interface User {
-    nickName: String,
-    address: String,
-    gold: Number
+    nickName: string,
+    address: string,
+    gold: number
 }
 
 interface Battle {

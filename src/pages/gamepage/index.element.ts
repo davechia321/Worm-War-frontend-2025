@@ -573,15 +573,11 @@ export const ActionButton = styled.button<{ variant?: string }>`
         `;
       case 'retry-disabled':
         return `
-            background: linear-gradient(135deg, #8B7355, #A0522D);
-            color: rgba(255, 255, 255, 0.6);
+            background: linear-gradient(135deg, #ff4757, #ff6b81);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255,71,87,0.3);
             cursor: not-allowed;
             opacity: 0.7;
-
-            &:hover { 
-              transform: none;
-              box-shadow: none;
-            }
           `;
       case 'sell':
         return `
