@@ -68,6 +68,8 @@ const useLoading = () => {
         isEnemyLoading: stateRef.current.loading.isEnemyLoading,
         isSummonLoading: stateRef.current.loading.isSummonLoading,
 
+        summoning: stateRef.current.loading.summoning,
+
         // RecruitActiveTrue,
         // RecruitActiveFalse,
         RecruitAvailableTrue,

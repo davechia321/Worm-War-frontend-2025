@@ -249,10 +249,17 @@ const GamePage: React.FC = () => {
                                             )}
                                         </div>
                                     ) : (
-                                        <ActionButton variant="next" disabled={gameAction} onClick={nextRound}>
-                                            Next Round
-                                        </ActionButton>
+                                        battle?.enemyCard?.id === null ? (
+                                            <ActionButton variant="next-disabled">
+                                                Next Round
+                                            </ActionButton>
+                                        ) : (
+                                            <ActionButton variant="next" disabled={gameAction} onClick={nextRound}>
+                                                Next Round
+                                            </ActionButton>
+                                        )
                                     )
+
                                 )
                             )
                         )

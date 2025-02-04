@@ -575,9 +575,13 @@ export const ActionButton = styled.button<{ variant?: string }>`
         return `
             background: linear-gradient(135deg, #ff4757, #ff6b81);
             color: white;
-            box-shadow: 0 4px 15px rgba(255,71,87,0.3);
+            box-shadow: 0 4px 15px rgba(138, 55, 62, 0.3);
             cursor: not-allowed;
             opacity: 0.7;
+            &:hover { 
+              transform: none;
+              box-shadow: none;
+            }
           `;
       case 'sell':
         return `
@@ -631,8 +635,21 @@ export const ActionButton = styled.button<{ variant?: string }>`
             box-shadow: 0 6px 20px rgba(30,144,255,0.4);
           }
         `;
+      case 'next-disabled':
+        return `
+          background: linear-gradient(135deg, #1e90ff, #70a1ff);
+          color: white;
+          box-shadow: 0 4px 15px rgba(44, 77, 109, 0.3);
+          cursor: not-allowed;
+          opacity: 0.7;
+          &:hover { 
+            transform: none;
+            box-shadow: none;
+          }
+        `;
       default:
         return `
+
           background: linear-gradient(135deg, #f1f2f6, #dfe4ea);
           color: #2f3542;
           &:hover { 
@@ -768,7 +785,7 @@ export const FooterButtonDisabled = styled.button`
   border: 1px solid rgba(255, 255, 255, 0.2);
   color: white;
   font-weight: 600;
-  cursor: pointer;
+  cursor: not-allowed;
   transition: all 0.3s ease;
   margin-left: 1rem;
   text-transform: uppercase;

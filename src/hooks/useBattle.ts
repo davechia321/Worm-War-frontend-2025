@@ -7,7 +7,7 @@ import useLoading from "./useLoading";
 const useBattle = () => {
     const { state, update, updateWithFunction }: any = useGlobalContext();
     const { getCardImage } = useCards();
-    const { RecruitAvailableTrue, RecruitAvailableFalse } = useLoading();
+    const { RecruitAvailableTrue, RecruitAvailableFalse, SummonLoadingTrue, SummonLoadingFalse } = useLoading();
 
     const getInitBattle = async () => {
         // PageLoadingTrue();
@@ -38,11 +38,11 @@ const useBattle = () => {
             return;
         }
         RecruitAvailableTrue();
-        // SummonLoadingTrue();
+        SummonLoadingTrue();
         const result = await battleProvider.summonCard();
         if (result === null) return;
         const { battle, judgement }: any = result.data;
-        // SummonLoadingFalse();
+        SummonLoadingFalse();
         update({ battle: battle, judgement: judgement });
         if (!battle?.summonedCard?.imgUrl) {
             const { imgUrl, cardId } = await getCardImage(battle?.summonedCard?.name, battle?.summonedCard?.id);
@@ -141,6 +141,7 @@ const useBattle = () => {
     }
 
     const selectCard = async (cardId: string) => {
+        SummonLoadingTrue();
         const card = state.battle.myCards.find((card: any) => card.id == cardId);
         if (card.name === "Summon to recruit") {
             useNotificationStore.getState().showNotification("card not found", "success");
@@ -153,6 +154,7 @@ const useBattle = () => {
         const { judgement }: any = result.data;
         // BattleLoadingFalse();
         update({ judgement });
+        SummonLoadingFalse();
         if (judgement.battleResult == "false") {
             useNotificationStore.getState().showNotification("false", "error");
             const cardIndex = state.battle.myCards.findIndex((card: any) => card.id == cardId);
