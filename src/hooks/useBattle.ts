@@ -145,6 +145,17 @@ const useBattle = () => {
         const card = state.battle.myCards.find((card: any) => card.id == cardId);
         if (card.name === "Summon to recruit") {
             useNotificationStore.getState().showNotification("card not found", "success");
+            SummonLoadingFalse();
+            return;
+        }
+        if (state.battle.summonedCard && state.battle.summonedCard.name !== "") {
+            alert("summoned card is not null");
+            SummonLoadingFalse();
+            return;
+        }
+        if (!state.battle.enemyCard || state.battle.enemyCard.name === "") {
+            alert("enemy card is not exist");
+            SummonLoadingFalse();
             return;
         }
         update({ battle: { ...state.battle, summonedCard: card } });
