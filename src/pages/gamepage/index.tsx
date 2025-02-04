@@ -23,7 +23,7 @@ const GamePage: React.FC = () => {
     const { userInfo } = useUser();
     const [gameAction, setGameAction] = useState(false);
     const [recruitId, setRecruitId] = useState<any>(null);
-    const [summoning, setSummoning] = useState(false);
+    const { summoning }: any = useLoading();
 
     useEffect(() => {
         if (!battle) {
@@ -36,13 +36,11 @@ const GamePage: React.FC = () => {
     const summon = async () => {
         if (gameAction === true) return;
         else {
-            setSummoning(true);
             setGameAction(true);
-
             await summonCard();
-            setSummoning(false);
             setGameAction(false);
         }
+
     }
 
 
@@ -100,7 +98,6 @@ const GamePage: React.FC = () => {
         if (gameAction === true) return;
         else {
             setGameAction(true);
-            setSummoning(true);
             if (recruitId === null) {
                 await selectCard(myCardId);
             } else if (recruitId === "summonedCard") {
@@ -111,7 +108,6 @@ const GamePage: React.FC = () => {
                 await recruitEnemy(enemyCardId, myCardId);
             }
             setGameAction(false);
-            setSummoning(false);
             setRecruitId(null);
         }
     }
@@ -138,17 +134,17 @@ const GamePage: React.FC = () => {
                         {
                             judgement?.battleResult !== null && judgement?.battleResult === "true" && (
                                 <h2 style={{
-                                display: "flex",
-                                position: "absolute",
-                                color: "rgba(255, 0, 0, 0.7)",
-                                fontSize: "112px",
-                                zIndex: 20,
-                                inset: 0,
-                                alignItems: "center",
+                                    display: "flex",
+                                    position: "absolute",
+                                    color: "rgba(255, 0, 0, 0.7)",
+                                    fontSize: "112px",
+                                    zIndex: 20,
+                                    inset: 0,
+                                    alignItems: "center",
 
-                                justifyContent: "center",
-                                margin: 0,
-                                userSelect: "none",
+                                    justifyContent: "center",
+                                    margin: 0,
+                                    userSelect: "none",
                                 }}>
                                     X
                                 </h2>
@@ -174,8 +170,8 @@ const GamePage: React.FC = () => {
                                     right: "70px",
                                     color: "red",
 
-                                fontSize: "160px",
-                                fontWeight: "bold"
+                                    fontSize: "160px",
+                                    fontWeight: "bold"
 
                                 }}>
                                     X
@@ -215,14 +211,21 @@ const GamePage: React.FC = () => {
                         judgement !== null && (
                             judgement.battleResult !== null && (
                                 judgement.battleResult === "false" ? (
-                                    <ActionButton variant="retry" disabled={gameAction} onClick={tryAgain}>
-                                        Try Again
-                                    </ActionButton>
+                                    battle?.summonedCard?.imgUrl === null ? (
+                                        <ActionButton variant="retry-disabled">
+                                            Try Again
+                                        </ActionButton>
+                                    ) : (
+                                        <ActionButton variant="retry" onClick={tryAgain}>
+                                            Try Again
+                                        </ActionButton>
+                                    )
+
                                 ) : (
                                     isRecruitAvailable ? (
                                         <div className='new-card-button'>
                                             {battle?.summonedCard?.imgUrl === null ? (
-                                                <ActionButton variant="sell-disabled" disabled>
+                                                <ActionButton variant="sell-disabled">
                                                     Sell
                                                 </ActionButton>
                                             ) : (
@@ -231,7 +234,7 @@ const GamePage: React.FC = () => {
                                                 </ActionButton>
                                             )}
                                             {battle?.summonedCard?.imgUrl === null ? (
-                                                <ActionButton variant="recruit-disabled" disabled>
+                                                <ActionButton variant="recruit-disabled">
                                                     Recruit
                                                 </ActionButton>
                                             ) : (
@@ -300,7 +303,7 @@ const GamePage: React.FC = () => {
                                 <FooterButtonDisabled disabled>You need more gold than {enemyPrice}</FooterButtonDisabled>
                             ) : (
                                 gameAction ? (
-                                    <FooterButtonDisabled>Recruit Enemy ({ enemyPrice })</FooterButtonDisabled>
+                                    <FooterButtonDisabled>Recruit Enemy ({enemyPrice})</FooterButtonDisabled>
                                 ) : (
                                     <FooterButton
                                         onClick={() => {

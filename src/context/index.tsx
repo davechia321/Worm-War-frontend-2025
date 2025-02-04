@@ -12,6 +12,7 @@ const INIT_STATE = {
 
     loading: {
         isPageLoading : false,
+        summoning: false,
         // isRecruitAvailable: false,
         // isRecruitActive: false,
 

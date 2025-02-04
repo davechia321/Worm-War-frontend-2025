@@ -1,8 +1,12 @@
 interface Card {
     id: String,
-    owner?: String,
+    owner: String,
     name: String,
-    image?: String,
+    imgUrl?: String,
+    isNFT?: boolean,
+    level?: number,
+    exp?: number,
+    energy?: number,
 }
 
 interface InitState {

@@ -36,11 +36,11 @@ const useLoading = () => {
     }
 
     const SummonLoadingTrue = () => {
-        updateWithFunction((prevState: any) => ({ ...prevState, loading: { ...prevState.loading, isSummonLoading: true } }));
+        updateWithFunction((prevState: any) => ({ ...prevState, loading: { ...prevState.loading, summoning: true } }));
     }
 
     const SummonLoadingFalse = () => {
-        updateWithFunction((prevState: any) => ({ ...prevState, loading: { ...prevState.loading, isSummonLoading: false } }));
+        updateWithFunction((prevState: any) => ({ ...prevState, loading: { ...prevState.loading, summoning: false } }));
     }
 
     // const RecruitActiveTrue = () => {

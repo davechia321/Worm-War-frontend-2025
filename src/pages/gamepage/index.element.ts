@@ -520,7 +520,7 @@ export const ButtonSection = styled.div`
   }
 `;
 
-export const ActionButton = styled.button<{ variant?: string, disabled?: boolean }>`
+export const ActionButton = styled.button<{ variant?: string }>`
   padding: 1rem 2rem;
   
   @media (max-width: 768px) {
@@ -571,6 +571,18 @@ export const ActionButton = styled.button<{ variant?: string, disabled?: boolean
             box-shadow: 0 6px 20px rgba(255,71,87,0.4);
           }
         `;
+      case 'retry-disabled':
+        return `
+            background: linear-gradient(135deg, #8B7355, #A0522D);
+            color: rgba(255, 255, 255, 0.6);
+            cursor: not-allowed;
+            opacity: 0.7;
+
+            &:hover { 
+              transform: none;
+              box-shadow: none;
+            }
+          `;
       case 'sell':
         return `
           background: linear-gradient(135deg, #ffa502, #ffb731);
