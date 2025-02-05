@@ -10,6 +10,7 @@ const cardProvider = {
     },
 
     getCardImage: async (cardName: string, cardId: string) => {
+        console.log(cardName, cardId);
         const response = await axios.get(`${serverUrl}/card/img/${cardName}/${cardId}`);
         if(response.data.message == "Request failed with status code 429" || response.data.status == "failed"){
             useNotificationStore.getState().showNotification("image creater failed", "error");

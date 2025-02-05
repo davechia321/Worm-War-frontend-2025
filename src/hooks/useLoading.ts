@@ -57,6 +57,7 @@ const useLoading = () => {
 
     const RecruitAvailableFalse = () => {
         updateWithFunction((prevState: any) => ({ ...prevState, loading: { ...prevState.loading, isRecruitAvailable: false } }));
+        // update({ loading: { ...state.loading, isRecruitAvailable: false } });
     }
 
     return {

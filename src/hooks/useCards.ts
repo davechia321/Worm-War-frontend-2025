@@ -10,6 +10,7 @@ const useCards = () => {
     }
 
     const getCardImage = async (cardName: string, cardId: string) => {
+        console.log("getCardImage", cardName, cardId);
         const cardImage = await cardProvider.getCardImage(cardName, cardId);
         return cardImage;
     }

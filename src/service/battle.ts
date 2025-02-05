@@ -35,9 +35,11 @@ const battleProvider = {
     },
 
     summonCard: async () => {
+        console.log("summonCard in frontend service");
         await userProvider.setSignature();
         const response = await axios.post(`${serverUrl}/battle/summon`)
         if(response.data) {
+
             if (response.data.status === "failed") {
                 useNotificationStore.getState().showNotification(response.data.message, 'error');
                 return null;
@@ -50,6 +52,7 @@ const battleProvider = {
     },
 
     selectCard: async (cardId: string) => {
+        console.log("selectCard in frontend service");
         await userProvider.setSignature();
         const params = { cardId }
         const response = await axios.post(`${serverUrl}/battle/select`, params)
@@ -66,6 +69,7 @@ const battleProvider = {
     },
 
     recruitCard: async (summonedCardId: string, replaceCardId: string) => {
+        console.log("recruitCard in frontend service");
         await userProvider.setSignature();
         const params = { summonedCardId, replaceCardId }
         const response = await axios.post(`${serverUrl}/battle/recruit`, params)
@@ -82,6 +86,7 @@ const battleProvider = {
     },
 
     recruitEnemyCard: async (enemyCardId: string, cardId: string) => {
+        console.log("recruitEnemyCard in frontend service");
         await userProvider.setSignature();
         const params = { enemyCardId, cardId }
         const response = await axios.post(`${serverUrl}/battle/recruit/enemy`, params)
@@ -98,6 +103,7 @@ const battleProvider = {
     },
 
     sellCard: async (cardId: string) => {
+        console.log("sellCard in frontend service");
         await userProvider.setSignature();
         const params = { cardId }
         const response = await axios.post(`${serverUrl}/battle/sell`, params)

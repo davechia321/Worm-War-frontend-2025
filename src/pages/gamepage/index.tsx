@@ -5,6 +5,7 @@ import useBattle from "../../hooks/useBattle";
 import questionMark from "../../assets/images/question-mark.webp";
 import useLoading from "../../hooks/useLoading";
 import useUser from "../../hooks/useUser";
+import useContract from "../../hooks/useContract";
 
 const GamePage: React.FC = () => {
 
@@ -17,13 +18,17 @@ const GamePage: React.FC = () => {
         nextRoundBattle,
         sellCard,
         recruitEnemyCard,
-        selectCard
+        selectCard,
+        enemyImgUrl,
+        summonedImgUrl
     }: any = useBattle();
     const { isRecruitAvailable } = useLoading();
     const { userInfo } = useUser();
     const [gameAction, setGameAction] = useState(false);
     const [recruitId, setRecruitId] = useState<any>(null);
     const { summoning }: any = useLoading();
+    const { makeToNFTCard }: any = useContract();
+
 
     useEffect(() => {
         if (!battle) {
@@ -35,81 +40,81 @@ const GamePage: React.FC = () => {
 
     const summon = async () => {
         if (gameAction === true) return;
-        else {
-            setGameAction(true);
-            await summonCard();
-            setGameAction(false);
-        }
+        // else {
+        setGameAction(true);
+        await summonCard();
+        setGameAction(false);
+        // }
 
     }
 
 
     const recruit = async (summonedCardId: string, replaceCardId: string) => {
         if (gameAction === true) return;
-        else {
-            setGameAction(true);
-            await recruitCard(summonedCardId, replaceCardId);
-            setGameAction(false);
-            setRecruitId(null);
-        }
+        // else {
+        setGameAction(true);
+        await recruitCard(summonedCardId, replaceCardId);
+        setGameAction(false);
+        setRecruitId(null);
+        // }
     }
 
     const sell = async () => {
         if (gameAction === true) return;
-        else {
-            setGameAction(true);
-            if (battle?.summonedCard?.id) {
-                await sellCard(battle?.summonedCard?.id);
-            }
-            setGameAction(false);
-        }
+        setGameAction(true);
+        await sellCard(battle?.summonedCard?.id);
+        setGameAction(false);
+        console.log(isRecruitAvailable, gameAction);
     }
+
 
     const recruitEnemy = async (enemyCardId: string, replaceCardId: string) => {
         if (gameAction === true) return;
-        else {
-            setGameAction(true);
-            await recruitEnemyCard(enemyCardId, replaceCardId);
-            setGameAction(false);
-            setRecruitId(null);
-        }
+        // else {
+        setGameAction(true);
+        await recruitEnemyCard(enemyCardId, replaceCardId);
+        setGameAction(false);
+        setRecruitId(null);
+        // }
     }
 
     const nextRound = async () => {
         if (gameAction === true) return;
-        else {
-            setGameAction(true);
-            await nextRoundBattle();
-            setGameAction(false);
-        }
+        // else {
+        setGameAction(true);
+        await nextRoundBattle();
+        setGameAction(false);
+        console.log("nextRound", battle);
+        // }
     }
 
 
     const tryAgain = async () => {
         if (gameAction === true) return;
-        else {
-            setGameAction(true);
-            await tryAgainBattle();
-            setGameAction(false);
-        }
+        // else {
+        setGameAction(true);
+        await tryAgainBattle();
+        setGameAction(false);
+        console.log("tryAgain", battle);
+        // }
     }
 
     const select = async (myCardId: string) => {
         if (gameAction === true) return;
-        else {
-            setGameAction(true);
-            if (recruitId === null) {
-                await selectCard(myCardId);
-            } else if (recruitId === "summonedCard") {
-                const summonedCardId: string = battle?.summonedCard?.id;
-                await recruit(summonedCardId, myCardId);
-            } else if (recruitId === "enemyCard") {
-                const enemyCardId: string = battle?.enemyCard?.id;
-                await recruitEnemy(enemyCardId, myCardId);
-            }
-            setGameAction(false);
-            setRecruitId(null);
+        // else {
+        setGameAction(true);
+        if (recruitId === null) {
+            await selectCard(myCardId);
+        } else if (recruitId === "summonedCard") {
+            const summonedCardId: string = battle?.summonedCard?.id;
+            await recruit(summonedCardId, myCardId);
+        } else if (recruitId === "enemyCard") {
+            const enemyCardId: string = battle?.enemyCard?.id;
+            await recruitEnemy(enemyCardId, myCardId);
         }
+        setGameAction(false);
+        setRecruitId(null);
+        // }
     }
 
     const Price = Math.floor(battle?.level / 5) * 10 + 10;
@@ -151,12 +156,13 @@ const GamePage: React.FC = () => {
                             )
                         }
                         <EnemyCardImage
-                            src={battle?.enemyCard?.imgUrl || questionMark}
+                            src={enemyImgUrl || questionMark}
                             alt={"enemy-card"}
-                            isQuestionMark={!battle?.enemyCard?.imgUrl}
+                            isQuestionMark={!enemyImgUrl}
                             isEnemyCard={true}
                             loser={judgement?.battleResult !== null ? (judgement?.battleResult === "false" ? false : true) : false}
                         />
+
                     </BattleCard1>
 
                     <BattleCard2 summoning={summoning}>
@@ -180,10 +186,11 @@ const GamePage: React.FC = () => {
                         }
                         <SummonedCardImage
 
-                            src={battle?.summonedCard?.imgUrl || questionMark}
+                            src={summonedImgUrl || questionMark}
                             alt={"my-card"}
-                            isQuestionMark={!battle?.summonedCard?.imgUrl}
+                            isQuestionMark={!summonedImgUrl}
                             loser={judgement?.battleResult !== null ? (judgement?.battleResult === "false" ? true : false) : false}
+
                         />
                     </BattleCard2>
 
@@ -209,12 +216,14 @@ const GamePage: React.FC = () => {
                 <ButtonSection>
                     {
                         judgement !== null && (
-                            judgement.battleResult !== null && (
+                            judgement.battleResult !== null ? (
                                 judgement.battleResult === "false" ? (
-                                    battle?.summonedCard?.imgUrl === null ? (
+                                    !summonedImgUrl ? (
                                         <ActionButton variant="retry-disabled">
                                             Try Again
                                         </ActionButton>
+
+
                                     ) : (
                                         <ActionButton variant="retry" onClick={tryAgain}>
                                             Try Again
@@ -222,20 +231,23 @@ const GamePage: React.FC = () => {
                                     )
 
                                 ) : (
-                                    isRecruitAvailable ? (
+                                    !!isRecruitAvailable ? (
                                         <div className='new-card-button'>
-                                            {battle?.summonedCard?.imgUrl === null ? (
+                                            {!summonedImgUrl ? (
                                                 <ActionButton variant="sell-disabled">
                                                     Sell
                                                 </ActionButton>
+
                                             ) : (
                                                 <ActionButton variant="sell" onClick={sell}>
                                                     Sell
                                                 </ActionButton>
                                             )}
-                                            {battle?.summonedCard?.imgUrl === null ? (
+                                            {!summonedImgUrl ? (
                                                 <ActionButton variant="recruit-disabled">
                                                     Recruit
+
+
                                                 </ActionButton>
                                             ) : (
                                                 <ActionButton
@@ -249,9 +261,10 @@ const GamePage: React.FC = () => {
                                             )}
                                         </div>
                                     ) : (
-                                        battle?.enemyCard?.id === null ? (
+                                        battle.enemyCard === null ? (
                                             <ActionButton variant="next-disabled">
                                                 Next Round
+
                                             </ActionButton>
                                         ) : (
                                             <ActionButton variant="next" disabled={gameAction} onClick={nextRound}>
@@ -261,10 +274,18 @@ const GamePage: React.FC = () => {
                                     )
 
                                 )
+                            ) : (
+                                !!isRecruitAvailable && (
+                                    <ActionButton variant="next" disabled={gameAction} onClick={nextRound}>
+                                        Next Round
+                                    </ActionButton>
+                                )
+
                             )
                         )
                     }
                 </ButtonSection>
+
             </BattleSection>
 
 
@@ -291,13 +312,21 @@ const GamePage: React.FC = () => {
                             ))
                         }
                     </CardList>
+                    <div onClick={() => {
+                        makeToNFTCard(battle?.enemyCard);
+                    }}>
+                        NFTCard
+                    </div>
 
+                    <div style={{ color: "white" }}>{isRecruitAvailable}</div>
                     <div>
+
+
                         {
                             userInfo && userInfo?.gold < Price ? (
                                 <FooterButtonDisabled disabled>You need more gold than {Price}</FooterButtonDisabled>
                             ) : (
-                                gameAction ? (
+                                gameAction || !!judgement.battleResult ? (
                                     <FooterButtonDisabled>Summon ({Price})</FooterButtonDisabled>
                                 ) : (
                                     <FooterButton onClick={summon}>Summon ({Price})</FooterButton>
@@ -309,7 +338,7 @@ const GamePage: React.FC = () => {
                             userInfo && userInfo?.gold < enemyPrice ? (
                                 <FooterButtonDisabled disabled>You need more gold than {enemyPrice}</FooterButtonDisabled>
                             ) : (
-                                gameAction ? (
+                                gameAction || !!judgement.battleResult ? (
                                     <FooterButtonDisabled>Recruit Enemy ({enemyPrice})</FooterButtonDisabled>
                                 ) : (
                                     <FooterButton

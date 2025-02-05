@@ -4,19 +4,24 @@ import { provider } from "../blockchain";
 import NFTCardABIS from "../blockchain/abis/NFTCard.json";
 import { ethers } from "ethers";
 import { useEthersSigner } from "../utils/getSigner";
+import { useAccount } from "wagmi";
 
 
 
 const useNFTcard = () => {
     const signer = useEthersSigner();
+    const address = useAccount()
     const contract = new ethers.Contract(config.NFTCardContractAddress, NFTCardABIS.abi, provider);
-
+    // console.log(contract);
+    // console.log(signer);
+    // console.log(address.address);
 
     const makeToNFTCard = async (card: Card) => {
         const { id, owner, name, imgUrl, level, exp, energy } = card;
+        console.log(card);
         const mintCard = {
             id : id,
-            owner : owner,
+            owner : address.address,
             name : name,
             imgUrl : imgUrl,
             isNFT : true,
