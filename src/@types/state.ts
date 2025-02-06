@@ -2,7 +2,7 @@ interface Card {
     id: string,
     owner: string,
     name: string,
-    imgUrl?: string,
+    imgUrl: string,
     isNFT?: boolean,
     level?: number,
     exp?: number,

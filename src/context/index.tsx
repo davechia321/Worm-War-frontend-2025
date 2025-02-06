@@ -9,20 +9,13 @@ const useGlobalContext = () => {
 const INIT_STATE = {
 
     battle: null,
-
-    enemyImgUrl: null,
-    summonedImgUrl: null,
-
+    nftCards: [],
+    
     gameAction: false,
     
     loading: {
         isPageLoading : false,
         summoning: false,
-        // isRecruitAvailable: false,
-        // isRecruitActive: false,
-
-
-        // isApproaching: false,
     },
 
     judgement: {

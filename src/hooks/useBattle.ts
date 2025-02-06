@@ -5,27 +5,23 @@ import useCards from "./useCards";
 import useLoading from "./useLoading";
 
 const useBattle = () => {
-    const { state, update, updateWithFunction }: any = useGlobalContext();
+    const { state, update }: any = useGlobalContext();
     const { getCardImage } = useCards();
     const { RecruitAvailableTrue, RecruitAvailableFalse, SummonLoadingTrue, SummonLoadingFalse } = useLoading();
 
     const getInitBattle = async () => {
-        // PageLoadingTrue();
-        // EnemyLoadingTrue();
         const result = await battleProvider.getInitBattle();
         if (result === null) return;
         const _battle = result.data;
         update({ battle: _battle });
-        // PageLoadingFalse();
 
-        if (!_battle.enemyCard.imgUrl) {
-            const { imgUrl, cardId } = await getCardImage(_battle.enemyCard.name, _battle.enemyCard.id);
-            if (_battle.enemyCard.id == cardId) {
-                _battle.enemyCard.imgUrl = imgUrl;
-                update({ battle: { ..._battle, enemyCard: { ..._battle.enemyCard, imgUrl: imgUrl } } });
-            }
-        }
-        // EnemyLoadingFalse();
+        // after get init battle, added imgUrl
+        if (!!_battle.enemyCard.imgUrl) return;
+
+        const { imgUrl, cardId } = await getCardImage(_battle.enemyCard.name, _battle.enemyCard.id);
+
+        if (_battle.enemyCard.id !== cardId) return;
+        update({ battle: { ..._battle, enemyCard: { ..._battle.enemyCard, imgUrl: imgUrl } } });
     }
 
     const summonCard = async () => {
@@ -45,20 +41,12 @@ const useBattle = () => {
         update({ battle: battle, judgement: judgement });
 
         RecruitAvailableTrue();
-        
-        if (!battle?.summonedCard?.imgUrl) {
-            const { imgUrl, cardId } = await getCardImage(battle?.summonedCard?.name, battle?.summonedCard?.id);
-            if (battle?.summonedCard&&battle?.summonedCard?.id == cardId) {
-                battle.summonedCard.imgUrl = imgUrl;
-                update({ battle: { ...state.battle, summonedCard: { ...battle.summonedCard, imgUrl: imgUrl } } });
-            }
+        // after summon card, added imgUrl
+        if (!!battle?.summonedCard?.imgUrl) return;
 
-            let index = battle.myCards.findIndex((card: any) => card.id == cardId);
-            if (index > -1) {
-                battle.myCards[index].imgUrl = imgUrl;
-                update({ battle: { ...state.battle, myCards: battle.myCards } });
-            }
-        }
+        const { imgUrl, cardId } = await getCardImage(battle?.summonedCard?.name, battle?.summonedCard?.id);
+        if (battle?.summonedCard && battle?.summonedCard?.id !== cardId) return;
+        update({ battle: { ...state.battle, summonedCard: { ...battle.summonedCard, imgUrl: imgUrl } } });
     }
 
     const recruitCard = async (summonedCardId: string, replaceCardId: string) => {
@@ -68,7 +56,7 @@ const useBattle = () => {
         const replaceCardIndex = state.battle.myCards.findIndex((card: any) => card.id == replaceCardId);
         const _battle = state.battle;
         _battle.myCards[replaceCardIndex] = summonedCard;
-        updateWithFunction((prevState: any) => ({ ...prevState, battle: { ...prevState.battle, myCards: _battle.myCards } }));
+        update({ battle: { ...state.battle, myCards: _battle.myCards } });
         RecruitAvailableFalse();
     }
 
@@ -76,7 +64,6 @@ const useBattle = () => {
         await _getBattle();
         RecruitAvailableFalse();
     }
-
 
     const nextRoundBattle = async () => {
         await _getBattle();
@@ -86,7 +73,7 @@ const useBattle = () => {
     const sellCard = async (cardId: string) => {
         RecruitAvailableFalse();
         await battleProvider.sellCard(cardId);
-        update({ battle : { ...state.battle, summonedCard : null } });
+        update({ battle: { ...state.battle, summonedCard: null } });
     }
 
     const recruitEnemyCard = async (enemyCardId: string, cardId: string) => {
@@ -94,7 +81,7 @@ const useBattle = () => {
         const replaceCardIndex = state.battle.myCards.findIndex((card: any) => card.id == cardId);
         const _battle = state.battle;
         _battle.myCards[replaceCardIndex] = enemyCard;
-        updateWithFunction((prevState: any) => ({ ...prevState, battle: { ...prevState.battle, myCards: _battle.myCards } }));
+        update({ battle: { ...state.battle, myCards: _battle.myCards } });
         await battleProvider.recruitEnemyCard(enemyCardId, cardId);
         RecruitAvailableTrue();
     }
@@ -117,26 +104,30 @@ const useBattle = () => {
             SummonLoadingFalse();
             return;
         }
+
         update({ battle: { ...state.battle, summonedCard: card } });
-        // BattleLoadingTrue();
+        
         const result = await battleProvider.selectCard(cardId);
         if (result === null) return;
         const { judgement }: any = result.data;
-        // BattleLoadingFalse();
         update({ judgement });
+
         SummonLoadingFalse();
-        if (judgement.battleResult == "false") {
-            useNotificationStore.getState().showNotification("false", "error");
-            const cardIndex = state.battle.myCards.findIndex((card: any) => card.id == cardId);
-            const _battle = state.battle;
-            _battle.myCards[cardIndex] = {
-                id: (cardIndex + 1).toString(),
-                name: "Summon to recruit",
-                imgUrl: null
-            };
-            update({ battle: { ...state.battle, myCards: _battle.myCards, summonedCard: card } });
-        }
+
+        if (judgement.battleResult == "true") return;
+
+        useNotificationStore.getState().showNotification("false", "error");
+        const cardIndex = state.battle.myCards.findIndex((card: any) => card.id == cardId);
+        const _battle = state.battle;
+        _battle.myCards[cardIndex] = {
+            id: (cardIndex + 1).toString(),
+            name: "Summon to recruit",
+            imgUrl: null
+        };
+
+        update({ battle: { ...state.battle, myCards: _battle.myCards, summonedCard: card } });
     }
+
 
     const _getBattle = async () => {
         const result = await battleProvider.getBattle();
@@ -145,16 +136,16 @@ const useBattle = () => {
         update({ battle: battle, judgement: { ...state.judgement, battleResult: null, reason: null } });
 
         RecruitAvailableFalse();
-        
-        if (battle?.enemyCard&&!battle?.enemyCard?.imgUrl) {
+
+        if (battle?.enemyCard && !battle?.enemyCard?.imgUrl) {
             const { imgUrl, cardId } = await getCardImage(battle.enemyCard.name, battle.enemyCard.id);
             if (battle.enemyCard.id == cardId) {
                 battle.enemyCard.imgUrl = imgUrl;
                 update({ battle: { ...battle, enemyCard: { ...battle.enemyCard, imgUrl: imgUrl } } });
             }
         }
-        
-        if (battle?.summonedCard&&!battle?.summonedCard?.imgUrl) {
+
+        if (battle?.summonedCard && !battle?.summonedCard?.imgUrl) {
             const { imgUrl, cardId } = await getCardImage(battle.summonedCard.name, battle.summonedCard.id);
             if (battle.summonedCard.id == cardId) {
                 battle.summonedCard.imgUrl = imgUrl;
@@ -164,14 +155,13 @@ const useBattle = () => {
     }
 
     const _addImgUrl = async () => {
-        
+
     }
 
 
 
     return {
         battle: state.battle,
-
         judgement: state.judgement,
         approaching: state.approaching,
 
