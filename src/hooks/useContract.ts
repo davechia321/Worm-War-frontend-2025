@@ -22,6 +22,8 @@ const useNFTcard = () => {
 
     const makeNFTCard = async (cardId: string) => {
         // const card = await getCard(cardId);
+
+        console.log(cardId);
         const index = state.battle.myCards.findIndex((card: any) => card.id == cardId);
         if (index === -1) {
             return;
@@ -31,35 +33,36 @@ const useNFTcard = () => {
             return;
         }
 
-        const { id, owner, name, imgUrl, level, exp, energy } = card;
-        console.log(card);
-
-        const mintCard = {
-            id: id,
-            owner: owner,
-            name: name,
-            imgUrl: imgUrl,
-            isNFT: true,
-            level: level,
-            exp: exp,
-            energy: energy,
-        }
-
-        const tx = await contract.connect(signer).mintCard(mintCard.id, mintCard.owner, mintCard.name, mintCard.imgUrl, mintCard.isNFT, mintCard.level, mintCard.exp, mintCard.energy);
-        const receipt = await tx.wait();
-        console.log(receipt);
-
-        const result = await contractProvider.makeNFTCard(cardId);
+        const result  = await contractProvider.getSignature(cardId);
         if (!result) {
             return;
         }
-        if (result.status === "failed") {
-            alert(result.message);
+
+        const signature = result.data;
+        console.log(signature, signature.length);
+        console.log(card.name);
+        
+
+
+        console.log(contract);
+        const tx = await contract.connect(signer).mintCard(card.id, card.name, signature);
+        const receipt = await tx.wait();
+        console.log(receipt);
+
+        const battle = await contractProvider.makeNFTCard(cardId);
+        if (!battle) {
             return;
         }
 
-        const _battle = result.data;
+        if (battle.status === "failed") {
+            alert(battle.message);
+            return;
+        }
+
+
+        const _battle = battle.data;
         update({ battle : _battle})
+
     }
 
     const getNFTCards = async () => {
