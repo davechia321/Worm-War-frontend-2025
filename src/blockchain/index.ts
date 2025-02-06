@@ -1,5 +1,5 @@
 import { ethers } from "ethers";
-import { Provider, setMulticallAddress } from "ethers-multicall";
+// import { Provider, setMulticallAddress } from "ethers-multicall";
 
 import addresses from "./abis/addresses.json";
 import NFTCard from "./abis/NFTCard.json";

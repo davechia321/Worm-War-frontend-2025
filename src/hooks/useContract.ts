@@ -37,9 +37,10 @@ const useNFTcard = () => {
         if (!result) {
             return;
         }
+        console.log(result);
 
         const signature = result.data;
-        console.log(signature, signature.length);
+        console.log(signature, typeof signature, signature.length);
         console.log(card.name);
         
 
