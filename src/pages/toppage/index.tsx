@@ -1,7 +1,7 @@
-import React, { useState, useRef, useCallback } from 'react';
+import React, { useState, useRef, useCallback, useEffect } from 'react';
 import NFTCard from '../../components/NFTCard';
 import NFTModal from '../../components/NFTModal';
-import cardImage from '../../assets/backgrounds/bg1.jpg';
+import cardImage from '../../assets/backgrounds/question-mark.webp';
 
 import {
   TopPageWrapper,
@@ -13,12 +13,14 @@ import { useNavigate } from 'react-router-dom';
 import useBattle from '../../hooks/useBattle';
 import useCards from '../../hooks/useCards';
 import useLoading from '../../hooks/useLoading';
+import useUser from '../../hooks/useUser';
 import PageLoading from '../../components/pageLoading';
 import { useGlobalContext } from '../../context';
 
 const TopPage: React.FC = () => {
   const navigate = useNavigate();
   const { state }: any = useGlobalContext();
+  const { isWalletConnected } = useUser();
   const { getInitBattle, battle } = useBattle();
   const { getCardImage } = useCards();
   const { isPageLoading, PageLoadingTrue, PageLoadingFalse } = useLoading();
@@ -98,11 +100,21 @@ const TopPage: React.FC = () => {
     }
   };
 
-  const handleCardClick = (nft: { image: string; title: string; description: string }) => {
-    setSelectedNft(nft);
+  const handleCardClick = (nft: any) => {
+    setSelectedNft({
+      image: nft?.imgUrl || cardImage,
+      title: nft?.name || "Unknown",
+      description: nft?.description || "Unknown"
+    });
   };
 
-  const quadNfts = [...nfts, ...nfts];
+  useEffect(() => {
+    if(localStorage.getItem("signature") && isWalletConnected) {
+      getInitBattle();
+    }
+  }, [isWalletConnected]);
+
+  // const quadNfts = [...nfts, ...nfts];
 
   if (isPageLoading) {
     return <PageLoading />
@@ -115,15 +127,23 @@ const TopPage: React.FC = () => {
         ref={gridRef}
         isPaused={!!selectedNft}
       >
-        {quadNfts.map((nft, index) => (
-          <NFTCard
-            key={`nft-${index}`}
-            image={nft.image}
-            title={nft.title}
-            description={nft.description}
-            onClick={() => handleCardClick(nft)}
-          />
-        ))}
+        {
+          localStorage.getItem("signature") && isWalletConnected ? (
+            battle?.myCards.map((nft: any, index: any) => (
+              <NFTCard
+                key={`nft-${index}`}
+                image={nft?.imgUrl || cardImage}
+                title={nft?.name || "Unknown"}
+                description={nft?.description || "Unknown"}
+                onClick={() => handleCardClick(nft)}
+              />
+            ))
+          ) : (
+            <div>
+              <p>Please connect your wallet to view your NFT collection.</p>
+            </div>
+          )
+        }
       </NFTCardGrid>
       <StartButton onClick={handleStart}>
         Get Started
