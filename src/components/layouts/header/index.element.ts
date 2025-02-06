@@ -303,7 +303,7 @@ export const NavLinkButton = styled.button`
   transition: all 0.3s ease;
   position: relative;
   background: rgba(13, 12, 34, 0.8);
-  border: 2px solid transparent;
+  border: 2px solid rgba(69, 104, 238, 0.2);
   text-transform: uppercase;
   letter-spacing: 2px;
   font-family: 'Orbitron', sans-serif;
@@ -313,7 +313,7 @@ export const NavLinkButton = styled.button`
   min-width: 200px;
   overflow: hidden;
   backdrop-filter: blur(4px);
-
+  cursor: pointer;
   &::before {
     content: '';
     position: absolute;
@@ -478,4 +478,10 @@ export const Overlay = styled.div<{ isOpen: boolean }>`
     z-index: 999;
     backdrop-filter: blur(8px);
   }
+`;
+
+export const Gold = styled.div`
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
 `;

@@ -50,6 +50,7 @@ const useUser = () => {
 
     const walletDisconnect = async () => {
         disconnect();
+        localStorage.removeItem("signature");
         update({ isWalletConnected: false })
     }
 

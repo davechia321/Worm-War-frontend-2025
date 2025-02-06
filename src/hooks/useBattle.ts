@@ -7,7 +7,7 @@ import useLoading from "./useLoading";
 const useBattle = () => {
     const { state, update }: any = useGlobalContext();
     const { getCardImage } = useCards();
-    const { RecruitAvailableTrue, RecruitAvailableFalse, SummonLoadingTrue, SummonLoadingFalse } = useLoading();
+    const { ActionLoadingTrue, ActionLoadingFalse, RecruitAvailableTrue, RecruitAvailableFalse, SummonLoadingTrue, SummonLoadingFalse } = useLoading();
 
     const getInitBattle = async () => {
         const result = await battleProvider.getInitBattle();
@@ -25,6 +25,7 @@ const useBattle = () => {
     }
 
     const summonCard = async () => {
+        ActionLoadingTrue();
         if (state.battle.summonedCard && state.battle.summonedCard.name !== "") {
             alert("summoned card is not null");
             return;
@@ -50,6 +51,10 @@ const useBattle = () => {
     }
 
     const recruitCard = async (summonedCardId: string, replaceCardId: string) => {
+        if (state.loading.isActionLoading === false) {
+            ActionLoadingTrue();
+        }
+        console.log(summonedCardId, replaceCardId);
         const result = await battleProvider.recruitCard(summonedCardId, replaceCardId);
         if (result === null) return;
         const summonedCard = state.battle.summonedCard;
@@ -61,22 +66,44 @@ const useBattle = () => {
     }
 
     const tryAgainBattle = async () => {
+        if (state.loading.isActionLoading === false) {
+            ActionLoadingTrue();
+        }
         await _getBattle();
+        console.log(state.loading);
+        // update({ loading: { ...state.loading, isActionLoading: false, summoning: false } });
+        ActionLoadingFalse();
         RecruitAvailableFalse();
+        console.log("state.loading changed", state.loading);
     }
 
     const nextRoundBattle = async () => {
+        if (state.loading.isActionLoading === false) {
+            ActionLoadingTrue();
+        }
         await _getBattle();
+        console.log(state.loading);
+        ActionLoadingFalse();
         RecruitAvailableFalse();
+        // update({ loading: { ...state.loading, isActionLoading: false, summoning: false } });
+        console.log("state.loading changed", state.loading);
     }
 
     const sellCard = async (cardId: string) => {
+        console.log(state.loading);
+        if (state.loading.isActionLoading === false) {
+            ActionLoadingTrue();
+        }
         RecruitAvailableFalse();
+        // update({ loading: { ...state.loading, isActionLoading: true, summoning: true } });
+        console.log("state.loading changed", state.loading);
+
         await battleProvider.sellCard(cardId);
         update({ battle: { ...state.battle, summonedCard: null } });
     }
 
     const recruitEnemyCard = async (enemyCardId: string, cardId: string) => {
+        ActionLoadingTrue();
         const enemyCard = state.battle.enemyCard;
         const replaceCardIndex = state.battle.myCards.findIndex((card: any) => card.id == cardId);
         const _battle = state.battle;
@@ -87,6 +114,7 @@ const useBattle = () => {
     }
 
     const selectCard = async (cardId: string) => {
+        ActionLoadingTrue();
         SummonLoadingTrue();
         // const card = state.battle.myCards.find((card: any) => card.id == cardId);
         const _myCards = state.battle.myCards;
@@ -140,6 +168,9 @@ const useBattle = () => {
 
 
     const _getBattle = async () => {
+        if (state.loading.isActionLoading === false) {
+            ActionLoadingTrue();
+        }
         const result = await battleProvider.getBattle();
         if (result.status === "failed") return;
         const battle = result.data;
@@ -162,6 +193,7 @@ const useBattle = () => {
                 update({ battle: { ...battle, summonedCard: { ...battle.summonedCard, imgUrl: imgUrl } } });
             }
         }
+        ActionLoadingFalse();
     }
 
     const _addImgUrl = async () => {

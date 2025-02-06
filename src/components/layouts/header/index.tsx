@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import {
   HeaderWrapper,
   Logo,
   Nav,
   Overlay,
   HamburgerButton,
-  NavLinkButton
+  NavLinkButton,
+  Gold
 } from './index.element';
 
 import { ConnectButton } from '@rainbow-me/rainbowkit';
@@ -20,6 +21,7 @@ const HeaderComponent: React.FC = () => {
   const { userInfo, login, getUserInfo, walletConnectState, walletDisconnect, isWalletConnected } = useUser();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const navigate = useNavigate();
 
 
   const toggleMenu = () => {
@@ -29,6 +31,17 @@ const HeaderComponent: React.FC = () => {
   const closeMenu = () => {
     setIsOpen(false);
   };
+
+  const disconnect = async () => {
+    await walletDisconnect();
+    navigate("/");
+  }
+
+  useEffect(() => {
+    if(!isWalletConnected) {
+      navigate("/");
+    }
+  }, [isWalletConnected]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -56,6 +69,7 @@ const HeaderComponent: React.FC = () => {
       if(!localStorage.getItem("signature")) {
 
         login();
+        navigate("/");
       } else {
         getUserInfo();
       }
@@ -85,9 +99,9 @@ const HeaderComponent: React.FC = () => {
         </HamburgerButton>
         <Nav isOpen={isOpen}>
 
-          <NavLinkButton>GOLD: {userInfo?.gold}</NavLinkButton>
+          <Gold>GOLD: {userInfo?.gold}</Gold>
           {isWalletConnected ? (
-            <button onClick={walletDisconnect}>Disconnect</button>
+            <NavLinkButton onClick={disconnect}>Disconnect</NavLinkButton>
           ) : (
             <ConnectButton />
           )}
