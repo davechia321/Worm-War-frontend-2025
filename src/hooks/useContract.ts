@@ -5,13 +5,13 @@ import NFTCardABIS from "../blockchain/abis/NFTCard.json";
 import { ethers } from "ethers";
 import { useEthersSigner } from "../utils/getSigner";
 import { useAccount } from "wagmi";
-import { GlobalContext } from "../context";
+import { useGlobalContext } from "../context";
 import { contractProvider } from "../service";
 
 
 
 const useNFTcard = () => {
-    const { state, update }: any = useContext(GlobalContext);
+    const { state, update }: any = useGlobalContext();
 
     const signer = useEthersSigner();
     const address = useAccount()

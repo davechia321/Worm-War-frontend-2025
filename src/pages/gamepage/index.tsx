@@ -22,7 +22,6 @@ const GamePage: React.FC = () => {
     }: any = useBattle();
     const { isRecruitAvailable } = useLoading();
     const { userInfo } = useUser();
-    const [gameAction, setGameAction] = useState(false);
     const [recruitId, setRecruitId] = useState<any>(null);
     const { summoning, isActionLoading, ActionLoadingTrue, ActionLoadingFalse }: any = useLoading();
     const { nftCards, makeNFTCard, getNFTCards }: any = useContract();
@@ -42,53 +41,34 @@ const GamePage: React.FC = () => {
     const summon = async () => {
 
         if (isActionLoading === true) return;
-        // setGameAction(true);
         await summonCard();
-        // setGameAction(false);
     }
 
     const recruit = async (summonedCardId: string, replaceCardId: string) => {
-        // if (isActionLoading === true) return;
-        // setGameAction(true);
         await recruitCard(summonedCardId, replaceCardId);
-        setGameAction(false);
-        // setRecruitId(null);
     }
 
     const sell = async () => {
-        // if (isActionLoading === true) return;
-        // setGameAction(true);
         if (!battle?.summonedCard?.id) return;
         await sellCard(battle?.summonedCard?.id);
-        // setGameAction(false);
 
     }
 
     const recruitEnemy = async (enemyCardId: string, replaceCardId: string) => {
         if (isActionLoading === true) return;
-        // setGameAction(true);
         await recruitEnemyCard(enemyCardId, replaceCardId);
-        // setGameAction(false);
         setRecruitId(null);
     }
 
     const nextRound = async () => {
-        // if (isActionLoading === true) return;
-        // setGameAction(true);
         await nextRoundBattle();
-        // setGameAction(false);
-
     }
 
     const tryAgain = async () => {
-        // if (isActionLoading === true) return;
-        // setGameAction(true);
         await tryAgainBattle();
-        // setGameAction(false);
     }
 
     const select = async (myCardId: string) => {
-        // setGameAction(true);
         if (recruitId === null) {
             if (isActionLoading === true) return;
             alert(recruitId);
@@ -102,18 +82,15 @@ const GamePage: React.FC = () => {
             const enemyCardId: string = battle?.enemyCard?.id;
             await recruitEnemy(enemyCardId, myCardId);
         }
-        // setGameAction(false);
         setRecruitId(null);
     }
 
     const makeToNFTCard = async (cardId: string) => {
         if (isActionLoading === true) return;
-        // setGameAction(true);
         ActionLoadingTrue();
         await makeNFTCard(cardId);
         await getNFTCards();
         ActionLoadingFalse();
-        // setGameAction(false);
         console.log(nftCards);
     }
 
