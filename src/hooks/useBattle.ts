@@ -88,7 +88,17 @@ const useBattle = () => {
 
     const selectCard = async (cardId: string) => {
         SummonLoadingTrue();
-        const card = state.battle.myCards.find((card: any) => card.id == cardId);
+        // const card = state.battle.myCards.find((card: any) => card.id == cardId);
+        const _myCards = state.battle.myCards;
+        const index = _myCards.findIndex((card: any) => card.id == cardId);
+        let card: any;
+
+        if (index === -1) {
+            card = state.nftCards.find((nft: any) => nft.id == cardId);
+        } else {
+            card = _myCards[index];
+        }
+
         if (card.name === "Summon to recruit") {
             useNotificationStore.getState().showNotification("card not found", "success");
             SummonLoadingFalse();
@@ -106,7 +116,7 @@ const useBattle = () => {
         }
 
         update({ battle: { ...state.battle, summonedCard: card } });
-        
+
         const result = await battleProvider.selectCard(cardId);
         if (result === null) return;
         const { judgement }: any = result.data;
