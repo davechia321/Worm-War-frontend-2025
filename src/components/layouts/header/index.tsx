@@ -17,9 +17,10 @@ import useBattle from '../../../hooks/useBattle';
 const HeaderComponent: React.FC = () => {
   const signer = useEthersSigner();
   const { battle } = useBattle();
-  const { userInfo, login, getUserInfo, walletConnect } = useUser();
+  const { userInfo, login, getUserInfo, walletConnectState, walletDisconnect, isWalletConnected } = useUser();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
 
   const toggleMenu = () => {
     setIsOpen(!isOpen);
@@ -50,9 +51,10 @@ const HeaderComponent: React.FC = () => {
   }, [isOpen]);
 
   useEffect(() => {
-    walletConnect();
+    walletConnectState();
     if(!!signer) {
       if(!localStorage.getItem("signature")) {
+
         login();
       } else {
         getUserInfo();
@@ -84,10 +86,16 @@ const HeaderComponent: React.FC = () => {
         <Nav isOpen={isOpen}>
 
           <NavLinkButton>GOLD: {userInfo?.gold}</NavLinkButton>
-          <ConnectButton />
+          {isWalletConnected ? (
+            <button onClick={walletDisconnect}>Disconnect</button>
+          ) : (
+            <ConnectButton />
+          )}
         </Nav>
+
         <Overlay isOpen={isOpen} onClick={closeMenu} />
       </HeaderWrapper>
+
     </>
   );
 };

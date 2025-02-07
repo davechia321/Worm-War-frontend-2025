@@ -4,10 +4,13 @@ import { useGlobalContext } from "../context"
 import { userProvider } from "../service"
 import { useEthersSigner } from "../utils/getSigner"
 import { config } from "../config";
+import { useDisconnect } from "wagmi";
+
 
 const useUser = () => {
     const { state, update }: any = useGlobalContext();
     const signer = useEthersSigner();
+    const { disconnect } = useDisconnect();
 
     const login = async () => {
         const message = "Hello, Welcome to the world!"
@@ -36,7 +39,7 @@ const useUser = () => {
         update({ userInfo: result.data })
     }
 
-    const walletConnect = async () => {
+    const walletConnectState = async () => {
         if(!!signer){
             update({ isWalletConnected: true })
         }
@@ -45,19 +48,27 @@ const useUser = () => {
         }
     }
 
+    const walletDisconnect = async () => {
+        disconnect();
+        update({ isWalletConnected: false })
+    }
+
+
+
 
 
 
     return {
         signature: state.signature,
-
+        isWalletConnected: state.isWalletConnected,
         userInfo: state.userInfo,
 
         login,
         getUserInfo,
         updateuserInfo,
         getInitUserInfo,
-        walletConnect
+        walletConnectState,
+        walletDisconnect
 
     }
 }
