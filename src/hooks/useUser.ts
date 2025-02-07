@@ -15,7 +15,6 @@ const useUser = () => {
         const signature: any = await signer?.signMessage(message)
 
         if (signature) {
-            update({ isWalletConnected: true })
             localStorage.setItem("signature", signature)
             const result = await userProvider.login(signature)
             update({ userInfo: result.data })
@@ -37,14 +36,29 @@ const useUser = () => {
         update({ userInfo: result.data })
     }
 
+    const walletConnect = async () => {
+        if(!!signer){
+            update({ isWalletConnected: true })
+        }
+        else{
+            update({ isWalletConnected: false })
+        }
+    }
+
+
+
+
     return {
         signature: state.signature,
+
         userInfo: state.userInfo,
 
         login,
         getUserInfo,
         updateuserInfo,
         getInitUserInfo,
+        walletConnect
+
     }
 }
 

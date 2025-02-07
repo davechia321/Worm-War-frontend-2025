@@ -17,7 +17,7 @@ import useBattle from '../../../hooks/useBattle';
 const HeaderComponent: React.FC = () => {
   const signer = useEthersSigner();
   const { battle } = useBattle();
-  const { userInfo,login, getUserInfo } = useUser();
+  const { userInfo, login, getUserInfo, walletConnect } = useUser();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -50,6 +50,7 @@ const HeaderComponent: React.FC = () => {
   }, [isOpen]);
 
   useEffect(() => {
+    walletConnect();
     if(!!signer) {
       if(!localStorage.getItem("signature")) {
         login();
