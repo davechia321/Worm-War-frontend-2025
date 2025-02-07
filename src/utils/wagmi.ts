@@ -11,6 +11,7 @@ import {
   optimism,
   polygon,
   sepolia,
+  holesky,
 } from 'wagmi/chains';
 
 export const config = getDefaultConfig({
@@ -24,6 +25,7 @@ export const config = getDefaultConfig({
     base,
     baseSepolia,
     arbitrumSepolia,
+    holesky,
     ...(process.env.REACT_APP_ENABLE_TESTNETS === 'true' ? [sepolia] : []),
   ],
 });

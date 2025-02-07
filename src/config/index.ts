@@ -1,7 +1,7 @@
 import addresses from "../blockchain/abis/addresses.json";
 
 const config = {
-    CHAIN_ID: 84532,
+    CHAIN_ID: 17000,
     NFTCardContractAddress: addresses.NFTCardContractAddress,
 }
 

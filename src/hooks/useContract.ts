@@ -42,10 +42,7 @@ const useNFTcard = () => {
         const signature = result.data;
         console.log(signature, typeof signature, signature.length);
         console.log(card.name);
-        
 
-
-        console.log(contract);
         const tx = await contract.connect(signer).mintCard(card.id, card.name, signature);
         const receipt = await tx.wait();
         console.log(receipt);

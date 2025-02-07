@@ -100,11 +100,11 @@ const HeaderComponent: React.FC = () => {
         <Nav isOpen={isOpen}>
 
           <Gold>GOLD: {userInfo?.gold}</Gold>
-          {isWalletConnected ? (
+          {/* {isWalletConnected ? (
             <NavLinkButton onClick={disconnect}>Disconnect</NavLinkButton>
-          ) : (
+          ) : ( */}
             <ConnectButton />
-          )}
+          {/* )} */}
         </Nav>
 
         <Overlay isOpen={isOpen} onClick={closeMenu} />
