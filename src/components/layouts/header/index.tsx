@@ -1,23 +1,21 @@
 import React, { useState, useEffect } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import {
   HeaderWrapper,
   Logo,
   Nav,
   Overlay,
   HamburgerButton,
-  NavLinkButton,
-  Gold
+  Gold,
+  NavLinkButton
 } from './index.element';
 
 import { ConnectButton } from '@rainbow-me/rainbowkit';
 import useUser from '../../../hooks/useUser';
 import { useEthersSigner } from '../../../utils/getSigner';
-import useBattle from '../../../hooks/useBattle';
 
 const HeaderComponent: React.FC = () => {
   const signer = useEthersSigner();
-  const { battle } = useBattle();
   const { userInfo, login, getUserInfo, walletConnectState, walletDisconnect, isWalletConnected } = useUser();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -36,12 +34,6 @@ const HeaderComponent: React.FC = () => {
     await walletDisconnect();
     navigate("/");
   }
-
-  useEffect(() => {
-    if(!isWalletConnected) {
-      navigate("/");
-    }
-  }, [isWalletConnected]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -65,23 +57,23 @@ const HeaderComponent: React.FC = () => {
 
   useEffect(() => {
     walletConnectState();
-    if(!!signer) {
-      if(!localStorage.getItem("signature")) {
-
+    if (!!signer) {
+      if (!localStorage.getItem("signature")) {
         login();
-        navigate("/");
       } else {
         getUserInfo();
       }
+    } else {
+      navigate("/");
     }
   }, [signer]);
 
   useEffect(() => {
-    if(userInfo?.gold) {
+    if (userInfo?.gold) {
       getUserInfo();
       console.log("userInfo?.gold", userInfo);
     }
-  }, [userInfo?.gold]);
+  }, []);
 
   return (
     <>
@@ -100,11 +92,11 @@ const HeaderComponent: React.FC = () => {
         <Nav isOpen={isOpen}>
 
           <Gold>GOLD: {userInfo?.gold}</Gold>
-          {/* {isWalletConnected ? (
+          {isWalletConnected ? (
             <NavLinkButton onClick={disconnect}>Disconnect</NavLinkButton>
-          ) : ( */}
+          ) : (
             <ConnectButton />
-          {/* )} */}
+          )}
         </Nav>
 
         <Overlay isOpen={isOpen} onClick={closeMenu} />

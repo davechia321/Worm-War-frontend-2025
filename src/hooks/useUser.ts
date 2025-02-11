@@ -5,6 +5,8 @@ import { userProvider } from "../service"
 import { useEthersSigner } from "../utils/getSigner"
 import { config } from "../config";
 import { useDisconnect } from "wagmi";
+import { toast } from "react-toastify";
+
 
 
 const useUser = () => {
@@ -13,37 +15,69 @@ const useUser = () => {
     const { disconnect } = useDisconnect();
 
     const login = async () => {
-        const message = "Hello, Welcome to the world!"
-        
-        const signature: any = await signer?.signMessage(message)
+        try {
+            const message = "Hello, Welcome to the world!"
+            const signature: any = await signer?.signMessage(message)
 
-        if (signature) {
+            if (!signature) {
+                throw new Error("You can't make signature");
+            }
             localStorage.setItem("signature", signature)
             const result = await userProvider.login(signature)
-            update({ userInfo: result.data })
+            update({ userInfo: result })
+
+        } catch (error: any) {
+            toast.error("Failed to login");
+            console.log(error.message);
         }
     }
+
+
+
 
     const getUserInfo = async () => {
-        const result = await userProvider.getUserInfo();
-        update({ userInfo: result.data })
+        try {
+            const result = await userProvider.getUserInfo();
+            update({ userInfo: result })
+        } catch (error: any) {
+            toast.error("Failed to get user info");
+            console.log(error.message);
+        }
+
     }
+
+
 
     const getInitUserInfo = async () => {
-        const result = await userProvider.getInitUserInfo();
-        update({ userInfo: result.data})
+        try {
+            const result = await userProvider.getInitUserInfo();
+            update({ userInfo: result })
+        } catch (error: any) {
+            toast.error("Failed to get init user info");
+            console.log(error.message);
+        }
+
     }
+
+
 
     const updateuserInfo = async (params: User) => {
-        const result = await userProvider.updateuserInfo(params);
-        update({ userInfo: result.data })
+        try {
+            const result = await userProvider.updateuserInfo(params);
+            update({ userInfo: result })
+        } catch (error: any) {
+            toast.error("Failed to update user info");
+            console.log(error.message);
+        }
     }
 
+
+
     const walletConnectState = async () => {
-        if(!!signer){
+        if (!!signer) {
             update({ isWalletConnected: true })
         }
-        else{
+        else {
             update({ isWalletConnected: false })
         }
     }

@@ -8,36 +8,37 @@ const contractProvider = {
 
     getNFTCards: async () => {
         await userProvider.setSignature();
-        const result = await axios.get(`${serverUrl}/contract/getNFTCards`);
-        if (result.data) {
-            if (result.data.status === "failed") {
-                useNotificationStore.getState().showNotification(result.data.message, 'error');
-                return null;
-            }
+        const response = await axios.get(`${serverUrl}/contract/getNFTCards`);
+        if(response.data.status === "failed") {
+            throw new Error(response.data.message);
         }
-        return result.data;
-    },
+        return response.data.data
+    },  
+
+
 
 
 
     makeNFTCard: async (cardId: string) => {
 
         await userProvider.setSignature();
-        const result = await axios.post(`${serverUrl}/contract/makeNFTCard`, { cardId });
-        if (result.data) {
-            if (result.data.status === "failed") {
-                useNotificationStore.getState().showNotification(result.data.message, 'error');
-                return null;
-            }
+        const response = await axios.post(`${serverUrl}/contract/makeNFTCard`, { cardId });
+        if(response.data.status === "failed") {
+            throw new Error(response.data.message);
         }
-        return result.data;
+        return response.data.data;
     },
 
-    getSignature: async (cardId: string) => {
+
+    getAdminSignature: async (cardId: string) => {
         await userProvider.setSignature();
-        const result = await axios.get(`${serverUrl}/contract/getSignature/${cardId}`);
-        return result.data;
+        const response = await axios.get(`${serverUrl}/contract/getSignature/${cardId}`);
+        if(response.data.status === "failed") {
+            throw new Error(response.data.message);
+        }
+        return response.data.data;
     }
+
 
 
 

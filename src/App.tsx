@@ -3,19 +3,21 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import '@rainbow-me/rainbowkit/styles.css'
 import { GlobalProvider } from './context';
 
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 import { useNotificationStore } from "./hooks/useNotification";
 
 import { GlobalStyle } from './styles/GlobalStyle';
 import { Notification } from './components/Notification';
 
 import TopPage from './pages/toppage';
+
 import GamePage from './pages/gamepage';
 import NotFound from './components/404page';
 import ErrorComponent from './components/error';
 import Layout from './components/layouts';
 
 const App: React.FC = () => {
-  const { message, type, hideNotification } = useNotificationStore();
 
   return (
     <GlobalProvider>
@@ -32,13 +34,7 @@ const App: React.FC = () => {
           </Routes>
         </Layout>
       </BrowserRouter>
-      {type && (
-        <Notification
-          message={message}
-          type={type as "success" | "error"}
-          onClose={hideNotification}
-        />
-      )}
+      <ToastContainer position='top-center' />
     </GlobalProvider>
   );
 };

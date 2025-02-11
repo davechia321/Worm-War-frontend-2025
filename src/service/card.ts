@@ -6,17 +6,22 @@ const cardProvider = {
     getCards: async () => {
         await userProvider.setSignature();
         const response = await axios.get(`${serverUrl}/cards`);
-        return response.data
+        if(response.data.status === "failed") {
+            throw new Error(response.data.message);
+        }
+        return response.data.data
     },
+
 
     getCardImage: async (cardName: string, cardId: string) => {
         console.log(cardName, cardId);
+        await userProvider.setSignature();
         const response = await axios.get(`${serverUrl}/card/img/${cardName}/${cardId}`);
-        if(response.data.message == "Request failed with status code 429" || response.data.status == "failed"){
-            useNotificationStore.getState().showNotification("image creater failed", "error");
-            return null;
+        if(response.data.status == "failed"){
+            throw new Error("image creater failed");
         }
         return response.data.data
+
     },
 }
 

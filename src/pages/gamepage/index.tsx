@@ -21,10 +21,12 @@ const GamePage: React.FC = () => {
         selectCard
     }: any = useBattle();
     const { isRecruitAvailable } = useLoading();
-    const { userInfo } = useUser();
+    const { userInfo, getUserInfo } = useUser();
     const [recruitId, setRecruitId] = useState<any>(null);
     const { summoning, isActionLoading, ActionLoadingTrue, ActionLoadingFalse }: any = useLoading();
     const { nftCards, makeNFTCard, getNFTCards }: any = useContract();
+
+
 
 
     useEffect(() => {
@@ -33,9 +35,10 @@ const GamePage: React.FC = () => {
             getInitBattle();
         }
     }, [])
-
+    
     useEffect(() => {
         getNFTCards();
+        getUserInfo();
     }, [battle])
 
     const summon = async () => {
@@ -71,14 +74,11 @@ const GamePage: React.FC = () => {
     const select = async (myCardId: string) => {
         if (recruitId === null) {
             if (isActionLoading === true) return;
-            alert(recruitId);
             await selectCard(myCardId);
         } else if (recruitId === "summonedCard") {
-            alert(recruitId);
             const summonedCardId: string = battle?.summonedCard?.id;
             await recruit(summonedCardId, myCardId);
         } else if (recruitId === "enemyCard") {
-            alert(recruitId);
             const enemyCardId: string = battle?.enemyCard?.id;
             await recruitEnemy(enemyCardId, myCardId);
         }

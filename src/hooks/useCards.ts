@@ -1,19 +1,37 @@
 import { useGlobalContext } from "../context";
 import { cardProvider } from "../service";
+import { toast } from "react-toastify";
+
 
 const useCards = () => {
     const { state, update }: any = useGlobalContext();
 
     const getCards = async () => {
-        const cards = await cardProvider.getCards();
-        update({ cards });
+        try {
+            const cards = await cardProvider.getCards();
+            update({ cards });
+        } catch (error: any) {
+            toast.error("Failed to get cards");
+            console.log(error.message);
+        }
     }
 
+
+
     const getCardImage = async (cardName: string, cardId: string) => {
-        console.log("getCardImage", cardName, cardId);
-        const cardImage = await cardProvider.getCardImage(cardName, cardId);
-        return cardImage;
+        try {
+            console.log("getCardImage", cardName, cardId);
+            const cardImage = await cardProvider.getCardImage(cardName, cardId);
+            return cardImage;
+
+        } catch (error: any) {
+            toast.error("Failed to get card image");
+            console.log(error.message);
+        }
+
     }
+
+
     
     return {
         cards: state.cards,

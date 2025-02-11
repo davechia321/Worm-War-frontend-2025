@@ -7,6 +7,7 @@ import { useEthersSigner } from "../utils/getSigner";
 import { useAccount } from "wagmi";
 import { useGlobalContext } from "../context";
 import { contractProvider } from "../service";
+import { toast } from "react-toastify";
 
 
 
@@ -16,65 +17,48 @@ const useNFTcard = () => {
     const signer = useEthersSigner();
     const address = useAccount()
     const contract = new ethers.Contract(config.NFTCardContractAddress, NFTCardABIS.abi, provider);
-    // console.log(contract);
-    // console.log(signer);
-    // console.log(address.address);
 
     const makeNFTCard = async (cardId: string) => {
-        // const card = await getCard(cardId);
+        try {
+            console.log(cardId);
+            const index = state.battle.myCards.findIndex((card: any) => card.id == cardId);
+            if (index === -1) {
+                throw new Error("card not exist");
+            }
+            const card: Card = state.battle.myCards[index];
+            if (card.owner !== address.address) {
+                throw new Error("card is not owned");
+            }
+            const signature = await contractProvider.getAdminSignature(cardId);
 
-        console.log(cardId);
-        const index = state.battle.myCards.findIndex((card: any) => card.id == cardId);
-        if (index === -1) {
-            return;
+            const tx = await contract.connect(signer).mintCard(card.id, card.name, signature);
+            await tx.wait();
+
+            const battle = await contractProvider.makeNFTCard(cardId);
+            update({ battle: battle })
+        } catch (error: any) {
+            toast.error("Failed to make NFT card");
+            console.log(error.message);
         }
-        const card: Card = state.battle.myCards[index];
-        if (card.owner !== address.address) {
-            return;
-        }
-
-        const result  = await contractProvider.getSignature(cardId);
-        if (!result) {
-            return;
-        }
-        console.log(result);
-
-        const signature = result.data;
-        console.log(signature, typeof signature, signature.length);
-        console.log(card.name);
-
-        const tx = await contract.connect(signer).mintCard(card.id, card.name, signature);
-        const receipt = await tx.wait();
-        console.log(receipt);
-
-        const battle = await contractProvider.makeNFTCard(cardId);
-        if (!battle) {
-            return;
-        }
-
-        if (battle.status === "failed") {
-            alert(battle.message);
-            return;
-        }
-
-
-        const _battle = battle.data;
-        update({ battle : _battle})
-
     }
+
 
     const getNFTCards = async () => {
-        const result = await contractProvider.getNFTCards();
-        if (!result) {
-            return;
+        try {
+            const result = await contractProvider.getNFTCards();
+            if (!result) {
+                return;
+            }
+            update({ nftCards: result })
+        } catch (error: any) {
+            toast.error("Failed to get NFT cards");
+            console.log(error.message);
         }
-        update({ nftCards : result.data})
+
     }
 
-
-
     return {
-        nftCards : state.nftCards,
+        nftCards: state.nftCards,
         makeNFTCard,
         getNFTCards,
     }

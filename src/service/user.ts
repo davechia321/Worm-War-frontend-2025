@@ -11,26 +11,42 @@ const userProvider = {
         console.log(signature)
         await userProvider.setSignature();
         const response = await axios.post(`${serverUrl}/login`, { signature })
-        return response.data
+        if(response.data.status === "failed") {
+            throw new Error(response.data.message);
+        }
+        return response.data.data
     },
+
 
     getUserInfo: async () => {
         await userProvider.setSignature();
         const response = await axios.get(`${serverUrl}/user`)
-        return response.data
+        if(response.data.status === "failed") {
+            throw new Error(response.data.message);
+        }
+        return response.data.data
     },
+
 
     getInitUserInfo: async () => {
         await userProvider.setSignature();
         const response = await axios.get(`${serverUrl}/user/init`)
-        return response.data
+        if(response.data.status === "failed") {
+            throw new Error(response.data.message);
+        }
+        return response.data.data
     },  
+
 
     updateuserInfo: async (params: User) => {
         await userProvider.setSignature();
         const response = await axios.put(`${serverUrl}/user`, params)
-        return response.data
+        if(response.data.status === "failed") {
+            throw new Error(response.data.message);
+        }
+        return response.data.data
     }
+
 
 }
 

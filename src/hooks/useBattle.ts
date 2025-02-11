@@ -1,6 +1,6 @@
 import { useGlobalContext } from "../context";
 import { battleProvider } from "../service";
-import { useNotificationStore } from "./useNotification";
+import { toast } from "react-toastify";
 import useCards from "./useCards";
 import useLoading from "./useLoading";
 
@@ -10,197 +10,235 @@ const useBattle = () => {
     const { ActionLoadingTrue, ActionLoadingFalse, RecruitAvailableTrue, RecruitAvailableFalse, SummonLoadingTrue, SummonLoadingFalse } = useLoading();
 
     const getInitBattle = async () => {
-        const result = await battleProvider.getInitBattle();
-        if (result === null) return;
-        const _battle = result.data;
-        update({ battle: _battle });
+        try {
+            const result = await battleProvider.getInitBattle();
+            const _battle = result;
+            update({ battle: _battle });
+            // after get init battle, added imgUrl
+            if (!!_battle.enemyCard.imgUrl) return;
+            const { imgUrl, cardId } = await getCardImage(_battle.enemyCard.name, _battle.enemyCard.id);
 
-        // after get init battle, added imgUrl
-        if (!!_battle.enemyCard.imgUrl) return;
-
-        const { imgUrl, cardId } = await getCardImage(_battle.enemyCard.name, _battle.enemyCard.id);
-
-        if (_battle.enemyCard.id !== cardId) return;
-        update({ battle: { ..._battle, enemyCard: { ..._battle.enemyCard, imgUrl: imgUrl } } });
+            if (_battle.enemyCard.id !== cardId) return;
+            update({ battle: { ..._battle, enemyCard: { ..._battle.enemyCard, imgUrl: imgUrl } } });
+        } catch (error: any) {
+            toast.error("Failed to get init battle");
+            console.log(error.message);
+        }
     }
+
+
 
     const summonCard = async () => {
-        ActionLoadingTrue();
-        if (state.battle.summonedCard && state.battle.summonedCard.name !== "") {
-            alert("summoned card is not null");
-            return;
-        }
-        if (!state.battle.enemyCard || state.battle.enemyCard.name === "") {
-            alert("enemy card is not exist");
-            return;
-        }
-        SummonLoadingTrue();
-        const result = await battleProvider.summonCard();
-        if (result === null) return;
-        const { battle, judgement }: any = result.data;
-        SummonLoadingFalse();
-        update({ battle: battle, judgement: judgement });
+        try {
+            if (state.battle.summonedCard && state.battle.summonedCard.name !== "") {
+                throw new Error("summoned card is not null");
+            }
+            if (!state.battle.enemyCard || state.battle.enemyCard.name === "") {
+                throw new Error("enemy card is not exist");
+            }
+            ActionLoadingTrue();
+            SummonLoadingTrue();
+            const result = await battleProvider.summonCard();
+            const { battle, judgement }: any = result;
+            SummonLoadingFalse();
 
-        RecruitAvailableTrue();
-        // after summon card, added imgUrl
-        if (!!battle?.summonedCard?.imgUrl) return;
+            update({ battle: battle, judgement: judgement });
 
-        const { imgUrl, cardId } = await getCardImage(battle?.summonedCard?.name, battle?.summonedCard?.id);
-        if (battle?.summonedCard && battle?.summonedCard?.id !== cardId) return;
-        update({ battle: { ...state.battle, summonedCard: { ...battle.summonedCard, imgUrl: imgUrl } } });
+            RecruitAvailableTrue();
+            // after summon card, added imgUrl
+            if (!!battle?.summonedCard?.imgUrl) return;
+            const { imgUrl, cardId } = await getCardImage(battle?.summonedCard?.name, battle?.summonedCard?.id);
+
+            if (battle?.summonedCard && battle?.summonedCard?.id !== cardId) return;
+            update({ battle: { ...state.battle, summonedCard: { ...battle.summonedCard, imgUrl: imgUrl } } });
+        } catch (error: any) {
+            toast.error("Failed to summon card");
+            console.log(error.message);
+        }
     }
+
+
 
     const recruitCard = async (summonedCardId: string, replaceCardId: string) => {
-        if (state.loading.isActionLoading === false) {
+        try {
+            console.log(summonedCardId, replaceCardId);
+
+            const replaceCardIndex = state.battle.myCards.findIndex((card: any) => card.id == replaceCardId);
+            if (replaceCardIndex === -1) {
+                throw new Error("You can't recruit card");
+            }
+
             ActionLoadingTrue();
+            const summonedCard = state.battle.summonedCard;
+            const _battle = state.battle;
+            _battle.myCards[replaceCardIndex] = summonedCard;
+            update({ battle: { ...state.battle, myCards: _battle.myCards } });
+            await battleProvider.recruitCard(summonedCardId, replaceCardId);
+            
+            RecruitAvailableFalse();
+
+        } catch (error: any) {
+            toast.error("Failed to recruit card");
+            console.log(error.message);
         }
-        console.log(summonedCardId, replaceCardId);
-        const result = await battleProvider.recruitCard(summonedCardId, replaceCardId);
-        if (result === null) return;
-        const summonedCard = state.battle.summonedCard;
-        const replaceCardIndex = state.battle.myCards.findIndex((card: any) => card.id == replaceCardId);
-        const _battle = state.battle;
-        _battle.myCards[replaceCardIndex] = summonedCard;
-        update({ battle: { ...state.battle, myCards: _battle.myCards } });
-        RecruitAvailableFalse();
+
     }
 
-    const tryAgainBattle = async () => {
-        if (state.loading.isActionLoading === false) {
-            ActionLoadingTrue();
-        }
-        await _getBattle();
-        console.log(state.loading);
-        // update({ loading: { ...state.loading, isActionLoading: false, summoning: false } });
-        ActionLoadingFalse();
-        RecruitAvailableFalse();
-        console.log("state.loading changed", state.loading);
-    }
 
-    const nextRoundBattle = async () => {
-        if (state.loading.isActionLoading === false) {
-            ActionLoadingTrue();
-        }
-        await _getBattle();
-        console.log(state.loading);
-        ActionLoadingFalse();
-        RecruitAvailableFalse();
-        // update({ loading: { ...state.loading, isActionLoading: false, summoning: false } });
-        console.log("state.loading changed", state.loading);
-    }
 
     const sellCard = async (cardId: string) => {
-        console.log(state.loading);
-        if (state.loading.isActionLoading === false) {
+        try {
+            console.log(state.loading);
             ActionLoadingTrue();
+            RecruitAvailableFalse();
+            console.log("state.loading changed", state.loading);
+            await battleProvider.sellCard(cardId);
+            update({ battle: { ...state.battle, summonedCard: null } });
+        } catch (error: any) {
+            toast.error("Failed to sell card");
+            console.log(error.message);
         }
-        RecruitAvailableFalse();
-        // update({ loading: { ...state.loading, isActionLoading: true, summoning: true } });
-        console.log("state.loading changed", state.loading);
 
-        await battleProvider.sellCard(cardId);
-        update({ battle: { ...state.battle, summonedCard: null } });
+    }
+
+
+
+    const tryAgainBattle = async () => {
+        try {
+            ActionLoadingTrue();
+            await _getBattle();
+            ActionLoadingFalse();
+            RecruitAvailableFalse();
+        } catch (error: any) {
+            toast.error("Failed to try again battle");
+            console.log(error.message);
+        }
+
+    }
+
+
+    const nextRoundBattle = async () => {
+        try {
+            ActionLoadingTrue();
+            await _getBattle();
+            ActionLoadingFalse();
+            RecruitAvailableFalse();
+        } catch (error: any) {
+            toast.error("Failed to next round battle");
+            console.log(error.message);
+        }
+
+
     }
 
     const recruitEnemyCard = async (enemyCardId: string, cardId: string) => {
-        ActionLoadingTrue();
-        const enemyCard = state.battle.enemyCard;
-        const replaceCardIndex = state.battle.myCards.findIndex((card: any) => card.id == cardId);
-        const _battle = state.battle;
-        _battle.myCards[replaceCardIndex] = enemyCard;
-        update({ battle: { ...state.battle, myCards: _battle.myCards } });
-        await battleProvider.recruitEnemyCard(enemyCardId, cardId);
-        RecruitAvailableTrue();
+        try {
+            const enemyCard = state.battle.enemyCard;
+            const replaceCardIndex = state.battle.myCards.findIndex((card: any) => card.id == cardId);
+            if (replaceCardIndex === -1) {
+                throw new Error("You can't recruit enemy card");
+            }
+            ActionLoadingTrue();
+            const _battle = state.battle;
+            _battle.myCards[replaceCardIndex] = enemyCard;
+            update({ battle: { ...state.battle, myCards: _battle.myCards } });
+            await battleProvider.recruitEnemyCard(enemyCardId, cardId);
+            RecruitAvailableTrue();
+        } catch (error: any) {
+            toast.error("Failed to recruit enemy card");
+            console.log(error.message);
+        }
+
     }
+
+
+
 
     const selectCard = async (cardId: string) => {
-        ActionLoadingTrue();
-        SummonLoadingTrue();
-        // const card = state.battle.myCards.find((card: any) => card.id == cardId);
-        const _myCards = state.battle.myCards;
-        const index = _myCards.findIndex((card: any) => card.id == cardId);
-        let card: any;
+        try {
+            const _myCards = state.battle.myCards;
+            const index = _myCards.findIndex((card: any) => card.id == cardId);
+            let card: any;
+            if (index === -1) {
+                card = state.nftCards.find((nft: any) => nft.id == cardId);
+            } else {
+                card = _myCards[index];
+            }
 
-        if (index === -1) {
-            card = state.nftCards.find((nft: any) => nft.id == cardId);
-        } else {
-            card = _myCards[index];
-        }
+            if (card.name === "Summon to recruit") {
+                throw new Error("card not found");
+            }
+            if (state.battle.summonedCard && state.battle.summonedCard.name !== "") {
+                throw new Error("summoned card is not null");
+            }
+            if (!state.battle.enemyCard || state.battle.enemyCard.name === "") {
+                throw new Error("enemy card is not exist");
+            }
 
-        if (card.name === "Summon to recruit") {
-            useNotificationStore.getState().showNotification("card not found", "success");
+            ActionLoadingTrue();
+            SummonLoadingTrue();
+            update({ battle: { ...state.battle, summonedCard: card } });
+
+            const result = await battleProvider.selectCard(cardId);
+            const { judgement }: any = result;
+            update({ judgement });
+
             SummonLoadingFalse();
-            return;
-        }
-        if (state.battle.summonedCard && state.battle.summonedCard.name !== "") {
-            alert("summoned card is not null");
+
+            if (judgement.battleResult == "true") return;
+
+            toast.error("Failed to select card");
+            const cardIndex = state.battle.myCards.findIndex((card: any) => card.id == cardId);
+            const _battle = state.battle;
+
+            _battle.myCards[cardIndex] = {
+                id: (cardIndex + 1).toString(),
+                name: "Summon to recruit",
+                imgUrl: null
+            };
+
+            update({ battle: { ...state.battle, myCards: _battle.myCards, summonedCard: card } });
+        } catch (error: any) {
+            toast.error("Failed to select card");
             SummonLoadingFalse();
-            return;
-        }
-        if (!state.battle.enemyCard || state.battle.enemyCard.name === "") {
-            alert("enemy card is not exist");
-            SummonLoadingFalse();
-            return;
+            console.log(error.message);
         }
 
-        update({ battle: { ...state.battle, summonedCard: card } });
-
-        const result = await battleProvider.selectCard(cardId);
-        if (result === null) return;
-        const { judgement }: any = result.data;
-        update({ judgement });
-
-        SummonLoadingFalse();
-
-        if (judgement.battleResult == "true") return;
-
-        useNotificationStore.getState().showNotification("false", "error");
-        const cardIndex = state.battle.myCards.findIndex((card: any) => card.id == cardId);
-        const _battle = state.battle;
-        _battle.myCards[cardIndex] = {
-            id: (cardIndex + 1).toString(),
-            name: "Summon to recruit",
-            imgUrl: null
-        };
-
-        update({ battle: { ...state.battle, myCards: _battle.myCards, summonedCard: card } });
     }
+
 
 
     const _getBattle = async () => {
-        if (state.loading.isActionLoading === false) {
+        try {
             ActionLoadingTrue();
-        }
-        const result = await battleProvider.getBattle();
-        if (result.status === "failed") return;
-        const battle = result.data;
-        update({ battle: battle, judgement: { ...state.judgement, battleResult: null, reason: null } });
+            const result = await battleProvider.getBattle();
+            const battle = result;
+            update({ battle: battle, judgement: { ...state.judgement, battleResult: null, reason: null } });
 
-        RecruitAvailableFalse();
+            RecruitAvailableFalse();
 
-        if (battle?.enemyCard && !battle?.enemyCard?.imgUrl) {
-            const { imgUrl, cardId } = await getCardImage(battle.enemyCard.name, battle.enemyCard.id);
-            if (battle.enemyCard.id == cardId) {
-                battle.enemyCard.imgUrl = imgUrl;
-                update({ battle: { ...battle, enemyCard: { ...battle.enemyCard, imgUrl: imgUrl } } });
+            if (battle?.enemyCard && !battle?.enemyCard?.imgUrl) {
+                const { imgUrl, cardId } = await getCardImage(battle.enemyCard.name, battle.enemyCard.id);
+                if (battle.enemyCard.id == cardId) {
+                    battle.enemyCard.imgUrl = imgUrl;
+                    update({ battle: { ...battle, enemyCard: { ...battle.enemyCard, imgUrl: imgUrl } } });
+                }
             }
-        }
 
-        if (battle?.summonedCard && !battle?.summonedCard?.imgUrl) {
-            const { imgUrl, cardId } = await getCardImage(battle.summonedCard.name, battle.summonedCard.id);
-            if (battle.summonedCard.id == cardId) {
-                battle.summonedCard.imgUrl = imgUrl;
-                update({ battle: { ...battle, summonedCard: { ...battle.summonedCard, imgUrl: imgUrl } } });
+            if (battle?.summonedCard && !battle?.summonedCard?.imgUrl) {
+                const { imgUrl, cardId } = await getCardImage(battle.summonedCard.name, battle.summonedCard.id);
+                if (battle.summonedCard.id == cardId) {
+                    battle.summonedCard.imgUrl = imgUrl;
+                    update({ battle: { ...battle, summonedCard: { ...battle.summonedCard, imgUrl: imgUrl } } });
+                }
             }
+            ActionLoadingFalse();
+        } catch (error: any) {
+            toast.error("Failed to get battle");
+            console.log(error.message);
         }
-        ActionLoadingFalse();
-    }
-
-    const _addImgUrl = async () => {
 
     }
-
-
 
     return {
         battle: state.battle,

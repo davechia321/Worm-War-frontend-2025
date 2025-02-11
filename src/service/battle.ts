@@ -6,49 +6,34 @@ const battleProvider = {
     getInitBattle: async () => {
         await userProvider.setSignature();
         const response = await axios.get(`${serverUrl}/battle/init`)
-        if(response.data) {
-            if (response.data.status === "failed") {
-                useNotificationStore.getState().showNotification(response.data.message, 'error');
-                return null;
-            } else {
-                useNotificationStore.getState().showNotification(response.data.message, 'success');
-                return response.data;
-            }
+
+        if(response.data.status === "failed") {
+            throw new Error(response.data.message);
         }
-        return null;
+
+        return response.data.data;
     },
+
 
     getBattle: async () => {
         console.log("getBattle");
         await userProvider.setSignature();
         const response = await axios.get(`${serverUrl}/battle`)
-        if(response.data) {
-            if (response.data.status === "failed") {
-                useNotificationStore.getState().showNotification(response.data.message, 'error');
-                return null;
-            } else {
-                useNotificationStore.getState().showNotification(response.data.message, 'success');
-                return response.data;
-            }
+        if(response.data.status === "failed") {
+            throw new Error(response.data.message);
         }
-        return null;
+
+        return response.data.data;
     },
 
     summonCard: async () => {
         console.log("summonCard in frontend service");
         await userProvider.setSignature();
         const response = await axios.post(`${serverUrl}/battle/summon`)
-        if(response.data) {
-
-            if (response.data.status === "failed") {
-                useNotificationStore.getState().showNotification(response.data.message, 'error');
-                return null;
-            } else {
-                useNotificationStore.getState().showNotification(response.data.message, 'success');
-                return response.data;
-            }
+        if(response.data.status === "failed") {
+            throw new Error(response.data.message);
         }
-        return null;
+        return response.data.data;
     },
 
     selectCard: async (cardId: string) => {
@@ -56,50 +41,34 @@ const battleProvider = {
         await userProvider.setSignature();
         const params = { cardId }
         const response = await axios.post(`${serverUrl}/battle/select`, params)
-        if(response.data) {
-            if (response.data.status === "failed") {
-                useNotificationStore.getState().showNotification(response.data.message, 'error');
-                return null;
-            } else {
-                useNotificationStore.getState().showNotification(response.data.message, 'success');
-                return response.data;
-            }
+        if(response.data.status === "failed") {
+            throw new Error(response.data.message);
         }
-        return null;
+        return response.data.data;
     },
+
 
     recruitCard: async (summonedCardId: string, replaceCardId: string) => {
         console.log("recruitCard in frontend service");
         await userProvider.setSignature();
         const params = { summonedCardId, replaceCardId }
         const response = await axios.post(`${serverUrl}/battle/recruit`, params)
-        if(response.data) {
-            if (response.data.status === "failed") {
-                useNotificationStore.getState().showNotification(response.data.message, 'error');
-                return null;
-            } else {
-                useNotificationStore.getState().showNotification(response.data.message, 'success');
-                return response.data;
-            }
+        if(response.data.status === "failed") {
+            throw new Error(response.data.message);
         }
-        return null;
+        return response.data.data;
     },
+
 
     recruitEnemyCard: async (enemyCardId: string, cardId: string) => {
         console.log("recruitEnemyCard in frontend service");
         await userProvider.setSignature();
         const params = { enemyCardId, cardId }
         const response = await axios.post(`${serverUrl}/battle/recruit/enemy`, params)
-        if(response.data) {
-            if (response.data.status === "failed") {
-                useNotificationStore.getState().showNotification(response.data.message, 'error');
-                return null;
-            } else {
-                useNotificationStore.getState().showNotification(response.data.message, 'success');
-                return response.data;
-            }
+        if(response.data.status === "failed") {
+            throw new Error(response.data.message);
         }
-        return null;
+        return response.data.data;
     },
 
     sellCard: async (cardId: string) => {
@@ -107,17 +76,12 @@ const battleProvider = {
         await userProvider.setSignature();
         const params = { cardId }
         const response = await axios.post(`${serverUrl}/battle/sell`, params)
-        if(response.data) {
-            if (response.data.status === "failed") {
-                useNotificationStore.getState().showNotification(response.data.message, 'error');
-                return null;
-            } else {
-                useNotificationStore.getState().showNotification(response.data.message, 'success');
-                return response.data;
-            }
+        if(response.data.status === "failed") {
+            throw new Error(response.data.message);
         }
-        return null;
+        return response.data.data;
     }
 }
+
 
 export default battleProvider
