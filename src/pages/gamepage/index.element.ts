@@ -753,6 +753,11 @@ export const CardList = styled.div`
   overflow-x: auto;
   overflow-y: hidden;
   scroll-behavior: smooth;
+
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  white-space: nowrap;
+  scrollbar-width: none; /* Hide scrollbar */
   
   /* Hide scrollbar but keep functionality */
   scrollbar-width: none; /* Firefox */

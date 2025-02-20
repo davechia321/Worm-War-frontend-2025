@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { BattleCard3, BattleCard2, BattleCard1, BattleLevel, BattleSection, CardContainer, GameFooter, GamePageContainer, CardName, EnemyCardImage, SummonedCardImage, BattleResultNotification, BattleResultReason, ActionButton, FooterContent, FooterButtonContainer, CardList, FooterButtonDisabled, FooterButton, CardImage, CardName1, ButtonSection, RestartButton, BattleEffects, VSDisplay } from "./index.element";
 import useBattle from "../../hooks/useSingleBattle";
 import { useNavigate } from "react-router-dom";
@@ -35,7 +35,7 @@ const GamePage: React.FC = () => {
     //         getInitBattle();
     //     }
     // }, [])
-    
+
     useEffect(() => {
         if (!!battle) {
             getNFTCards();
@@ -108,11 +108,30 @@ const GamePage: React.FC = () => {
     const enemyPrice = (Math.floor(battle?.level / 5) * 10 + 100) + 500;
 
     // Update the handleWheel function with proper TypeScript types
-    const handleWheel = (event: React.WheelEvent<HTMLDivElement>) => {
-        const container = event.currentTarget;
-        event.preventDefault();
-        container.scrollLeft += event.deltaY;
-    };
+    // const handleWheel = (event: React.WheelEvent<HTMLDivElement>) => {
+    //     const container = event.currentTarget;
+    //     event.preventDefault();
+    //     container.scrollLeft += event.deltaY;
+    // };
+
+    const cardListRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const container = cardListRef.current;
+        if (!container) return;
+
+        const handleWheel = (event: WheelEvent) => {
+            event.preventDefault(); // Prevent default scrolling
+            container.scrollLeft += event.deltaY;
+        };
+
+        // Add non-passive event listener
+        container.addEventListener("wheel", handleWheel, { passive: false });
+
+        return () => {
+            container.removeEventListener("wheel", handleWheel);
+        };
+    }, []);
 
     const cancelRecruit = () => {
         setRecruitId(null);
@@ -290,7 +309,10 @@ const GamePage: React.FC = () => {
 
             <GameFooter>
                 <FooterContent>
-                    <CardList onWheel={handleWheel}>
+                    <CardList
+                        // onWheel={handleWheel}
+                        ref={cardListRef}
+                    >
                         {
                             battle?.myCards?.map((card: any) => (
                                 <BattleCard3
@@ -338,7 +360,7 @@ const GamePage: React.FC = () => {
                                     <FooterButtonDisabled>Recruit Enemy ({enemyPrice})</FooterButtonDisabled>
                                 ) : (
                                     recruitId === "enemyCard" ? (
-                                        <FooterButton 
+                                        <FooterButton
                                             onClick={cancelRecruit}
                                             style={{
                                                 background: 'linear-gradient(135deg, #ff4757, #ff6b81)',
@@ -357,15 +379,18 @@ const GamePage: React.FC = () => {
                                 )
                             )
                         }
-                    <FooterButton 
-                        onClick={restartBattle}
-                        title="Start a new battle from the beginning"
-                    >
-                        Restart Battle
-                    </FooterButton>
+                        <FooterButton
+                            onClick={restartBattle}
+                            title="Start a new battle from the beginning"
+                        >
+                            Restart Battle
+                        </FooterButton>
                     </FooterButtonContainer>
 
-                    <CardList onWheel={handleWheel}>
+                    <CardList
+                        // onWheel={handleWheel}
+                        ref={cardListRef}
+                    >
                         {
                             nftCards?.map((nftCard: any) => (
                                 <BattleCard3
