@@ -65,7 +65,7 @@ const HeaderComponent: React.FC = () => {
       } else {
         getUserInfo();
       }
-      setSocket();
+      // setSocket();
     } else {
       navigate("/");
     }
