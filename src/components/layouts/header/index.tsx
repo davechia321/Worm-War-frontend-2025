@@ -76,6 +76,8 @@ const HeaderComponent: React.FC = () => {
       getUserInfo();
       console.log("userInfo?.gold", userInfo);
     }
+
+    console.log(userInfo)
   }, []);
 
   return (
@@ -102,6 +104,9 @@ const HeaderComponent: React.FC = () => {
           )}
         </Nav>
 
+        { userInfo?.address === "0x02C46238E2FE2A0164dd664643F68F675aaed84a" &&
+          <NavLinkButton onClick={ () => navigate("./contract-panel") }>notification</NavLinkButton>
+        }
         <Overlay isOpen={isOpen} onClick={closeMenu} />
       </HeaderWrapper>
 

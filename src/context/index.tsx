@@ -27,6 +27,8 @@ const INIT_STATE = {
         reason: null,
     },
 
+    notifications : [],
+
     signature: null,
     userInfo: null,
     isWalletConnected: false,

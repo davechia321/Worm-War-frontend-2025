@@ -5,7 +5,6 @@ import { GlobalProvider } from './context';
 
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import { useNotificationStore } from "./hooks/useNotification";
 
 import { GlobalStyle } from './styles/GlobalStyle';
 import { Notification } from './components/Notification';
@@ -16,6 +15,7 @@ import GamePage from './pages/gamepage';
 import NotFound from './components/404page';
 import ErrorComponent from './components/error';
 import Layout from './components/layouts';
+import ContractPanel from './pages/contract-panel';
 
 const App: React.FC = () => {
 
@@ -27,10 +27,11 @@ const App: React.FC = () => {
           <Routes>
 
             <Route path="/game" element={<GamePage />} />
-            <Route path="/" element={<TopPage />} />
             <Route path="/error" element={<ErrorComponent />} />
             <Route path="/not-found" element={<NotFound />} />
+            <Route path='/contract-panel' element = {<ContractPanel/>} />
 
+            <Route path="/" element={<TopPage />} />
           </Routes>
         </Layout>
       </BrowserRouter>

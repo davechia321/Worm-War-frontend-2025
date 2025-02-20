@@ -1,25 +1,26 @@
-import { create } from 'zustand';
+import { useGlobalContext } from "../context";
+import { notificationProvider } from "../service"
+import { toast } from "react-toastify";
+const useNotification = () => {
 
-type NotificationType = 'success' | 'error' | 'info' | 'warning';
+  const { state, update }: any = useGlobalContext();
 
-interface NotificationState {
-  message: string;
-  type: NotificationType;
-  isVisible: boolean;
-  showNotification: (message: string, type: NotificationType) => void;
-  hideNotification: () => void;
+  const getAllNotifications = async () => {
+    try {
+      const notifications = await notificationProvider.getAllNotifications();
+      update({ notifications: notifications })
+    } catch (error: any) {
+      toast.error("Failed to get all notificcation");
+      console.log(error.message);
+    }
+
+  }
+
+  return {
+    notifications : state.notifications,
+
+    getAllNotifications
+  }
 }
 
-export const useNotificationStore = create<NotificationState>((set) => ({
-  message: '',
-  type: 'info',
-  isVisible: false,
-  showNotification: (message: string, type: NotificationType) => {
-    set({ message, type, isVisible: true });
-    // Auto-hide notification after 3 seconds
-    setTimeout(() => {
-      set({ isVisible: false });
-    }, 3000);
-  },
-  hideNotification: () => set({ isVisible: false })
-}));
+export default useNotification

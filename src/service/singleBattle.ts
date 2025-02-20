@@ -1,6 +1,5 @@
 import axios from "axios"
 import { serverUrl, userProvider } from "."
-import { useNotificationStore } from "../hooks/useNotification"
 
 const singleBattleProvider = {
     getInitBattle: async () => {

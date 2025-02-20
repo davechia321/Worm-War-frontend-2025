@@ -1,7 +1,5 @@
 import { serverUrl, userProvider } from ".";
 import axios from "axios";
-import { useNotificationStore } from "../hooks/useNotification";
-
 
 
 const contractProvider = {
