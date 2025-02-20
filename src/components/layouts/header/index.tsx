@@ -13,10 +13,12 @@ import {
 import { ConnectButton } from '@rainbow-me/rainbowkit';
 import useUser from '../../../hooks/useUser';
 import { useEthersSigner } from '../../../utils/getSigner';
+import { useSocket } from '../../../hooks/socketServer';
 
 const HeaderComponent: React.FC = () => {
   const signer = useEthersSigner();
   const { userInfo, login, getUserInfo, walletConnectState, walletDisconnect, isWalletConnected } = useUser();
+  const { setSocket } = useSocket();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const navigate = useNavigate();
@@ -63,6 +65,7 @@ const HeaderComponent: React.FC = () => {
       } else {
         getUserInfo();
       }
+      setSocket();
     } else {
       navigate("/");
     }
@@ -83,7 +86,7 @@ const HeaderComponent: React.FC = () => {
           ? 'rgba(13, 12, 34, 0.98)'
           : 'rgba(13, 12, 34, 0.95)'
       }}>
-        <Logo to="/">Worm War</Logo>
+        <Logo to="/">Hogwarz</Logo>
         <HamburgerButton onClick={toggleMenu} isOpen={isOpen}>
           <span />
           <span />

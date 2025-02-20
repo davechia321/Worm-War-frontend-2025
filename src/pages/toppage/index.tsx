@@ -10,7 +10,7 @@ import {
   Title
 } from './index.element';
 import { useNavigate } from 'react-router-dom';
-import useBattle from '../../hooks/useBattle';
+import useBattle from '../../hooks/useSingleBattle';
 import useCards from '../../hooks/useCards';
 import useContract from '../../hooks/useContract';
 import useLoading from '../../hooks/useLoading';

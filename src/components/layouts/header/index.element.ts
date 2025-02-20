@@ -126,7 +126,7 @@ export const Logo = styled(Link)`
   text-shadow: 0 0 10px rgba(69, 104, 238, 0.7);
   
   &::before, &::after {
-    content: 'WORM WAR';
+    content: 'Hogwarz';
     position: absolute;
     top: 0;
     left: 0;

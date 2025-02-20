@@ -10,6 +10,8 @@ const INIT_STATE = {
 
     battle: null,
     nftCards: [],
+
+    socket: null,
     
     gameAction: false,
     

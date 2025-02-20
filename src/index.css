@@ -22,4 +22,21 @@ code {
   src: url('/public/fonts/9b8c15de1de72117-s.p.woff2') format('woff2');
 } */
 
+::-webkit-scrollbar {
+  height: 6px;
+}
+  
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+}
+  
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+    
+  &:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+}
 

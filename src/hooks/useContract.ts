@@ -6,16 +6,14 @@ import { ethers } from "ethers";
 import { useEthersSigner } from "../utils/getSigner";
 import { useAccount } from "wagmi";
 import { useGlobalContext } from "../context";
-import { contractProvider } from "../service";
+import { contractProvider, singleBattleProvider } from "../service";
 import { toast } from "react-toastify";
-
-
 
 const useNFTcard = () => {
     const { state, update }: any = useGlobalContext();
 
     const signer = useEthersSigner();
-    const address = useAccount()
+    const account = useAccount()
     const contract = new ethers.Contract(config.NFTCardContractAddress, NFTCardABIS.abi, provider);
 
     const makeNFTCard = async (cardId: string) => {
@@ -26,7 +24,7 @@ const useNFTcard = () => {
                 throw new Error("card not exist");
             }
             const card: Card = state.battle.myCards[index];
-            if (card.owner !== address.address) {
+            if (card.owner !== account.address) {
                 throw new Error("card is not owned");
             }
             const signature = await contractProvider.getAdminSignature(cardId);
@@ -34,7 +32,7 @@ const useNFTcard = () => {
             const tx = await contract.connect(signer).mintCard(card.id, card.name, signature);
             await tx.wait();
 
-            const battle = await contractProvider.makeNFTCard(cardId);
+            const battle = await singleBattleProvider.getBattle();
             update({ battle: battle })
         } catch (error: any) {
             toast.error("Failed to make NFT card");

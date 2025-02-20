@@ -20,7 +20,7 @@ export const TopPageWrapper = styled.div`
   overflow: hidden;
 `;
 
-export const NFTCardGrid = styled.div<{ isPaused: boolean }>`
+export const NFTCardGrid = styled.div<{ isPaused? : boolean }>`
   display: flex;
   gap: 32px;
   width: fit-content;

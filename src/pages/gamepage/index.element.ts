@@ -53,6 +53,63 @@ const multiplyMarkAnimation = keyframes`
   100% { opacity: 1; transform: scale(1); }
 `;
 
+const battleFlashAnimation = keyframes`
+  0% { background: rgba(255, 255, 255, 0.02); }
+  50% { background: rgba(255, 255, 255, 0.1); }
+  100% { background: rgba(255, 255, 255, 0.02); }
+`;
+
+const vsTextAnimation = keyframes`
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.05; }
+  50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.1; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 0.05; }
+`;
+
+const battleEffectAnimation = keyframes`
+  0% { transform: scale(0.8); opacity: 0; }
+  50% { transform: scale(1.2); opacity: 0.7; }
+  100% { transform: scale(0.8); opacity: 0; }
+`;
+
+const sparkleAnimation = keyframes`
+  0% { transform: translate(0, 0) scale(0); opacity: 0; }
+  50% { transform: translate(var(--tx), var(--ty)) scale(1); opacity: 1; }
+  100% { transform: translate(calc(var(--tx) * 2), calc(var(--ty) * 2)) scale(0); opacity: 0; }
+`;
+
+const vsAnimation = keyframes`
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.7; }
+  50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 0.7; }
+`;
+
+const battleCardBase = css`
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  // overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    transform: rotate(45deg);
+    pointer-events: none;
+  }
+
+  &:hover {
+    transform: scale(1.05) translateY(-10px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    animation: ${glowAnimation} 2s ease-in-out infinite;
+  }
+`;
+
 export const GamePageContainer = styled.div`
   height: 100vh;
   position: relative;
@@ -99,6 +156,7 @@ export const BattleSection = styled.div`
     0 0 40px rgba(103, 58, 183, 0.1),
     0 0 80px rgba(156, 39, 176, 0.05);
   backdrop-filter: blur(10px);
+  animation: ${battleFlashAnimation} 3s ease-in-out infinite;
 
   @media (max-width: 1024px) {
     padding: 2rem 1rem;
@@ -111,11 +169,17 @@ export const BattleSection = styled.div`
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    font-size: 5rem;
+    font-size: 8rem;
     font-weight: 900;
-    color: rgba(255, 255, 255, 0.05);
+    background: linear-gradient(135deg, 
+      rgba(255, 255, 255, 0.1),
+      rgba(103, 58, 183, 0.2)
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
     text-shadow: 0 0 30px rgba(255,255,255,0.1);
     z-index: 0;
+    animation: ${vsTextAnimation} 3s ease-in-out infinite;
   }
 
   &::after {
@@ -139,19 +203,22 @@ export const BattleSection = styled.div`
     pointer-events: none;
   }
 
-  // Add corner decorations
+  // Enhanced corner decorations
   .corner {
     position: absolute;
-    width: 40px;
-    height: 40px;
+    display: none;
+    width: 50px;
+    height: 50px;
     border: 2px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
     
     &.top-left {
       top: 20px;
       left: 20px;
       border-right: none;
       border-bottom: none;
-      border-radius: 8px 0 0 0;
+      border-radius: 12px 0 0 0;
+      box-shadow: -2px -2px 10px rgba(255, 255, 255, 0.1);
     }
     
     &.top-right {
@@ -159,7 +226,8 @@ export const BattleSection = styled.div`
       right: 20px;
       border-left: none;
       border-bottom: none;
-      border-radius: 0 8px 0 0;
+      border-radius: 0 12px 0 0;
+      box-shadow: 2px -2px 10px rgba(255, 255, 255, 0.1);
     }
     
     &.bottom-left {
@@ -167,7 +235,8 @@ export const BattleSection = styled.div`
       left: 20px;
       border-right: none;
       border-top: none;
-      border-radius: 0 0 0 8px;
+      border-radius: 0 0 0 12px;
+      box-shadow: -2px 2px 10px rgba(255, 255, 255, 0.1);
     }
     
     &.bottom-right {
@@ -175,8 +244,39 @@ export const BattleSection = styled.div`
       right: 20px;
       border-left: none;
       border-top: none;
-      border-radius: 0 0 8px 0;
+      border-radius: 0 0 12px 0;
+      box-shadow: 2px 2px 10px rgba(255, 255, 255, 0.1);
     }
+  }
+
+  &:hover {
+    .corner {
+      border-color: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+    }
+  }
+
+  // Add energy lines
+  &::before, &::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.2),
+      transparent
+    );
+    animation: ${glowAnimation} 2s ease-in-out infinite;
+  }
+
+  &::before {
+    top: 0;
+  }
+
+  &::after {
+    bottom: 0;
   }
 `;
 
@@ -188,19 +288,53 @@ export const CardContainer = styled.div`
   position: relative;
   z-index: 1;
   width: 100%;
+  padding: 2rem;
+
+  // Add energy beam effect between cards
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60%;
+    height: 4px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 215, 0, 0.5),
+      rgba(255, 140, 0, 0.5),
+      transparent
+    );
+    filter: blur(2px);
+    opacity: 0.7;
+  }
 
   @media (max-width: 1024px) {
     gap: 4rem;
+    padding: 1rem;
   }
 
   @media (max-width: 768px) {
     flex-direction: column;
     gap: 2rem;
+
+    &::before {
+      width: 4px;
+      height: 60%;
+      background: linear-gradient(
+        180deg,
+        transparent,
+        rgba(255, 215, 0, 0.5),
+        rgba(255, 140, 0, 0.5),
+        transparent
+      );
+    }
   }
 `;
 
 export const BattleCard1 = styled.div<{ small?: boolean; summoning?: boolean }>`
-  background: rgba(255, 255, 255, 0.1);
+  ${battleCardBase}
   border-radius: ${props => props.small ? '12px' : '20px'};
   padding: ${props => props.small ? '0.5rem' : '1rem'};
   width: ${props => props.small ? '100px' : '250px'};
@@ -216,37 +350,13 @@ export const BattleCard1 = styled.div<{ small?: boolean; summoning?: boolean }>`
     height: ${props => props.small ? '120px' : '240px'};
   }
 
-  backdrop-filter: blur(10px);
-  border: 2px solid rgba(255, 255, 255, 0.1);
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  position: relative;
-  overflow: hidden;
-   ${props => props.summoning && css`
+  ${props => props.summoning && css`
     animation: ${floatAnimation1} 0.2s ease-in-out infinite;
   `}
-  
-  &::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
-    transform: rotate(45deg);
-    pointer-events: none;
-  }
-  
-  &:hover {
-    transform: scale(1.05) translateY(-10px);
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    animation: ${glowAnimation} 2s ease-in-out infinite;
-  }
 `;
 
 export const BattleCard2 = styled.div<{ small?: boolean; summoning?: boolean }>`
-  position: relative;
-  background: rgba(255, 255, 255, 0.1);
+  ${battleCardBase}
   border-radius: ${props => props.small ? '12px' : '20px'};
   padding: ${props => props.small ? '0.5rem' : '1rem'};
   width: ${props => props.small ? '100px' : '250px'};
@@ -262,41 +372,31 @@ export const BattleCard2 = styled.div<{ small?: boolean; summoning?: boolean }>`
     height: ${props => props.small ? '120px' : '240px'};
   }
 
-  backdrop-filter: blur(10px);
-  border: 2px solid rgba(255, 255, 255, 0.1);
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  position: relative;
-  overflow: hidden;
-   ${props => props.summoning && css`
+  ${props => props.summoning && css`
     animation: ${floatAnimation2} 0.2s ease-in-out infinite;
   `}
-  
-  &::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
-    transform: rotate(45deg);
-    pointer-events: none;
-  }
-  
-  &:hover {
-    transform: scale(1.05) translateY(-10px);
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    animation: ${glowAnimation} 2s ease-in-out infinite;
-  }
 `;
 
-export const BattleCard3 = styled.div<{ small?: boolean; isRecruitActive?: boolean; isRecruitableCard?: boolean }>`
-  background: rgba(255, 255, 255, 0.1);
+export const BattleCard3 = styled.div<{ small?: boolean; isRecruitActive?: boolean; isRecruitableCard?: boolean; active?: boolean }>`
+  ${battleCardBase}
   border-radius: ${props => props.small ? '12px' : '20px'};
-  padding: ${props => props.small ? '0.5rem' : '1rem'};
-  width: ${props => props.small ? '100px' : '250px'};
-  height: ${props => props.small ? '120px' : '300px'};
+  min-padding: ${props => props.small ? '0.5rem' : '1rem'};
+  min-width: ${props => props.small ? '100px' : '250px'};
+  min-height: ${props => props.small ? '120px' : '300px'};
+  max-padding: ${props => props.small ? '0.5rem' : '1rem'};
+  max-width: ${props => props.small ? '100px' : '250px'};
+  max-height: ${props => props.small ? '120px' : '300px'};
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   
+  ${props => !props.active && css`
+    opacity: 0.5;
+    pointer-events: none;
+  `}
+
   @media (max-width: 1024px) {
     width: ${props => props.small ? '90px' : '220px'};
     height: ${props => props.small ? '135px' : '270px'};
@@ -307,38 +407,13 @@ export const BattleCard3 = styled.div<{ small?: boolean; isRecruitActive?: boole
     height: ${props => props.small ? '120px' : '240px'};
   }
 
-  backdrop-filter: blur(10px);
-  border: 2px solid rgba(255, 255, 255, 0.1);
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  position: relative;
-  overflow: hidden;
-  
-  // Combined animations based on state
   animation: ${props => props.isRecruitableCard
     ? css`${recruitableCardAnimation} 1.5s ease-in-out infinite`
     : css`${floatAnimation3} 3s ease-in-out infinite`
   };
-  
-  &::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
-    transform: rotate(45deg);
-    pointer-events: none;
-  }
-  
-  &:hover {
-    transform: scale(1.05) translateY(-10px);
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    animation: ${glowAnimation} 2s ease-in-out infinite;
-  }
 
   ${props => props.isRecruitActive && css`
-    box-shadow: 0 0px 2px 10px dodgerblue;
+    box-shadow: 0 0 20px dodgerblue;
   `}
 `;
 
@@ -492,8 +567,8 @@ export const CardName1 = styled.span`
 
 export const ButtonSection = styled.div`
   display: flex;
-  gap: 1.5rem;
-  margin-top: 2rem;
+  // gap: 1.5rem;
+  // margin-top: 0.5rem;
   z-index: 1;
   background: rgba(255,255,255,0.05);
   padding: 1.5rem 2rem;
@@ -522,41 +597,26 @@ export const ButtonSection = styled.div`
 
 export const ActionButton = styled.button<{ variant?: string }>`
   padding: 1rem 2rem;
+  border-radius: 12px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
   
   @media (max-width: 768px) {
     padding: 0.8rem 1.5rem;
     font-size: 0.9rem;
     width: ${props => props.variant === 'retry' || props.variant === 'next' ? '100%' : 'auto'};
   }
-  
-  border-radius: 12px;
-  border: none;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  position: relative;
-  overflow: hidden;
-  
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(
-      120deg,
-      transparent,
-      rgba(255,255,255,0.4),
-      transparent
-    );
-    transition: 0.5s;
+
+  &:hover {
+    opacity: 0.9;
   }
-  
-  &:hover::before {
-    left: 100%;
+
+  &:active {
+    transform: translateY(1px);
   }
   
   ${props => {
@@ -566,32 +626,20 @@ export const ActionButton = styled.button<{ variant?: string }>`
           background: linear-gradient(135deg, #ff4757, #ff6b81);
           color: white;
           box-shadow: 0 4px 15px rgba(255,71,87,0.3);
-          &:hover { 
-            transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 6px 20px rgba(255,71,87,0.4);
-          }
         `;
       case 'retry-disabled':
         return `
-            background: linear-gradient(135deg, #ff4757, #ff6b81);
-            color: white;
-            box-shadow: 0 4px 15px rgba(138, 55, 62, 0.3);
-            cursor: not-allowed;
-            opacity: 0.7;
-            &:hover { 
-              transform: none;
-              box-shadow: none;
-            }
-          `;
+          background: linear-gradient(135deg, #ff4757, #ff6b81);
+          color: white;
+          box-shadow: 0 4px 15px rgba(138, 55, 62, 0.3);
+          cursor: not-allowed;
+          opacity: 0.7;
+        `;
       case 'sell':
         return `
           background: linear-gradient(135deg, #ffa502, #ffb731);
           color: white;
           box-shadow: 0 4px 15px rgba(255,165,2,0.3);
-          &:hover { 
-            transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 6px 20px rgba(255,165,2,0.4);
-          }
         `;
       case 'sell-disabled':
         return `
@@ -599,20 +647,12 @@ export const ActionButton = styled.button<{ variant?: string }>`
           color: rgba(255, 255, 255, 0.6);
           cursor: not-allowed;
           opacity: 0.7;
-          &:hover { 
-            transform: none;
-            box-shadow: none;
-          }
         `;
       case 'recruit':
         return `
           background: linear-gradient(135deg, #2ed573, #7bed9f);
           color: white;
           box-shadow: 0 4px 15px rgba(46,213,115,0.3);
-          &:hover { 
-            transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 6px 20px rgba(46,213,115,0.4);
-          }
         `;
       case 'recruit-disabled':
         return `
@@ -620,20 +660,12 @@ export const ActionButton = styled.button<{ variant?: string }>`
           color: rgba(255, 255, 255, 0.6);
           cursor: not-allowed;
           opacity: 0.7;
-          &:hover { 
-            transform: none;
-            box-shadow: none;
-          }
         `;
       case 'next':
         return `
           background: linear-gradient(135deg, #1e90ff, #70a1ff);
           color: white;
           box-shadow: 0 4px 15px rgba(30,144,255,0.3);
-          &:hover { 
-            transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 6px 20px rgba(30,144,255,0.4);
-          }
         `;
       case 'next-disabled':
         return `
@@ -642,20 +674,11 @@ export const ActionButton = styled.button<{ variant?: string }>`
           box-shadow: 0 4px 15px rgba(44, 77, 109, 0.3);
           cursor: not-allowed;
           opacity: 0.7;
-          &:hover { 
-            transform: none;
-            box-shadow: none;
-          }
         `;
       default:
         return `
-
           background: linear-gradient(135deg, #f1f2f6, #dfe4ea);
           color: #2f3542;
-          &:hover { 
-            transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 6px 20px rgba(223,228,234,0.4);
-          }
         `;
     }
   }}
@@ -705,6 +728,7 @@ export const FooterContent = styled.div`
   justify-content: space-between;
   align-items: center;
   padding: 0 1rem;
+  position: relative;
 
   @media (max-width: 768px) {
     flex-direction: column;
@@ -713,12 +737,29 @@ export const FooterContent = styled.div`
   }
 `;
 
+export const FooterButtonContainer = styled.div`
+  display: flex;
+  // flex-direction: row;
+  justify-content: space-between;
+`;
+
 export const CardList = styled.div`
   display: flex;
+  flex-direction: row;
   gap: 1rem;
-  overflow-x: auto;
   padding: 1rem;
-  max-width: calc(100vw - 300px);
+  max-width: 26%;
+  width: 26%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  
+  /* Hide scrollbar but keep functionality */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+  &::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+  }
 
   @media (max-width: 1024px) {
     max-width: calc(100vw - 200px);
@@ -728,32 +769,10 @@ export const CardList = styled.div`
     max-width: 100%;
     padding: 0.5rem;
   }
-  
-  &::-webkit-scrollbar {
-    height: 6px;
-  }
-  
-  &::-webkit-scrollbar-track {
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 3px;
-  }
-  
-  &::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 3px;
-    
-    &:hover {
-      background: rgba(255, 255, 255, 0.3);
-    }
-  }
 `;
 
 export const FooterButton = styled.button`
-  @media (max-width: 768px) {
-    padding: 0.6rem 1.2rem;
-    font-size: 0.8rem;
-  }
-
+  max-width: 150px;
   padding: 0.8rem 1.5rem;
   border-radius: 10px;
   background: linear-gradient(135deg, #2ed573, #7bed9f);
@@ -761,61 +780,80 @@ export const FooterButton = styled.button`
   color: white;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s ease;
   margin-left: 1rem;
   text-transform: uppercase;
   letter-spacing: 1px;
   box-shadow: 0 4px 15px rgba(46,213,115,0.3);
 
-  &:hover {
-    transform: translateY(-3px) scale(1.05);
-    box-shadow: 0 6px 20px rgba(46,213,115,0.4);
-  }
-`;
-
-export const FooterButtonDisabled = styled.button`
   @media (max-width: 768px) {
     padding: 0.6rem 1.2rem;
     font-size: 0.8rem;
   }
 
+  &:hover {
+    opacity: 0.9;
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+`;
+
+export const FooterButtonDisabled = styled.button`
+  max-width: 150px;
   padding: 0.8rem 1.5rem;
   border-radius: 10px;
   background: linear-gradient(135deg, #1a472a, #2d5a3f);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  color: white;
+  color: rgba(255, 255, 255, 0.6);
   font-weight: 600;
   cursor: not-allowed;
-  transition: all 0.3s ease;
   margin-left: 1rem;
   text-transform: uppercase;
   letter-spacing: 1px;
   opacity: 0.7;
   box-shadow: 0 4px 15px rgba(26,71,42,0.3);
+
+  @media (max-width: 768px) {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.8rem;
+  }
 `;
 
 export const BattleResultNotification = styled.span`
-  color: #a5b4fc;
+  color: #ffd700;  // Changed to gold color
   text-align: center;
-  margin-top: 1rem;
-  font-size: 24px;
-  font-weight: 600;
+  margin-top: 0.2rem;
+  font-size: 36px;  // Increased from 24px
+  font-weight: 700;  // Increased from 600
   display: inline;
   text-shadow: 
-    0 0 10px rgba(165, 180, 252, 0.5),
-    0 0 20px rgba(165, 180, 252, 0.3);
+    0 0 20px rgba(255, 215, 0, 0.5),
+    0 0 40px rgba(255, 215, 0, 0.3),
+    0 0 60px rgba(255, 215, 0, 0.2);  // Enhanced glow effect
   font-family: 'Poppins', sans-serif;
+  letter-spacing: 1px;
+  
+  @media (max-width: 768px) {
+    font-size: 28px;
+  }
 `;
 
 export const BattleResultReason = styled.span`
-  color: #a5b4fc;
+  color: #e2e8f0;  // Changed to lighter color
   text-align: center;
-  font-size: 20px;
-  font-weight: 400;
+  font-size: 24px;  // Increased from 20px
+  font-weight: 500;  // Increased from 400
   text-shadow: 
-    0 0 10px rgba(165, 180, 252, 0.5),
-    0 0 20px rgba(165, 180, 252, 0.3);
+    0 0 15px rgba(226, 232, 240, 0.5),
+    0 0 30px rgba(226, 232, 240, 0.3);  // Enhanced glow effect
   font-family: 'Poppins', sans-serif;
+  margin-top: 0.1rem;
+  display: block;
+  
+  @media (max-width: 768px) {
+    font-size: 20px;
+  }
 `;
 
 export const MultiplyMarkOverlay = styled.div<{ isVisible: boolean }>`
@@ -837,5 +875,109 @@ export const MultiplyMarkOverlay = styled.div<{ isVisible: boolean }>`
     font-size: 8rem;
     font-weight: bold;
     text-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+  }
+`;
+
+export const RestartButton = styled.button`
+  padding: 0.8rem 1.5rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ff6b6b, #ff8787);
+  border: none;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+  min-width: 150px;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      120deg,
+      transparent,
+      rgba(255, 255, 255, 0.4),
+      transparent
+    );
+    transition: 0.5s;
+  }
+  
+  &:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+    
+    &::before {
+      left: 100%;
+    }
+  }
+
+  &:active {
+    transform: translateY(1px) scale(0.98);
+  }
+
+  @media (max-width: 768px) {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+  }
+`;
+
+export const BattleEffects = styled.div<{ active: boolean }>`
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 200px;
+  height: 200px;
+  pointer-events: none;
+  z-index: 10;
+  opacity: ${props => props.active ? 1 : 0};
+  transition: opacity 0.3s ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, 
+      rgba(255, 215, 0, 0.3),
+      rgba(255, 140, 0, 0.2),
+      transparent 70%
+    );
+    border-radius: 50%;
+    animation: ${battleEffectAnimation} 1.5s ease-in-out infinite;
+  }
+
+  // Add sparkles
+`;
+
+export const VSDisplay = styled.div`
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  font-size: 5rem;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.8);
+  text-shadow: 
+    0 0 10px rgba(255, 255, 255, 0.3),
+    0 0 20px rgba(255, 255, 255, 0.2);
+  animation: ${vsAnimation} 2s ease-in-out infinite;
+  user-select: none;
+  font-family: 'Poppins', sans-serif;
+
+  &::before {
+    content: 'VS';
+  }
+
+  @media (max-width: 768px) {
+    font-size: 3rem;
   }
 `;

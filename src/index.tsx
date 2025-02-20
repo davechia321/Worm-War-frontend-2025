@@ -6,6 +6,8 @@ import ReactDOM from 'react-dom/client';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { WagmiProvider } from 'wagmi';
 import { RainbowKitProvider } from '@rainbow-me/rainbowkit';
+import { StyleSheetManager } from 'styled-components';
+import isPropValid from '@emotion/is-prop-valid';
 
 import App from './App';
 import { config } from './utils/wagmi'
@@ -21,9 +23,11 @@ root.render(
     <WagmiProvider config={config}>
       <QueryClientProvider client={queryClient}>
         <RainbowKitProvider>
+          <StyleSheetManager shouldForwardProp={isPropValid}>
 
           <App />
         
+          </StyleSheetManager>
         </RainbowKitProvider>
       </QueryClientProvider>
     </WagmiProvider>

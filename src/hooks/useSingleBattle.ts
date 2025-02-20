@@ -1,5 +1,5 @@
 import { useGlobalContext } from "../context";
-import { battleProvider } from "../service";
+import { singleBattleProvider } from "../service";
 import { toast } from "react-toastify";
 import useCards from "./useCards";
 import useLoading from "./useLoading";
@@ -11,7 +11,7 @@ const useBattle = () => {
 
     const getInitBattle = async () => {
         try {
-            const result = await battleProvider.getInitBattle();
+            const result = await singleBattleProvider.getInitBattle();
             const _battle = result;
             update({ battle: _battle });
             // after get init battle, added imgUrl
@@ -38,7 +38,7 @@ const useBattle = () => {
             }
             ActionLoadingTrue();
             SummonLoadingTrue();
-            const result = await battleProvider.summonCard();
+            const result = await singleBattleProvider.summonCard();
             const { battle, judgement }: any = result;
             SummonLoadingFalse();
 
@@ -73,8 +73,8 @@ const useBattle = () => {
             const _battle = state.battle;
             _battle.myCards[replaceCardIndex] = summonedCard;
             update({ battle: { ...state.battle, myCards: _battle.myCards } });
-            await battleProvider.recruitCard(summonedCardId, replaceCardId);
-            
+            await singleBattleProvider.recruitCard(summonedCardId, replaceCardId);
+
             RecruitAvailableFalse();
 
         } catch (error: any) {
@@ -92,7 +92,7 @@ const useBattle = () => {
             ActionLoadingTrue();
             RecruitAvailableFalse();
             console.log("state.loading changed", state.loading);
-            await battleProvider.sellCard(cardId);
+            await singleBattleProvider.sellCard(cardId);
             update({ battle: { ...state.battle, summonedCard: null } });
         } catch (error: any) {
             toast.error("Failed to sell card");
@@ -142,7 +142,7 @@ const useBattle = () => {
             const _battle = state.battle;
             _battle.myCards[replaceCardIndex] = enemyCard;
             update({ battle: { ...state.battle, myCards: _battle.myCards } });
-            await battleProvider.recruitEnemyCard(enemyCardId, cardId);
+            await singleBattleProvider.recruitEnemyCard(enemyCardId, cardId);
             RecruitAvailableTrue();
         } catch (error: any) {
             toast.error("Failed to recruit enemy card");
@@ -179,7 +179,7 @@ const useBattle = () => {
             SummonLoadingTrue();
             update({ battle: { ...state.battle, summonedCard: card } });
 
-            const result = await battleProvider.selectCard(cardId);
+            const result = await singleBattleProvider.selectCard(cardId);
             const { judgement }: any = result;
             update({ judgement });
 
@@ -187,7 +187,6 @@ const useBattle = () => {
 
             if (judgement.battleResult == "true") return;
 
-            toast.error("Failed to select card");
             const cardIndex = state.battle.myCards.findIndex((card: any) => card.id == cardId);
             const _battle = state.battle;
 
@@ -203,15 +202,32 @@ const useBattle = () => {
             SummonLoadingFalse();
             console.log(error.message);
         }
-
     }
 
-
+    const deleteBattle = async () => {
+        try {
+            await singleBattleProvider.deleteBattle();
+            update({
+                battle: null, judgement: {
+                    battleResult: null,
+                    reason: null
+                }, loading: {
+                    isPageLoading: false,
+                    summoning: false,
+                    isActionLoading: false,
+                    isRecruitAvailable: false,
+                }
+            });
+        } catch (error: any) {
+            toast.error("Failed to delete battle");
+            console.log(error.message);
+        }
+    }
 
     const _getBattle = async () => {
         try {
             ActionLoadingTrue();
-            const result = await battleProvider.getBattle();
+            const result = await singleBattleProvider.getBattle();
             const battle = result;
             update({ battle: battle, judgement: { ...state.judgement, battleResult: null, reason: null } });
 
@@ -252,7 +268,8 @@ const useBattle = () => {
         nextRoundBattle,
         sellCard,
         recruitEnemyCard,
-        selectCard
+        selectCard,
+        deleteBattle
     }
 }
 

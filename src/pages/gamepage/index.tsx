@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { BattleCard3, BattleCard2, BattleCard1, BattleLevel, BattleSection, CardContainer, GameFooter, GamePageContainer, CardName, EnemyCardImage, SummonedCardImage, BattleResultNotification, BattleResultReason, ActionButton, FooterContent, CardList, FooterButtonDisabled, FooterButton, CardImage, CardName1, ButtonSection } from "./index.element";
-import useBattle from "../../hooks/useBattle";
+import { BattleCard3, BattleCard2, BattleCard1, BattleLevel, BattleSection, CardContainer, GameFooter, GamePageContainer, CardName, EnemyCardImage, SummonedCardImage, BattleResultNotification, BattleResultReason, ActionButton, FooterContent, FooterButtonContainer, CardList, FooterButtonDisabled, FooterButton, CardImage, CardName1, ButtonSection, RestartButton, BattleEffects, VSDisplay } from "./index.element";
+import useBattle from "../../hooks/useSingleBattle";
+import { useNavigate } from "react-router-dom";
 
 import questionMark from "../../assets/images/question-mark.webp";
 import useLoading from "../../hooks/useLoading";
@@ -9,6 +10,7 @@ import useContract from "../../hooks/useContract";
 
 const GamePage: React.FC = () => {
 
+    const navigate = useNavigate()
     const {
         battle, judgement,
         getInitBattle,
@@ -18,27 +20,29 @@ const GamePage: React.FC = () => {
         nextRoundBattle,
         sellCard,
         recruitEnemyCard,
-        selectCard
+        selectCard,
+        deleteBattle
     }: any = useBattle();
     const { isRecruitAvailable } = useLoading();
-    const { userInfo, getUserInfo } = useUser();
+    const { userInfo, getUserInfo, getInitUserInfo } = useUser();
     const [recruitId, setRecruitId] = useState<any>(null);
     const { summoning, isActionLoading, ActionLoadingTrue, ActionLoadingFalse }: any = useLoading();
     const { nftCards, makeNFTCard, getNFTCards }: any = useContract();
 
-
-
-
-    useEffect(() => {
-        if (!battle) {
-            console.log("GamePage")
-            getInitBattle();
-        }
-    }, [])
+    // useEffect(() => {
+    //     if (!battle) {
+    //         console.log("GamePage")
+    //         getInitBattle();
+    //     }
+    // }, [])
     
     useEffect(() => {
-        getNFTCards();
-        getUserInfo();
+        if (!!battle) {
+            getNFTCards();
+            getUserInfo();
+        } else {
+            getInitBattle();
+        }
     }, [battle])
 
     const summon = async () => {
@@ -85,6 +89,12 @@ const GamePage: React.FC = () => {
         setRecruitId(null);
     }
 
+    const restartBattle = async () => {
+        await deleteBattle();
+        await getInitUserInfo();
+        console.log('battle', battle, judgement)
+    }
+
     const makeToNFTCard = async (cardId: string) => {
         if (isActionLoading === true) return;
         ActionLoadingTrue();
@@ -94,8 +104,19 @@ const GamePage: React.FC = () => {
         console.log(nftCards);
     }
 
-    const Price = Math.floor(battle?.level / 5) * 10 + 10;
-    const enemyPrice = (Math.floor(battle?.level / 5) * 1 + 100) + 2000;
+    const Price = 2 * Math.floor(battle?.level / 5) * 10 + 10;
+    const enemyPrice = (Math.floor(battle?.level / 5) * 10 + 100) + 500;
+
+    // Update the handleWheel function with proper TypeScript types
+    const handleWheel = (event: React.WheelEvent<HTMLDivElement>) => {
+        const container = event.currentTarget;
+        event.preventDefault();
+        container.scrollLeft += event.deltaY;
+    };
+
+    const cancelRecruit = () => {
+        setRecruitId(null);
+    };
 
     return (
         <GamePageContainer>
@@ -108,7 +129,6 @@ const GamePage: React.FC = () => {
                 <div className="corner bottom-right" />
 
                 <CardContainer>
-
                     <BattleCard1 summoning={summoning}>
                         <CardName>
                             <h3>{battle?.enemyCard?.name}</h3>
@@ -140,6 +160,14 @@ const GamePage: React.FC = () => {
                             loser={judgement?.battleResult !== null ? (judgement?.battleResult === "false" ? false : true) : false}
                         />
                     </BattleCard1>
+
+                    <VSDisplay />
+
+                    <BattleEffects active={judgement?.battleResult === null}>
+                        {[...Array(12)].map((_, i) => (
+                            <div key={i} className="sparkle" />
+                        ))}
+                    </BattleEffects>
 
                     <BattleCard2 summoning={summoning}>
                         <CardName>{battle?.summonedCard?.name || "Summon or choose a creature below"}</CardName>
@@ -189,7 +217,11 @@ const GamePage: React.FC = () => {
                 </>
 
                 <ButtonSection>
-                    {
+                    {recruitId === "summonedCard" ? (
+                        <ActionButton variant="retry" onClick={cancelRecruit}>
+                            Cancel Recruit
+                        </ActionButton>
+                    ) : (
                         judgement !== null && (
                             judgement.battleResult !== null ? (
                                 judgement.battleResult === "false" ? (
@@ -252,18 +284,19 @@ const GamePage: React.FC = () => {
 
                             )
                         )
-                    }
+                    )}
                 </ButtonSection>
             </BattleSection>
 
             <GameFooter>
                 <FooterContent>
-                    <CardList>
+                    <CardList onWheel={handleWheel}>
                         {
                             battle?.myCards?.map((card: any) => (
                                 <BattleCard3
                                     key={card.id}
                                     small
+                                    active={true}
                                     style={(!isActionLoading && card?.owner) ? { border: "4px solid green" } : {}}
                                     isRecruitableCard={recruitId !== null ? true : false}
                                     onClick={() => select(card?.id)}
@@ -273,8 +306,6 @@ const GamePage: React.FC = () => {
                                         makeToNFTCard(card?.id);
                                     }}
                                 >
-
-
                                     <CardImage
                                         src={card?.imgUrl || questionMark}
                                         alt={card?.name || "my-card"}
@@ -286,7 +317,7 @@ const GamePage: React.FC = () => {
                         }
                     </CardList>
 
-                    <div>
+                    <FooterButtonContainer>
                         {
                             userInfo && userInfo?.gold < Price ? (
                                 <FooterButtonDisabled disabled>You need more gold than {Price}</FooterButtonDisabled>
@@ -306,21 +337,40 @@ const GamePage: React.FC = () => {
                                 isActionLoading ? (
                                     <FooterButtonDisabled>Recruit Enemy ({enemyPrice})</FooterButtonDisabled>
                                 ) : (
-                                    <FooterButton
-                                        onClick={() => {
-                                            setRecruitId("enemyCard");
-                                        }}
-                                    >Recruit Enemy ({enemyPrice})</FooterButton>
+                                    recruitId === "enemyCard" ? (
+                                        <FooterButton 
+                                            onClick={cancelRecruit}
+                                            style={{
+                                                background: 'linear-gradient(135deg, #ff4757, #ff6b81)',
+                                                boxShadow: '0 4px 15px rgba(255,71,87,0.3)'
+                                            }}
+                                        >
+                                            Cancel Recruit
+                                        </FooterButton>
+                                    ) : (
+                                        <FooterButton
+                                            onClick={() => {
+                                                setRecruitId("enemyCard");
+                                            }}
+                                        >Recruit Enemy ({enemyPrice})</FooterButton>
+                                    )
                                 )
                             )
                         }
-                    </div>
+                    <FooterButton 
+                        onClick={restartBattle}
+                        title="Start a new battle from the beginning"
+                    >
+                        Restart Battle
+                    </FooterButton>
+                    </FooterButtonContainer>
 
-                    <CardList>
+                    <CardList onWheel={handleWheel}>
                         {
                             nftCards?.map((nftCard: any) => (
                                 <BattleCard3
                                     key={nftCard.id}
+                                    active={nftCard?.energy > 0 ? true : false}
                                     small
                                     style={!isActionLoading ? { border: "4px solid green" } : {}}
                                     isRecruitableCard={recruitId !== null ? true : false}

@@ -19,15 +19,15 @@ const contractProvider = {
 
 
 
-    makeNFTCard: async (cardId: string) => {
+    // makeNFTCard: async (cardId: string) => {
 
-        await userProvider.setSignature();
-        const response = await axios.post(`${serverUrl}/contract/makeNFTCard`, { cardId });
-        if(response.data.status === "failed") {
-            throw new Error(response.data.message);
-        }
-        return response.data.data;
-    },
+    //     await userProvider.setSignature();
+    //     const response = await axios.post(`${serverUrl}/contract/makeNFTCard`, { cardId });
+    //     if(response.data.status === "failed") {
+    //         throw new Error(response.data.message);
+    //     }
+    //     return response.data.data;
+    // },
 
 
     getAdminSignature: async (cardId: string) => {
