@@ -170,10 +170,10 @@ const GamePage: React.FC = () => {
                                     zIndex: 20,
                                     inset: 0,
                                     alignItems: "center",
-
                                     justifyContent: "center",
                                     margin: 0,
                                     userSelect: "none",
+                                    transform: "translate(0%, 0%)",
                                 }}>
                                     X
                                 </h2>
@@ -201,15 +201,17 @@ const GamePage: React.FC = () => {
                         {
                             judgement?.battleResult !== null && judgement?.battleResult === "false" && (
                                 <h2 style={{
-                                    zIndex: 1000,
                                     position: "absolute",
-                                    top: "80px",
-                                    right: "70px",
-                                    color: "red",
-
-                                    fontSize: "160px",
-                                    fontWeight: "bold"
-
+                                    color: "rgba(255, 0, 0, 0.7)",
+                                    fontSize: "112px",
+                                    zIndex: 20,
+                                    inset: 0,
+                                    display: "flex",
+                                    alignItems: "center",
+                                    justifyContent: "center",
+                                    margin: 0,
+                                    userSelect: "none",
+                                    transform: "translate(0%, 0%)",
                                 }}>
                                     X
                                 </h2>
