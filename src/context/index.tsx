@@ -9,6 +9,7 @@ const useGlobalContext = () => {
 const INIT_STATE = {
 
     battle: null,
+    backgroundImg : "https://res.cloudinary.com/dsw90mjh7/image/upload/v1740152361/eivgmiivwsjg5kv17utj.jpg",
     nftCards: [],
 
     socket: null,

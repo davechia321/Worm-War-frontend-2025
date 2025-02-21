@@ -11,6 +11,8 @@ const scrollLeft = keyframes`
 
 export const TopPageWrapper = styled.div`
   flex: 1;
+  max-width: 100%;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -20,7 +22,7 @@ export const TopPageWrapper = styled.div`
   overflow: hidden;
 `;
 
-export const NFTCardGrid = styled.div<{ isPaused? : boolean }>`
+export const NFTCardGrid = styled.div<{ isPaused?: boolean; shouldAnimate?: boolean }>`
   display: flex;
   gap: 32px;
   width: fit-content;
@@ -29,7 +31,7 @@ export const NFTCardGrid = styled.div<{ isPaused? : boolean }>`
   overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
   scroll-behavior: smooth;
-  animation: ${scrollLeft} 100s linear infinite;
+  animation: ${props => props.shouldAnimate ? css`${scrollLeft} 100s linear infinite` : 'none'};
   animation-play-state: ${props => props.isPaused ? 'paused' : 'running'};
   cursor: grab;
   user-select: none;

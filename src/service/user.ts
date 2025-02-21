@@ -1,5 +1,5 @@
 import axios from "axios"
-import { serverUrl } from "./index"
+import { config } from "../config"
 
 const userProvider = {
     setSignature: async () => {
@@ -10,7 +10,7 @@ const userProvider = {
     login: async (signature: string) => {
         console.log(signature)
         await userProvider.setSignature();
-        const response = await axios.post(`${serverUrl}/login`, { signature })
+        const response = await axios.post(`${config.serverUrl}/login`, { signature })
         if(response.data.status === "failed") {
             throw new Error(response.data.message);
         }
@@ -20,7 +20,7 @@ const userProvider = {
 
     getUserInfo: async () => {
         await userProvider.setSignature();
-        const response = await axios.get(`${serverUrl}/user`)
+        const response = await axios.get(`${config.serverUrl}/user`)
         if(response.data.status === "failed") {
             throw new Error(response.data.message);
         }
@@ -30,7 +30,7 @@ const userProvider = {
 
     getInitUserInfo: async () => {
         await userProvider.setSignature();
-        const response = await axios.get(`${serverUrl}/user/init`)
+        const response = await axios.get(`${config.serverUrl}/user/init`)
         if(response.data.status === "failed") {
             throw new Error(response.data.message);
         }
@@ -40,7 +40,7 @@ const userProvider = {
 
     updateuserInfo: async (params: User) => {
         await userProvider.setSignature();
-        const response = await axios.put(`${serverUrl}/user`, params)
+        const response = await axios.put(`${config.serverUrl}/user`, params)
         if(response.data.status === "failed") {
             throw new Error(response.data.message);
         }

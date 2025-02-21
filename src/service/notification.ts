@@ -1,10 +1,11 @@
 import axios from "axios";
-import {serverUrl, userProvider} from ".";
+import { userProvider } from ".";
+import { config } from "../config";
 
 const notificationProvider = {
     getAllNotifications : async () => {
         await userProvider.setSignature();
-        const response = await axios.get(`${serverUrl}/notification/getAll`)
+        const response = await axios.get(`${config.serverUrl}/notification/getAll`)
 
         if(response.data.status === "failed") {
             throw new Error(response.data.message) 

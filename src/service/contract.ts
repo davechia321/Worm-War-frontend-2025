@@ -1,4 +1,5 @@
-import { serverUrl, userProvider } from ".";
+import { config } from "../config";
+import { userProvider } from ".";
 import axios from "axios";
 
 
@@ -6,7 +7,7 @@ const contractProvider = {
 
     getNFTCards: async () => {
         await userProvider.setSignature();
-        const response = await axios.get(`${serverUrl}/contract/getNFTCards`);
+        const response = await axios.get(`${config.serverUrl}/contract/getNFTCards`);
         if(response.data.status === "failed") {
             throw new Error(response.data.message);
         }
@@ -30,7 +31,7 @@ const contractProvider = {
 
     getAdminSignature: async (cardId: string) => {
         await userProvider.setSignature();
-        const response = await axios.get(`${serverUrl}/contract/getSignature/${cardId}`);
+        const response = await axios.get(`${config.serverUrl}/contract/getSignature/${cardId}`);
         if(response.data.status === "failed") {
             throw new Error(response.data.message);
         }

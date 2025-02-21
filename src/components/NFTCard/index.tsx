@@ -13,7 +13,7 @@ const NFTCard: React.FC<NFTCardProps> = ({ image, title, description, onClick })
     <NFTCardWrapper onClick={onClick}>
       <NFTImage src={image} alt={title} />
       <NFTTitle>{title}</NFTTitle>
-      <NFTDescription>{description}</NFTDescription>
+      {/* <NFTDescription>{description}</NFTDescription> */}
     </NFTCardWrapper>
   );
 };

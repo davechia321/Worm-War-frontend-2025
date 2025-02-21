@@ -1,10 +1,11 @@
 import axios from "axios"
-import { serverUrl, userProvider } from "./index"
+import { userProvider } from "./index"
+import { config } from "../config"
 
 const cardProvider = {
     getCards: async () => {
         await userProvider.setSignature();
-        const response = await axios.get(`${serverUrl}/cards`);
+        const response = await axios.get(`${config.serverUrl}/cards`);
         if(response.data.status === "failed") {
             throw new Error(response.data.message);
         }
@@ -15,7 +16,7 @@ const cardProvider = {
     getCardImage: async (cardName: string, cardId: string) => {
         console.log(cardName, cardId);
         await userProvider.setSignature();
-        const response = await axios.get(`${serverUrl}/card/img/${cardName}/${cardId}`);
+        const response = await axios.get(`${config.serverUrl}/card/img/${cardName}/${cardId}`);
         if(response.data.status == "failed"){
             throw new Error("image creater failed");
         }

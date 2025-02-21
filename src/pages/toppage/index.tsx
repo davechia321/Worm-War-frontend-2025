@@ -31,6 +31,7 @@ const TopPage: React.FC = () => {
     title: string;
     description: string;
   }>(null);
+  const [shouldAnimate, setShouldAnimate] = useState(false);
 
   const gridRef = useRef<HTMLDivElement>(null);
 
@@ -63,6 +64,39 @@ const TopPage: React.FC = () => {
     }
   }, [isWalletConnected]);
 
+  useEffect(() => {
+    const checkOverflow = () => {
+      if (gridRef.current) {
+        const isOverflowing = gridRef.current.scrollWidth > gridRef.current.clientWidth;
+        setShouldAnimate(isOverflowing);
+      }
+    };
+
+    checkOverflow();
+    window.addEventListener('resize', checkOverflow);
+
+    return () => window.removeEventListener('resize', checkOverflow);
+  }, [nftCards]);
+
+  const handleWheel = useCallback((event: WheelEvent) => {
+    if (gridRef.current) {
+      event.preventDefault();
+      gridRef.current.scrollLeft += event.deltaY;
+    }
+  }, []);
+
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (grid) {
+      grid.addEventListener('wheel', handleWheel, { passive: false });
+    }
+    return () => {
+      if (grid) {
+        grid.removeEventListener('wheel', handleWheel);
+      }
+    };
+  }, [handleWheel]);
+
   if (isPageLoading) {
     return <PageLoading />
   }
@@ -73,9 +107,10 @@ const TopPage: React.FC = () => {
       <NFTCardGrid
         ref={gridRef}
         isPaused={!!selectedNft}
+        shouldAnimate={shouldAnimate}
       >
         {
-          localStorage.getItem("signature") && isWalletConnected ? (
+          !!localStorage.getItem("signature") && isWalletConnected ? (
             (nftCards && nftCards.length > 0) ? nftCards?.map((nft: any, index: any) => (
                 <NFTCard
                   key={`nft-${index}`}
@@ -86,8 +121,21 @@ const TopPage: React.FC = () => {
                 />
             )) : <></>
           ) : (
-            <div>
-              <p>Please connect your wallet to view your NFT collection.</p>
+            <div style={{
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              padding: '2rem',
+              backgroundColor: 'rgba(255, 255, 255, 0.1)',
+              borderRadius: '12px',
+              margin: '1rem'
+            }}>
+              <p style={{
+                color: '#fff',
+                fontSize: '1.2rem',
+                fontWeight: 500,
+                textAlign: 'center'
+              }}>Please connect your wallet to view your NFT collection.</p>
             </div>
           )
         }

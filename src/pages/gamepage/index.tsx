@@ -12,7 +12,7 @@ const GamePage: React.FC = () => {
 
     const navigate = useNavigate()
     const {
-        battle, judgement,
+        battle, judgement, backgroundImg,
         getInitBattle,
         summonCard,
         recruitCard,
@@ -21,25 +21,33 @@ const GamePage: React.FC = () => {
         sellCard,
         recruitEnemyCard,
         selectCard,
-        deleteBattle
+        deleteBattle,
+        getBackgroundImg
     }: any = useBattle();
     const { isRecruitAvailable } = useLoading();
     const { userInfo, getUserInfo, getInitUserInfo } = useUser();
     const [recruitId, setRecruitId] = useState<any>(null);
     const { summoning, isActionLoading, ActionLoadingTrue, ActionLoadingFalse }: any = useLoading();
     const { nftCards, makeNFTCard, getNFTCards }: any = useContract();
-
+    const [level, setLevel] = useState(1)
+    
     // useEffect(() => {
     //     if (!battle) {
     //         console.log("GamePage")
     //         getInitBattle();
     //     }
     // }, [])
+    useEffect(() => {
+        getBackgroundImg(battle?.level)
+    }, [level])
 
     useEffect(() => {
         if (!!battle) {
             getNFTCards();
             getUserInfo();
+            if((battle?.level % 5) === 0) {
+                setLevel(battle.level)
+            }
         } else {
             getInitBattle();
         }
@@ -104,7 +112,7 @@ const GamePage: React.FC = () => {
         console.log(nftCards);
     }
 
-    const Price = 2 * Math.floor(battle?.level / 5) * 10 + 10;
+    const Price = Math.floor(battle?.level / 5) * 10 + 10;
     const enemyPrice = (Math.floor(battle?.level / 5) * 10 + 100) + 500;
 
     // Update the handleWheel function with proper TypeScript types
@@ -138,7 +146,7 @@ const GamePage: React.FC = () => {
     };
 
     return (
-        <GamePageContainer>
+        <GamePageContainer backgroundImg = {backgroundImg}>
             <BattleLevel>Battle Level: {battle?.level}</BattleLevel>
 
             <BattleSection>
@@ -188,7 +196,7 @@ const GamePage: React.FC = () => {
                         ))}
                     </BattleEffects>
 
-                    <BattleCard2 summoning={summoning}>
+                    <BattleCard2 summoning={summoning} isPadding={!!battle?.summonedCard?.imgUrl}>
                         <CardName>{battle?.summonedCard?.name || "Summon or choose a creature below"}</CardName>
                         {
                             judgement?.battleResult !== null && judgement?.battleResult === "false" && (

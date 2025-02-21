@@ -77,7 +77,6 @@ const HeaderComponent: React.FC = () => {
       console.log("userInfo?.gold", userInfo);
     }
 
-    console.log(userInfo)
   }, []);
 
   return (
@@ -96,16 +95,19 @@ const HeaderComponent: React.FC = () => {
         </HamburgerButton>
         <Nav isOpen={isOpen}>
 
-          <Gold>GOLD: {userInfo?.gold}</Gold>
+          {!!isWalletConnected && userInfo?.address && (
+            <Gold>GOLD: {userInfo?.gold}</Gold>
+          )}
+
           {isWalletConnected ? (
-            <NavLinkButton onClick={disconnect}>Disconnect</NavLinkButton>
+              <NavLinkButton onClick={disconnect}>Disconnect</NavLinkButton>
           ) : (
             <ConnectButton />
           )}
         </Nav>
 
-        { userInfo?.address === "0x02C46238E2FE2A0164dd664643F68F675aaed84a" &&
-          <NavLinkButton onClick={ () => navigate("./contract-panel") }>notification</NavLinkButton>
+        {userInfo && userInfo?.address === process.env.ADMIN_PUBLIC_KEY &&
+          <NavLinkButton onClick={() => navigate("./contract-panel")}>notification</NavLinkButton>
         }
         <Overlay isOpen={isOpen} onClick={closeMenu} />
       </HeaderWrapper>

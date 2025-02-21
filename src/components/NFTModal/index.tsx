@@ -27,7 +27,7 @@ const NFTModal: React.FC<NFTModalProps> = ({ isOpen, onClose, nft }) => {
         <CloseButton onClick={onClose}>&times;</CloseButton>
         <NFTImage src={nft?.image} alt={nft?.title} />
         <NFTTitle>{nft?.title}</NFTTitle>
-        <NFTDescription>{nft?.description}</NFTDescription>
+        {/* <NFTDescription>{nft?.description}</NFTDescription> */}
       </ModalContent>
     </ModalOverlay>
   );

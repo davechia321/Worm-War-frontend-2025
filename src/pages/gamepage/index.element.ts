@@ -110,11 +110,11 @@ const battleCardBase = css`
   }
 `;
 
-export const GamePageContainer = styled.div`
-  height: 100vh;
+export const GamePageContainer = styled.div<{ backgroundImg? : string}>`
   position: relative;
-  padding: 4rem 2rem 4rem 2rem;
-  background: url(${backgroundImage}) no-repeat center center fixed;
+  min-height: calc(100vh - 160px);
+  margin: 40px 0;
+  background: ${ props => `url(${props.backgroundImg}) no-repeat center center fixed`};
   background-size: cover;
   display: flex;
   flex-direction: column;
@@ -143,12 +143,12 @@ export const BattleSection = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2rem;
-  width: 100%;
+  gap: 1rem;
+  width: 95%;
   max-width: 1200px;
-  min-height: 480px;
+  min-height: 500px;
   position: relative;
-  padding: 3rem 2rem;
+  padding: 3rem 3rem;
   background: rgba(255, 255, 255, 0.02);
   border-radius: 30px;
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -159,7 +159,15 @@ export const BattleSection = styled.div`
   animation: ${battleFlashAnimation} 3s ease-in-out infinite;
 
   @media (max-width: 1024px) {
-    padding: 2rem 1rem;
+    min-height: 450px;
+    padding: 2.5rem 2rem;
+    gap: 2rem;
+  }
+
+  @media (max-width: 768px) {
+    width: 98%;
+    min-height: 400px;
+    padding: 2rem 1.5rem;
     gap: 1.5rem;
   }
 
@@ -282,13 +290,13 @@ export const BattleSection = styled.div`
 
 export const CardContainer = styled.div`
   display: flex;
-  gap: 8rem;
+  gap: 10rem;
   justify-content: center;
   align-items: center;
   position: relative;
   z-index: 1;
   width: 100%;
-  padding: 2rem;
+  padding: 1.5rem;
 
   // Add energy beam effect between cards
   &::before {
@@ -311,7 +319,7 @@ export const CardContainer = styled.div`
   }
 
   @media (max-width: 1024px) {
-    gap: 4rem;
+    gap: 3rem;
     padding: 1rem;
   }
 
@@ -337,12 +345,12 @@ export const BattleCard1 = styled.div<{ small?: boolean; summoning?: boolean }>`
   ${battleCardBase}
   border-radius: ${props => props.small ? '12px' : '20px'};
   padding: ${props => props.small ? '0.5rem' : '1rem'};
-  width: ${props => props.small ? '100px' : '250px'};
-  height: ${props => props.small ? '120px' : '300px'};
+  width: ${props => props.small ? '100px' : '220px'};
+  height: ${props => props.small ? '120px' : '270px'};
   
   @media (max-width: 1024px) {
-    width: ${props => props.small ? '90px' : '220px'};
-    height: ${props => props.small ? '135px' : '270px'};
+    width: ${props => props.small ? '90px' : '200px'};
+    height: ${props => props.small ? '135px' : '250px'};
   }
 
   @media (max-width: 768px) {
@@ -355,16 +363,16 @@ export const BattleCard1 = styled.div<{ small?: boolean; summoning?: boolean }>`
   `}
 `;
 
-export const BattleCard2 = styled.div<{ small?: boolean; summoning?: boolean }>`
+export const BattleCard2 = styled.div<{ small?: boolean; summoning?: boolean; isPadding?: boolean }>`
   ${battleCardBase}
   border-radius: ${props => props.small ? '12px' : '20px'};
-  padding: ${props => props.small ? '0.5rem' : '1rem'};
-  width: ${props => props.small ? '100px' : '250px'};
-  height: ${props => props.small ? '120px' : '300px'};
+  padding: ${props => !!props.isPadding ? '1rem' : '0rem'};
+  width: ${props => props.small ? '100px' : '220px'};
+  height: ${props => props.small ? '120px' : '270px'};
   
   @media (max-width: 1024px) {
-    width: ${props => props.small ? '90px' : '220px'};
-    height: ${props => props.small ? '135px' : '270px'};
+    width: ${props => props.small ? '90px' : '200px'};
+    height: ${props => props.small ? '135px' : '250px'};
   }
 
   @media (max-width: 768px) {
@@ -544,7 +552,7 @@ export const CardName = styled.div`
   
   h3 {
     margin: 0;
-    font-size: 1.4rem;
+    font-size: 16px;
   }
 `;
 
@@ -829,8 +837,8 @@ export const BattleResultNotification = styled.span`
   color: #ffd700;  // Changed to gold color
   text-align: center;
   margin-top: 0.2rem;
-  font-size: 36px;  // Increased from 24px
-  font-weight: 700;  // Increased from 600
+  font-size: 24px;  // Increased from 24px
+  font-weight: 600;  // Increased from 600
   display: inline;
   text-shadow: 
     0 0 20px rgba(255, 215, 0, 0.5),
@@ -847,14 +855,15 @@ export const BattleResultNotification = styled.span`
 export const BattleResultReason = styled.span`
   color: #e2e8f0;  // Changed to lighter color
   text-align: center;
-  font-size: 24px;  // Increased from 20px
-  font-weight: 500;  // Increased from 400
+  font-size: 20px;  // Increased from 20px
+  font-weight: 400;  // Increased from 400
   text-shadow: 
     0 0 15px rgba(226, 232, 240, 0.5),
     0 0 30px rgba(226, 232, 240, 0.3);  // Enhanced glow effect
   font-family: 'Poppins', sans-serif;
   margin-top: 0.1rem;
   display: block;
+  width: 50%;
   
   @media (max-width: 768px) {
     font-size: 20px;
@@ -968,7 +977,7 @@ export const VSDisplay = styled.div`
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 5;
-  font-size: 5rem;
+  font-size: 4rem;
   font-weight: 900;
   color: rgba(255, 255, 255, 0.8);
   text-shadow: 
@@ -983,6 +992,6 @@ export const VSDisplay = styled.div`
   }
 
   @media (max-width: 768px) {
-    font-size: 3rem;
+    font-size: 2.5rem;
   }
 `;

@@ -127,8 +127,6 @@ const useBattle = () => {
             toast.error("Failed to next round battle");
             console.log(error.message);
         }
-
-
     }
 
     const recruitEnemyCard = async (enemyCardId: string, cardId: string) => {
@@ -150,9 +148,6 @@ const useBattle = () => {
         }
 
     }
-
-
-
 
     const selectCard = async (cardId: string) => {
         try {
@@ -224,6 +219,19 @@ const useBattle = () => {
         }
     }
 
+    const getBackgroundImg = async (level: number) => {
+        try {
+            const background = await singleBattleProvider.getBackgroundImg(level)
+            console.log("background", background)
+            update({
+                backgroundImg : background.imgUrl
+            })
+        } catch (error : any) {
+            toast.error("Failed to getBackgroundImg");
+            console.log(error.message)
+        }
+    }
+
     const _getBattle = async () => {
         try {
             ActionLoadingTrue();
@@ -260,6 +268,7 @@ const useBattle = () => {
         battle: state.battle,
         judgement: state.judgement,
         approaching: state.approaching,
+        backgroundImg : state.backgroundImg,
 
         getInitBattle,
         summonCard,
@@ -269,7 +278,8 @@ const useBattle = () => {
         sellCard,
         recruitEnemyCard,
         selectCard,
-        deleteBattle
+        deleteBattle,
+        getBackgroundImg
     }
 }
 
