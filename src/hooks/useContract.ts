@@ -28,15 +28,38 @@ const useNFTcard = () => {
                 throw new Error("card is not owned");
             }
             const signature = await contractProvider.getAdminSignature(cardId);
+            console.log(signature)
+            const amount = "0.1"
 
-            const tx = await contract.connect(signer).mintCard(card.id, card.name, signature);
+            const tx = await contract.connect(signer).mintCard(cardId, card.name, signature, { value: ethers.utils.parseEther(amount) });
             await tx.wait();
 
             const battle = await singleBattleProvider.getBattle();
             update({ battle: battle })
+
+            toast.success("mint card success!!!")
         } catch (error: any) {
-            toast.error("Failed to make NFT card");
+            // toast.error("Failed to make NFT card");
+            toast.error(error.message);
             console.log(error.message);
+        }
+    }
+
+    const getAdminReward = async () => {
+        try {
+            if (account.address != process.env.REACT_APP_ADMIN_PUBLIC_KEY) {
+                console.log(account.address, process.env.REACT_APP_ADMIN_PUBLIC_KEY)
+                throw new Error("You are not admin!")
+            }
+
+            const tx = await contract.connect(signer).getAllCost();
+            await tx.wait()
+
+            toast.success("Get All NFTCard Cost!!!")
+
+        } catch (error: any) {
+            toast.error(error.message);
+            console.log(error.message)
         }
     }
 
@@ -49,7 +72,8 @@ const useNFTcard = () => {
             }
             update({ nftCards: result })
         } catch (error: any) {
-            toast.error("Failed to get NFT cards");
+            // toast.error("Failed to get NFT cards");
+            toast.error(error.message)
             console.log(error.message);
         }
 
@@ -59,6 +83,7 @@ const useNFTcard = () => {
         nftCards: state.nftCards,
         makeNFTCard,
         getNFTCards,
+        getAdminReward,
     }
 
 }

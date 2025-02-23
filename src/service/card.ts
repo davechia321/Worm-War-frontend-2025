@@ -3,14 +3,14 @@ import { userProvider } from "./index"
 import { config } from "../config"
 
 const cardProvider = {
-    getCards: async () => {
-        await userProvider.setSignature();
-        const response = await axios.get(`${config.serverUrl}/cards`);
-        if(response.data.status === "failed") {
-            throw new Error(response.data.message);
-        }
-        return response.data.data
-    },
+    // getCards: async () => {
+    //     await userProvider.setSignature();
+    //     const response = await axios.get(`${config.serverUrl}/cards`);
+    //     if(response.data.status === "failed") {
+    //         throw new Error(response.data.message);
+    //     }
+    //     return response.data.data
+    // },
 
 
     getCardImage: async (cardName: string, cardId: string) => {

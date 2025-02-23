@@ -156,7 +156,7 @@ const GamePage: React.FC = () => {
                 <div className="corner bottom-right" />
 
                 <CardContainer>
-                    <BattleCard1 summoning={summoning}>
+                    <BattleCard1 summoning={summoning} isPadding={!!battle?.enemyCard?.imgUrl}>
                         <CardName>
                             <h3>{battle?.enemyCard?.name}</h3>
                         </CardName>

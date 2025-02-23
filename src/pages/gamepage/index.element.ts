@@ -110,11 +110,11 @@ const battleCardBase = css`
   }
 `;
 
-export const GamePageContainer = styled.div<{ backgroundImg? : string}>`
+export const GamePageContainer = styled.div<{ backgroundImg?: string }>`
   position: relative;
   min-height: calc(100vh - 160px);
   margin: 40px 0;
-  background: ${ props => `url(${props.backgroundImg}) no-repeat center center fixed`};
+  background: ${props => `url(${props.backgroundImg}) no-repeat center center fixed`};
   background-size: cover;
   display: flex;
   flex-direction: column;
@@ -341,10 +341,10 @@ export const CardContainer = styled.div`
   }
 `;
 
-export const BattleCard1 = styled.div<{ small?: boolean; summoning?: boolean }>`
+export const BattleCard1 = styled.div<{ small?: boolean; summoning?: boolean; isPadding?: boolean }>`
   ${battleCardBase}
   border-radius: ${props => props.small ? '12px' : '20px'};
-  padding: ${props => props.small ? '0.5rem' : '1rem'};
+    padding: ${props => !!props.isPadding ? '1rem' : '0rem'};
   width: ${props => props.small ? '100px' : '220px'};
   height: ${props => props.small ? '120px' : '270px'};
   

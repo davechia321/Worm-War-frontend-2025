@@ -21,7 +21,8 @@ const useBattle = () => {
             if (_battle.enemyCard.id !== cardId) return;
             update({ battle: { ..._battle, enemyCard: { ..._battle.enemyCard, imgUrl: imgUrl } } });
         } catch (error: any) {
-            toast.error("Failed to get init battle");
+            // toast.error("Failed to get init battle");
+            toast.error(error.message);
             console.log(error.message);
         }
     }
@@ -52,7 +53,8 @@ const useBattle = () => {
             if (battle?.summonedCard && battle?.summonedCard?.id !== cardId) return;
             update({ battle: { ...state.battle, summonedCard: { ...battle.summonedCard, imgUrl: imgUrl } } });
         } catch (error: any) {
-            toast.error("Failed to summon card");
+            // toast.error("Failed to summon card");
+            toast.error(error.message);
             console.log(error.message);
         }
     }
@@ -78,7 +80,8 @@ const useBattle = () => {
             RecruitAvailableFalse();
 
         } catch (error: any) {
-            toast.error("Failed to recruit card");
+            // toast.error("Failed to recruit card");
+            toast.error(error.message);
             console.log(error.message);
         }
 
@@ -95,7 +98,9 @@ const useBattle = () => {
             await singleBattleProvider.sellCard(cardId);
             update({ battle: { ...state.battle, summonedCard: null } });
         } catch (error: any) {
-            toast.error("Failed to sell card");
+            // toast.error("Failed to sell card");
+            toast.error(error.message);
+
             console.log(error.message);
         }
 
@@ -110,7 +115,9 @@ const useBattle = () => {
             ActionLoadingFalse();
             RecruitAvailableFalse();
         } catch (error: any) {
-            toast.error("Failed to try again battle");
+            // toast.error("Failed to try again battle");
+            toast.error(error.message);
+
             console.log(error.message);
         }
 
@@ -124,7 +131,9 @@ const useBattle = () => {
             ActionLoadingFalse();
             RecruitAvailableFalse();
         } catch (error: any) {
-            toast.error("Failed to next round battle");
+            // toast.error("Failed to next round battle");
+            toast.error(error.message);
+
             console.log(error.message);
         }
     }
@@ -143,7 +152,9 @@ const useBattle = () => {
             await singleBattleProvider.recruitEnemyCard(enemyCardId, cardId);
             RecruitAvailableTrue();
         } catch (error: any) {
-            toast.error("Failed to recruit enemy card");
+            // toast.error("Failed to recruit enemy card");
+            toast.error(error.message);
+
             console.log(error.message);
         }
 
@@ -193,7 +204,9 @@ const useBattle = () => {
 
             update({ battle: { ...state.battle, myCards: _battle.myCards, summonedCard: card } });
         } catch (error: any) {
-            toast.error("Failed to select card");
+            // toast.error("Failed to select card");
+            toast.error(error.message);
+
             SummonLoadingFalse();
             console.log(error.message);
         }
@@ -214,7 +227,9 @@ const useBattle = () => {
                 }
             });
         } catch (error: any) {
-            toast.error("Failed to delete battle");
+            // toast.error("Failed to delete battle");
+            toast.error(error.message);
+
             console.log(error.message);
         }
     }
@@ -227,7 +242,9 @@ const useBattle = () => {
                 backgroundImg : background.imgUrl
             })
         } catch (error : any) {
-            toast.error("Failed to getBackgroundImg");
+            // toast.error("Failed to getBackgroundImg");
+            toast.error(error.message);
+
             console.log(error.message)
         }
     }
@@ -258,7 +275,9 @@ const useBattle = () => {
             }
             ActionLoadingFalse();
         } catch (error: any) {
-            toast.error("Failed to get battle");
+            // toast.error("Failed to get battle");
+            toast.error(error.message);
+
             console.log(error.message);
         }
 

@@ -27,7 +27,9 @@ const useUser = () => {
             update({ userInfo: result })
 
         } catch (error: any) {
-            toast.error("Failed to login");
+            // toast.error("Failed to login");
+            toast.error(error.message);
+
             console.log(error.message);
         }
     }
@@ -40,7 +42,9 @@ const useUser = () => {
             const result = await userProvider.getUserInfo();
             update({ userInfo: result })
         } catch (error: any) {
-            toast.error("Failed to get user info");
+            // toast.error("Failed to get user info");
+            toast.error(error.message);
+
             console.log(error.message);
         }
 
@@ -53,7 +57,9 @@ const useUser = () => {
             const result = await userProvider.getInitUserInfo();
             update({ userInfo: result })
         } catch (error: any) {
-            toast.error("Failed to get init user info");
+            // toast.error("Failed to get init user info");
+            toast.error(error.message);
+
             console.log(error.message);
         }
 
@@ -66,7 +72,9 @@ const useUser = () => {
             const result = await userProvider.updateuserInfo(params);
             update({ userInfo: result })
         } catch (error: any) {
-            toast.error("Failed to update user info");
+            // toast.error("Failed to update user info");
+            toast.error(error.message);
+
             console.log(error.message);
         }
     }

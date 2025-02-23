@@ -6,15 +6,16 @@ import { toast } from "react-toastify";
 const useCards = () => {
     const { state, update }: any = useGlobalContext();
 
-    const getCards = async () => {
-        try {
-            const cards = await cardProvider.getCards();
-            update({ cards });
-        } catch (error: any) {
-            toast.error("Failed to get cards");
-            console.log(error.message);
-        }
-    }
+    // const getCards = async () => {
+    //     try {
+    //         const cards = await cardProvider.getCards();
+    //         update({ cards });
+    //     } catch (error: any) {
+    //         // toast.error("Failed to get cards");
+    //         toast.error(error.message);
+    //         console.log(error.message);
+    //     }
+    // }
 
 
 
@@ -25,7 +26,8 @@ const useCards = () => {
             return cardImage;
 
         } catch (error: any) {
-            toast.error("Failed to get card image");
+            // toast.error("Failed to get card image");
+            toast.error(error.message);
             console.log(error.message);
         }
 
@@ -35,7 +37,7 @@ const useCards = () => {
     
     return {
         cards: state.cards,
-        getCards,
+        // getCards,
         getCardImage,
     }
 }

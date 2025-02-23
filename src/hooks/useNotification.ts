@@ -10,7 +10,9 @@ const useNotification = () => {
       const notifications = await notificationProvider.getAllNotifications();
       update({ notifications: notifications })
     } catch (error: any) {
-      toast.error("Failed to get all notification");
+      // toast.error("Failed to get all notification");
+      toast.error(error.message);
+
       console.log(error.message);
     }
 

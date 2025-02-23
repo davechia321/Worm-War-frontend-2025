@@ -14,6 +14,7 @@ import { ConnectButton } from '@rainbow-me/rainbowkit';
 import useUser from '../../../hooks/useUser';
 import { useEthersSigner } from '../../../utils/getSigner';
 import { useSocket } from '../../../hooks/socketServer';
+import useNFTcard from '../../../hooks/useContract';
 
 const HeaderComponent: React.FC = () => {
   const signer = useEthersSigner();
@@ -21,6 +22,7 @@ const HeaderComponent: React.FC = () => {
   const { setSocket } = useSocket();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { getAdminReward } = useNFTcard();
   const navigate = useNavigate();
 
 
@@ -96,19 +98,24 @@ const HeaderComponent: React.FC = () => {
         <Nav isOpen={isOpen}>
 
           {!!isWalletConnected && userInfo?.address && (
-            <Gold>GOLD: {userInfo?.gold}</Gold>
+            <>
+            <NavLinkButton onClick={() => navigate("./contract-panel")}>notification</NavLinkButton>
+              {!!userInfo && userInfo?.address === process.env.REACT_APP_ADMIN_PUBLIC_KEY &&
+                <>
+                <NavLinkButton onClick={() => getAdminReward()}>getAdminReward</NavLinkButton>
+                </>
+              }
+              <Gold>GOLD: {userInfo?.gold}</Gold>
+            </>
           )}
 
           {isWalletConnected ? (
-              <NavLinkButton onClick={disconnect}>Disconnect</NavLinkButton>
+            <NavLinkButton onClick={disconnect}>Disconnect</NavLinkButton>
           ) : (
             <ConnectButton />
           )}
         </Nav>
 
-        {userInfo && userInfo?.address === process.env.ADMIN_PUBLIC_KEY &&
-          <NavLinkButton onClick={() => navigate("./contract-panel")}>notification</NavLinkButton>
-        }
         <Overlay isOpen={isOpen} onClick={closeMenu} />
       </HeaderWrapper>
 
