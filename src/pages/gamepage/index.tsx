@@ -52,6 +52,7 @@ const GamePage: React.FC = () => {
             }
         } else {
             getInitBattle();
+            console.log(battle)
         }
     }, [battle])
 

@@ -38,7 +38,7 @@ const useBattle = () => {
     const summonCard = async () => {
         try {
 
-            if (state.battle.summonedCard && state.battle.summonedCard.name !== "") {
+            if (!!state.battle.summonedCard && !!state.battle.summonedCard.id) {
                 throw new Error("summoned card is not null");
             }
             if (!state.battle.enemyCard || state.battle.enemyCard.name === "") {
@@ -187,7 +187,7 @@ const useBattle = () => {
             if (card.name === "Summon to recruit") {
                 throw new Error("card not found");
             }
-            if (state.battle.summonedCard && state.battle.summonedCard.name !== "") {
+            if (state.battle.summonedCard && !state.battle.summonedCard.name) {
                 throw new Error("summoned card is not null");
             }
             if (!state.battle.enemyCard || state.battle.enemyCard.name === "") {
