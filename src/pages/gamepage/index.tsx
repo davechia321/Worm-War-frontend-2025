@@ -7,6 +7,8 @@ import questionMark from "../../assets/images/question-mark.webp";
 import useLoading from "../../hooks/useLoading";
 import useUser from "../../hooks/useUser";
 import useContract from "../../hooks/useContract";
+import BattleArea from './components/BattleArea';
+import GameFooterArea from './components/GameFooterArea';
 
 const GamePage: React.FC = () => {
 
@@ -155,95 +157,11 @@ const GamePage: React.FC = () => {
                 <div className="corner bottom-left" />
                 <div className="corner bottom-right" />
 
-                <CardContainer>
-                    <BattleCard1 summoning={summoning} isPadding={!!battle?.enemyCard?.imgUrl}>
-                        <CardName>
-                            <h3>{battle?.enemyCard?.name}</h3>
-                        </CardName>
-                        {
-                            judgement?.battleResult !== null && judgement?.battleResult === "true" && (
-                                <h2 style={{
-                                    display: "flex",
-                                    position: "absolute",
-                                    color: "rgba(255, 0, 0, 0.7)",
-                                    fontSize: "112px",
-                                    zIndex: 20,
-                                    inset: 0,
-                                    alignItems: "center",
-                                    justifyContent: "center",
-                                    margin: 0,
-                                    userSelect: "none",
-                                    transform: "translate(0%, 0%)",
-                                }}>
-                                    X
-                                </h2>
-                            )
-                        }
-                        <EnemyCardImage
-                            src={battle?.enemyCard?.imgUrl || questionMark}
-                            alt={"enemy-card"}
-                            isQuestionMark={!battle?.enemyCard?.imgUrl}
-                            isEnemyCard={true}
-                            loser={judgement?.battleResult !== null ? (judgement?.battleResult === "false" ? false : true) : false}
-                        />
-                    </BattleCard1>
-
-                    <VSDisplay />
-
-                    <BattleEffects active={judgement?.battleResult === null}>
-                        {[...Array(12)].map((_, i) => (
-                            <div key={i} className="sparkle" />
-                        ))}
-                    </BattleEffects>
-
-                    <BattleCard2 summoning={summoning} isPadding={!!battle?.summonedCard?.imgUrl}>
-                        <CardName>{battle?.summonedCard?.name || "Summon or choose a creature below"}</CardName>
-                        {
-                            judgement?.battleResult !== null && judgement?.battleResult === "false" && (
-                                <h2 style={{
-                                    position: "absolute",
-                                    color: "rgba(255, 0, 0, 0.7)",
-                                    fontSize: "112px",
-                                    zIndex: 20,
-                                    inset: 0,
-                                    display: "flex",
-                                    alignItems: "center",
-                                    justifyContent: "center",
-                                    margin: 0,
-                                    userSelect: "none",
-                                    transform: "translate(0%, 0%)",
-                                }}>
-                                    X
-                                </h2>
-                            )
-                        }
-                        <SummonedCardImage
-
-                            src={battle?.summonedCard?.imgUrl || questionMark}
-                            alt={"my-card"}
-                            isQuestionMark={!battle?.summonedCard?.imgUrl}
-                            loser={judgement?.battleResult !== null ? (judgement?.battleResult === "false" ? true : false) : false}
-                        />
-                    </BattleCard2>
-
-                </CardContainer>
-                <>
-                    {
-                        judgement !== null && (
-                            judgement.battleResult !== null && (
-                                <>
-                                    {
-                                        judgement.battleResult === "false" ?
-                                            <BattleResultNotification>{battle?.summonedCard?.name} died</BattleResultNotification>
-                                            :
-                                            <BattleResultNotification>{battle?.summonedCard?.name} win</BattleResultNotification>
-                                    }
-                                    <BattleResultReason>{judgement.reason}</BattleResultReason>
-                                </>
-                            )
-                        )
-                    }
-                </>
+                <BattleArea 
+                    battle={battle}
+                    judgement={judgement}
+                    summoning={summoning}
+                />
 
                 <ButtonSection>
                     {recruitId === "summonedCard" ? (
@@ -318,109 +236,22 @@ const GamePage: React.FC = () => {
             </BattleSection>
 
             <GameFooter>
-                <FooterContent>
-                    <CardList
-                        // onWheel={handleWheel}
-                        ref={cardListRef}
-                    >
-                        {
-                            battle?.myCards?.map((card: any) => (
-                                <BattleCard3
-                                    key={card.id}
-                                    small
-                                    active={true}
-                                    style={(!isActionLoading && card?.owner) ? { border: "4px solid green" } : {}}
-                                    isRecruitableCard={recruitId !== null ? true : false}
-                                    onClick={() => select(card?.id)}
-                                    onContextMenu={(e) => {
-                                        e.preventDefault();
-                                        // setRecruitId("enemyCard");
-                                        makeToNFTCard(card?.id);
-                                    }}
-                                >
-                                    <CardImage
-                                        src={card?.imgUrl || questionMark}
-                                        alt={card?.name || "my-card"}
-                                    />
-
-                                    <CardName1>{card?.name}</CardName1>
-                                </BattleCard3>
-                            ))
-                        }
-                    </CardList>
-
-                    <FooterButtonContainer>
-                        {
-                            userInfo && userInfo?.gold < Price ? (
-                                <FooterButtonDisabled disabled>You need more gold than {Price}</FooterButtonDisabled>
-                            ) : (
-                                isActionLoading ? (
-                                    <FooterButtonDisabled>Summon ({Price})</FooterButtonDisabled>
-                                ) : (
-                                    <FooterButton onClick={summon}>Summon ({Price})</FooterButton>
-                                )
-                            )
-                        }
-
-                        {
-                            userInfo && userInfo?.gold < enemyPrice ? (
-                                <FooterButtonDisabled disabled>You need more gold than {enemyPrice}</FooterButtonDisabled>
-                            ) : (
-                                isActionLoading ? (
-                                    <FooterButtonDisabled>Recruit Enemy ({enemyPrice})</FooterButtonDisabled>
-                                ) : (
-                                    recruitId === "enemyCard" ? (
-                                        <FooterButton
-                                            onClick={cancelRecruit}
-                                            style={{
-                                                background: 'linear-gradient(135deg, #ff4757, #ff6b81)',
-                                                boxShadow: '0 4px 15px rgba(255,71,87,0.3)'
-                                            }}
-                                        >
-                                            Cancel Recruit
-                                        </FooterButton>
-                                    ) : (
-                                        <FooterButton
-                                            onClick={() => {
-                                                setRecruitId("enemyCard");
-                                            }}
-                                        >Recruit Enemy ({enemyPrice})</FooterButton>
-                                    )
-                                )
-                            )
-                        }
-                        <FooterButton
-                            onClick={restartBattle}
-                            title="Start a new battle from the beginning"
-                        >
-                            Restart Battle
-                        </FooterButton>
-                    </FooterButtonContainer>
-
-                    <CardList
-                        // onWheel={handleWheel}
-                        ref={cardListRef}
-                    >
-                        {
-                            nftCards?.map((nftCard: any) => (
-                                <BattleCard3
-                                    key={nftCard.id}
-                                    active={nftCard?.energy > 0 ? true : false}
-                                    small
-                                    style={!isActionLoading ? { border: "4px solid green" } : {}}
-                                    isRecruitableCard={recruitId !== null ? true : false}
-                                    onClick={() => select(nftCard?.id)}
-                                >
-                                    <CardImage
-                                        src={nftCard?.imgUrl || questionMark}
-                                        alt={nftCard?.name || "my-nft-card"}
-                                    />
-                                    <CardName1>{nftCard?.name}</CardName1>
-                                </BattleCard3>
-                            ))
-                        }
-                    </CardList>
-                </FooterContent>
+                <GameFooterArea
+                    battle={battle}
+                    nftCards={nftCards}
+                    userInfo={userInfo}
+                    Price={Price}
+                    enemyPrice={enemyPrice}
+                    isActionLoading={isActionLoading}
+                    recruitId={recruitId}
+                    cardListRef={cardListRef}
+                    onSelect={select}
+                    onSummon={summon}
+                    onMakeNFTCard={makeToNFTCard}
+                    onRestart={restartBattle}
+                    onCancelRecruit={cancelRecruit}
+                    setRecruitId={setRecruitId}
+                />
             </GameFooter>
         </GamePageContainer>
     );
