@@ -1,5 +1,5 @@
 import React from 'react';
-import { FooterContent, FooterButtonContainer, CardList, FooterButtonDisabled, FooterButton, BattleCard3, CardImage, CardName1 } from '../index.element';
+import { FooterContent, FooterButtonContainer, CardList, FooterButtonDisabled, FooterButton, BattleCard3, CardImage, CardName1, MintButton } from '../index.element';
 import questionMark from "../../../assets/images/question-mark.webp";
 
 interface GameFooterAreaProps {
@@ -46,16 +46,22 @@ const GameFooterArea: React.FC<GameFooterAreaProps> = ({
             style={(!isActionLoading && card?.owner) ? { border: "4px solid green" } : {}}
             isRecruitableCard={recruitId !== null}
             onClick={() => onSelect(card?.id)}
-            onContextMenu={(e) => {
-              e.preventDefault();
-              onMakeNFTCard(card?.id);
-            }}
           >
             <CardImage
               src={card?.imgUrl || questionMark}
               alt={card?.name || "my-card"}
             />
             <CardName1>{card?.name}</CardName1>
+            {card.isMintable && (
+              <MintButton 
+                onClick={(e) => {
+                  e.stopPropagation(); // Prevent triggering the card's onClick
+                  onMakeNFTCard(card?.id);
+                }}
+              >
+                Mint Card
+              </MintButton>
+            )}
           </BattleCard3>
         ))}
       </CardList>
