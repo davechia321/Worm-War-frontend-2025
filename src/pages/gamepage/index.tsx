@@ -27,7 +27,7 @@ const GamePage: React.FC = () => {
     const { isRecruitAvailable } = useLoading();
     const { userInfo, getUserInfo, getInitUserInfo } = useUser();
     const [recruitId, setRecruitId] = useState<any>(null);
-    const { summoning, isActionLoading, ActionLoadingTrue, ActionLoadingFalse }: any = useLoading();
+    const { summoning, isActionLoading, ActionLoadingTrue, ActionLoadingFalse, isImgGenerate }: any = useLoading();
     const { nftCards, makeNFTCard, getNFTCards }: any = useContract();
     const [level, setLevel] = useState(1)
     
@@ -254,7 +254,7 @@ const GamePage: React.FC = () => {
                         judgement !== null && (
                             judgement.battleResult !== null ? (
                                 judgement.battleResult === "false" ? (
-                                    battle?.summonedCard?.imgUrl === null ? (
+                                    !isImgGenerate ? (
                                         <ActionButton variant="retry-disabled">
                                             Try Again
                                         </ActionButton>
@@ -267,7 +267,7 @@ const GamePage: React.FC = () => {
                                 ) : (
                                     !!isRecruitAvailable ? (
                                         <div className='new-card-button'>
-                                            {battle?.summonedCard?.imgUrl === null ? (
+                                            {!isImgGenerate ? (
                                                 <ActionButton variant="sell-disabled">
                                                     Sell
                                                 </ActionButton>
@@ -276,7 +276,7 @@ const GamePage: React.FC = () => {
                                                     Sell
                                                 </ActionButton>
                                             )}
-                                            {battle?.summonedCard?.imgUrl === null ? (
+                                            {!isImgGenerate ? (
                                                 <ActionButton variant="recruit-disabled">
                                                     Recruit
                                                 </ActionButton>

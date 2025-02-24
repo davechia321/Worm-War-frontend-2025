@@ -35,6 +35,14 @@ const useLoading = () => {
         updateWithFunction((prevState: any) => ({ ...prevState, loading: { ...prevState.loading, isRecruitAvailable: false } }));
     }
 
+    const ImgGenerateTrue = () => {
+        updateWithFunction((prevState: any) => ({ ...prevState, loading: { ...prevState.loading, isImgGenerate: true } }));
+    }
+
+    const ImgGenerateFalse = () => {
+        updateWithFunction((prevState: any) => ({ ...prevState, loading: { ...prevState.loading, isImgGenerate: false } }));
+    }
+
 
     return {
         summoning: stateRef.current.loading.summoning,
@@ -42,6 +50,7 @@ const useLoading = () => {
         isActionLoading: stateRef.current.loading.isActionLoading,
         isSummonLoading: stateRef.current.loading.isSummonLoading,
         isRecruitAvailable: stateRef.current.loading.isRecruitAvailable,
+        isImgGenerate: stateRef.current.loading.isImgGenerate,
 
         PageLoadingTrue,
         PageLoadingFalse,
@@ -51,6 +60,9 @@ const useLoading = () => {
         SummonLoadingFalse,
         RecruitAvailableTrue,
         RecruitAvailableFalse,
+        ImgGenerateTrue,
+        ImgGenerateFalse,
+
     }
 }
 

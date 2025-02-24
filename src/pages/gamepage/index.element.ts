@@ -574,16 +574,16 @@ export const CardName1 = styled.span`
 `;
 
 export const ButtonSection = styled.div`
-  display: flex;
-  // gap: 1.5rem;
-  // margin-top: 0.5rem;
-  z-index: 1;
-  background: rgba(255,255,255,0.05);
-  padding: 1.5rem 2rem;
-  border-radius: 20px;
-  backdrop-filter: blur(10px);
-  flex-wrap: wrap;
-  justify-content: center;
+  // display: flex;
+  // // gap: 1.5rem;
+  // // margin-top: 0.5rem;
+  // z-index: 1;
+  // background: rgba(255,255,255,0.05);
+  // padding: 1.5rem 2rem;
+  // border-radius: 20px;
+  // backdrop-filter: blur(10px);
+  // flex-wrap: wrap;
+  // justify-content: center;
 
   @media (max-width: 768px) {
     gap: 1rem;

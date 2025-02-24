@@ -21,6 +21,7 @@ const INIT_STATE = {
         summoning: false,
         isActionLoading: false,
         isRecruitAvailable: false,
+        isImgGenerate: true,
     },
 
     judgement: {

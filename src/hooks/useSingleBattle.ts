@@ -7,23 +7,29 @@ import useLoading from "./useLoading";
 const useBattle = () => {
     const { state, update }: any = useGlobalContext();
     const { getCardImage } = useCards();
-    const { ActionLoadingTrue, ActionLoadingFalse, RecruitAvailableTrue, RecruitAvailableFalse, SummonLoadingTrue, SummonLoadingFalse } = useLoading();
+    const { ActionLoadingTrue, ActionLoadingFalse, RecruitAvailableTrue, RecruitAvailableFalse, SummonLoadingTrue, SummonLoadingFalse, ImgGenerateFalse, ImgGenerateTrue } = useLoading();
 
     const getInitBattle = async () => {
         try {
+            ImgGenerateFalse();
             const result = await singleBattleProvider.getInitBattle();
             const _battle = result;
             update({ battle: _battle });
             // after get init battle, added imgUrl
-            if (!!_battle.enemyCard.imgUrl) return;
+            if (!!_battle.enemyCard.imgUrl) {
+                ImgGenerateTrue();
+                return;
+            };
             const { imgUrl, cardId } = await getCardImage(_battle.enemyCard.name, _battle.enemyCard.id);
 
             if (_battle.enemyCard.id !== cardId) return;
+            ImgGenerateTrue();
             update({ battle: { ..._battle, enemyCard: { ..._battle.enemyCard, imgUrl: imgUrl } } });
         } catch (error: any) {
             // toast.error("Failed to get init battle");
             toast.error(error.message);
             console.log(error.message);
+            ImgGenerateTrue();
         }
     }
 
@@ -31,12 +37,14 @@ const useBattle = () => {
 
     const summonCard = async () => {
         try {
+
             if (state.battle.summonedCard && state.battle.summonedCard.name !== "") {
                 throw new Error("summoned card is not null");
             }
             if (!state.battle.enemyCard || state.battle.enemyCard.name === "") {
                 throw new Error("enemy card is not exist");
             }
+            ImgGenerateFalse();
             ActionLoadingTrue();
             SummonLoadingTrue();
             const result = await singleBattleProvider.summonCard();
@@ -47,15 +55,20 @@ const useBattle = () => {
 
             RecruitAvailableTrue();
             // after summon card, added imgUrl
-            if (!!battle?.summonedCard?.imgUrl) return;
+            if (!!battle?.summonedCard?.imgUrl) {
+                ImgGenerateTrue();
+                return;
+            };
             const { imgUrl, cardId } = await getCardImage(battle?.summonedCard?.name, battle?.summonedCard?.id);
 
             if (battle?.summonedCard && battle?.summonedCard?.id !== cardId) return;
+            ImgGenerateTrue();
             update({ battle: { ...state.battle, summonedCard: { ...battle.summonedCard, imgUrl: imgUrl } } });
         } catch (error: any) {
             // toast.error("Failed to summon card");
             toast.error(error.message);
             console.log(error.message);
+            ImgGenerateTrue();
         }
     }
 
@@ -259,25 +272,29 @@ const useBattle = () => {
             RecruitAvailableFalse();
 
             if (battle?.enemyCard && !battle?.enemyCard?.imgUrl) {
+                ImgGenerateFalse();
                 const { imgUrl, cardId } = await getCardImage(battle.enemyCard.name, battle.enemyCard.id);
                 if (battle.enemyCard.id == cardId) {
                     battle.enemyCard.imgUrl = imgUrl;
                     update({ battle: { ...battle, enemyCard: { ...battle.enemyCard, imgUrl: imgUrl } } });
                 }
+                ImgGenerateTrue();
             }
 
             if (battle?.summonedCard && !battle?.summonedCard?.imgUrl) {
+                ImgGenerateFalse();
                 const { imgUrl, cardId } = await getCardImage(battle.summonedCard.name, battle.summonedCard.id);
                 if (battle.summonedCard.id == cardId) {
                     battle.summonedCard.imgUrl = imgUrl;
                     update({ battle: { ...battle, summonedCard: { ...battle.summonedCard, imgUrl: imgUrl } } });
                 }
+                ImgGenerateTrue();
             }
             ActionLoadingFalse();
         } catch (error: any) {
             // toast.error("Failed to get battle");
             toast.error(error.message);
-
+            ImgGenerateTrue();
             console.log(error.message);
         }
 
