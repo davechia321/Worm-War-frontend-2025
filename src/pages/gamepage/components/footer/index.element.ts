@@ -19,45 +19,36 @@ const floatAnimation3 = keyframes`
 `;
 
 export const FooterContent = styled.div`
-  max-width: 1400px;
-  height: 100%;
   margin: 0 auto;
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
   padding: 0 1rem;
   position: relative;
-
-  @media (max-width: 768px) {
-    flex-direction: column;
-    justify-content: center;
-    gap: 1rem;
-  }
-
-  @media (max-width: 667px) and (max-height: 375px) {
-    flex-direction: row;
-    padding: 0 0.5rem;
-    gap: 0.5rem;
-  }
+  overflow-y: auto;
+  gap: 1rem;
 `;
 
 export const FooterButtonContainer = styled.div`
   display: flex;
-  // flex-direction: row;
-  justify-content: space-between;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
 
-  @media (max-width: 667px) and (max-height: 375px) {
-    transform: scale(0.8);
-    margin: 0 -10px;  // Compensate for scale reduction
+  @media (max-width: 550px) {
+    flex-direction: column;
+    gap: 0.3rem;
   }
 `;
 
 export const CardList = styled.div`
   display: flex;
   flex-direction: row;
+  justify-content: center;
+  align-items: center;
   gap: 1rem;
   padding: 1rem;
-  max-width: 26%;
+  max-width: 35%;
   width: 26%;
   overflow-x: auto;
   overflow-y: hidden;
@@ -74,50 +65,22 @@ export const CardList = styled.div`
   &::-webkit-scrollbar {
     display: none; /* Chrome, Safari, Opera */
   }
-
-  @media (max-width: 1024px) {
-    max-width: calc(100vw - 200px);
-  }
-
-  @media (max-width: 768px) {
-    max-width: 100%;
-    padding: 0.5rem;
-  }
-
-  @media (max-width: 667px) and (max-height: 375px) {
-    padding: 0.25rem;
-    gap: 0.5rem;
-    max-width: 30%;
-    width: 30%;
-    margin-top: 0.5rem;
-  }
 `;
 
 export const FooterButton = styled.button`
-  max-width: 150px;
-  padding: 0.8rem 1.5rem;
+  padding: 0.5rem 1rem;
+  max-width: 10rem;
   border-radius: 10px;
   background: linear-gradient(135deg, #2ed573, #7bed9f);
   border: 1px solid rgba(255, 255, 255, 0.2);
   color: white;
   font-weight: 600;
+  font-size: calc(10px + 0.3vmin);
   cursor: pointer;
   margin-left: 1rem;
   text-transform: uppercase;
   letter-spacing: 1px;
   box-shadow: 0 4px 15px rgba(46,213,115,0.3);
-
-  @media (max-width: 768px) {
-    padding: 0.6rem 1.2rem;
-    font-size: 0.8rem;
-  }
-
-  @media (max-width: 667px) and (max-height: 375px) {
-    padding: 0.4rem 0.8rem;
-    font-size: 0.6rem;
-    margin-left: 0.5rem;
-    max-width: 120px;
-  }
 
   &:hover {
     opacity: 0.9;
@@ -129,31 +92,20 @@ export const FooterButton = styled.button`
 `;
 
 export const FooterButtonDisabled = styled.button`
-  max-width: 150px;
-  padding: 0.8rem 1.5rem;
+  padding: 0.5rem 1rem;
+  max-width: 10rem;
   border-radius: 10px;
   background: linear-gradient(135deg, #1a472a, #2d5a3f);
   border: 1px solid rgba(255, 255, 255, 0.2);
   color: rgba(255, 255, 255, 0.6);
   font-weight: 600;
+  font-size: calc(10px + 0.3vmin);
   cursor: not-allowed;
   margin-left: 1rem;
   text-transform: uppercase;
   letter-spacing: 1px;
   opacity: 0.7;
   box-shadow: 0 4px 15px rgba(26,71,42,0.3);
-
-  @media (max-width: 768px) {
-    padding: 0.6rem 1.2rem;
-    font-size: 0.8rem;
-  }
-
-  @media (max-width: 667px) and (max-height: 375px) {
-    padding: 0.4rem 0.8rem;
-    font-size: 0.6rem;
-    margin-left: 0.5rem;
-    max-width: 120px;
-  }
 `;
 
 const battleCardBase = css`
@@ -203,23 +155,6 @@ export const BattleCard3 = styled.div<{ small?: boolean; isRecruitActive?: boole
     pointer-events: none;
   `}
 
-  @media (max-width: 1024px) {
-    width: ${props => props.small ? '90px' : '220px'};
-    height: ${props => props.small ? '135px' : '270px'};
-  }
-
-  @media (max-width: 768px) {
-    width: ${props => props.small ? '80px' : '200px'};
-    height: ${props => props.small ? '120px' : '240px'};
-  }
-
-  @media (max-width: 667px) and (max-height: 375px) {
-    min-width: ${props => props.small ? '45px' : '150px'};
-    min-height: ${props => props.small ? '60px' : '200px'};
-    max-width: ${props => props.small ? '45px' : '150px'};
-    max-height: ${props => props.small ? '60px' : '200px'};
-  }
-
   animation: ${props => props.isRecruitableCard
     ? css`${recruitableCardAnimation} 1.5s ease-in-out infinite`
     : css`${floatAnimation3} 3s ease-in-out infinite`
@@ -232,7 +167,7 @@ export const BattleCard3 = styled.div<{ small?: boolean; isRecruitActive?: boole
 
 export const CardImage = styled.img`
   width: 100%;
-  height: 100%;
+  // height: 100%;
   max-height: 75%;
   object-fit: cover;
   border-radius: 12px;
@@ -268,17 +203,11 @@ export const MintButton = styled.button`
     transform: translateX(-50%) scale(0.95);
   }
 
-  @media (max-width: 667px) and (max-height: 375px) {
-    padding: 2px 4px;
-    font-size: 4px;
-    bottom: 2px;
-  }
 `;
 
 export const CardName1 = styled.span`
   color:rgb(255, 238, 238);  // Light purple color
   text-align: center;
-  margin-top: 1rem;
   font-size: 12px;
   text-wrap: nowrap;
   font-family: 'Poppins', sans-serif;
@@ -291,9 +220,4 @@ export const CardName1 = styled.span`
     font-size: 1.4rem;
   }
 
-  @media (max-width: 667px) and (max-height: 375px) {
-    margin-top: 0.25rem;
-    font-size: 4px;
-    display: block;
-  }
 `;

@@ -78,6 +78,10 @@ export const CardContainer = styled.div`
   width: 100%;
   padding: 1.5rem;
 
+  @media (max-width: 550px) {
+    gap: 2rem;
+  }
+
   // Add energy beam effect between cards
   &::before {
     content: '';
@@ -96,41 +100,6 @@ export const CardContainer = styled.div`
     );
     filter: blur(2px);
     opacity: 0.7;
-  }
-
-  @media (max-width: 1024px) {
-    gap: 3rem;
-    padding: 1rem;
-  }
-
-  @media (max-width: 768px) {
-    flex-direction: column;
-    gap: 2rem;
-
-    &::before {
-      width: 4px;
-      height: 60%;
-      background: linear-gradient(
-        180deg,
-        transparent,
-        rgba(255, 215, 0, 0.5),
-        rgba(255, 140, 0, 0.5),
-        transparent
-      );
-    }
-  }
-
-  @media (max-width: 667px) and (max-height: 375px) {
-    gap: 5vw;
-    padding: 2vh;
-    flex-direction: row;
-    align-items: center;
-    height: 90vh;
-    
-    &::before {
-      width: 30%;
-      height: 2px;
-    }
   }
 `;
 
@@ -151,12 +120,12 @@ export const BattleCard1 = styled.div<{ small?: boolean; summoning?: boolean; is
     height: ${props => props.small ? '120px' : '240px'};
   }
 
-  @media (max-width: 667px) and (max-height: 375px) {
-    width: 30vh;
-    height: 35vh;
-    padding: ${props => !!props.isPadding ? '0.5vh' : '0'};
-    border-radius: 10px;
-  }
+  // @media (max-width: 667px) and (max-height: 375px) {
+  //   width: 30vh;
+  //   height: 35vh;
+  //   padding: ${props => !!props.isPadding ? '0.5vh' : '0'};
+  //   border-radius: 10px;
+  // }
 
   ${props => props.summoning && css`
     animation: ${floatAnimation1} 0.2s ease-in-out infinite;
@@ -180,12 +149,12 @@ export const BattleCard2 = styled.div<{ small?: boolean; summoning?: boolean; is
     height: ${props => props.small ? '120px' : '240px'};
   }
 
-  @media (max-width: 667px) and (max-height: 375px) {
-    width: 30vh;
-    height: 35vh;
-    padding: ${props => !!props.isPadding ? '0.5vh' : '0'};
-    border-radius: 10px;
-  }
+  // @media (max-width: 667px) and (max-height: 375px) {
+  //   width: 30vh;
+  //   height: 35vh;
+  //   padding: ${props => !!props.isPadding ? '0.5vh' : '0'};
+  //   border-radius: 10px;
+  // }
 
   ${props => props.summoning && css`
     animation: ${floatAnimation2} 0.2s ease-in-out infinite;
@@ -220,18 +189,11 @@ export const EnemyCardImage = styled(CardImage) <{ isQuestionMark: boolean; isEn
     height: ${props => props.isQuestionMark ? '150px' : '100%'};
   }
 
-  @media (max-width: 768px) {
-    width: ${props => props.isQuestionMark ? 'min(120px, 100%)' : '100%'};
-    height: ${props => props.isQuestionMark ? 'min(120px, 100%)' : '100%'};
-  }
+  // @media (max-width: 768px) {
+  //   width: ${props => props.isQuestionMark ? 'min(120px, 100%)' : '100%'};
+  //   height: ${props => props.isQuestionMark ? 'min(120px, 100%)' : '100%'};
+  // }
 
-  @media (max-width: 667px) and (max-height: 375px) {
-    width: ${props => props.isQuestionMark ? '25vh' : '100%'};
-    height: ${props => props.isQuestionMark ? '25vh' : '100%'};
-    padding: ${props => props.isQuestionMark ? '1vh' : '0'};
-  }
-
-  
   img& {
     transform-origin: center;
     ${props => props.loser && css`
@@ -269,16 +231,16 @@ export const SummonedCardImage = styled(CardImage) <{ isQuestionMark: boolean; i
     height: ${props => props.isQuestionMark ? '150px' : '100%'};
   }
 
-  @media (max-width: 768px) {
-    width: ${props => props.isQuestionMark ? 'min(120px, 100%)' : '100%'};
-    height: ${props => props.isQuestionMark ? 'min(120px, 100%)' : '100%'};
-  }
+  // @media (max-width: 768px) {
+  //   width: ${props => props.isQuestionMark ? 'min(120px, 100%)' : '100%'};
+  //   height: ${props => props.isQuestionMark ? 'min(120px, 100%)' : '100%'};
+  // }
 
-  @media (max-width: 667px) and (max-height: 375px) {
-    width: ${props => props.isQuestionMark ? '25vh' : '100%'};
-    height: ${props => props.isQuestionMark ? '25vh' : '100%'};
-    padding: ${props => props.isQuestionMark ? '1vh' : '0'};
-  }
+  // @media (max-width: 667px) and (max-height: 375px) {
+  //   width: ${props => props.isQuestionMark ? '25vh' : '100%'};
+  //   height: ${props => props.isQuestionMark ? '25vh' : '100%'};
+  //   padding: ${props => props.isQuestionMark ? '1vh' : '0'};
+  // }
 
   
   img& {
@@ -316,16 +278,6 @@ export const CardName = styled.div`
     margin: 0;
     font-size: 16px;
   }
-
-  @media (max-width: 667px) and (max-height: 375px) {
-    margin-top: 0.5vh;
-    font-size: 1.8vh;
-    
-    h3 {
-      font-size: 1.8vh;
-      margin: 0.5vh 0;
-    }
-  }
 `;
 
 export const BattleResultNotification = styled.span`
@@ -341,15 +293,6 @@ export const BattleResultNotification = styled.span`
     0 0 60px rgba(255, 215, 0, 0.2);  // Enhanced glow effect
   font-family: 'Poppins', sans-serif;
   letter-spacing: 1px;
-  
-  @media (max-width: 768px) {
-    font-size: 28px;
-  }
-
-  @media (max-width: 667px) and (max-height: 375px) {
-    font-size: 2.5vh;
-    margin-top: 1vh;
-  }
 `;
 
 export const BattleResultReason = styled.span`
@@ -364,16 +307,6 @@ export const BattleResultReason = styled.span`
   margin-top: 0.1rem;
   display: block;
   width: 50%;
-  
-  @media (max-width: 768px) {
-    font-size: 20px;
-  }
-
-  @media (max-width: 667px) and (max-height: 375px) {
-    font-size: 2vh;
-    width: 80%;
-    margin-top: 0.5vh;
-  }
 `;
 
 export const BattleEffects = styled.div<{ active: boolean }>`
@@ -401,6 +334,11 @@ export const BattleEffects = styled.div<{ active: boolean }>`
     animation: ${battleEffectAnimation} 1.5s ease-in-out infinite;
   }
 
+  
+  @media (max-width: 550px) {
+    display: none;
+  }
+
   // Add sparkles
 `;
 
@@ -424,12 +362,8 @@ export const VSDisplay = styled.div`
     content: 'VS';
   }
 
-  @media (max-width: 768px) {
-    font-size: 2.5rem;
-  }
-
-  @media (max-width: 667px) and (max-height: 375px) {
-    font-size: 4vh;
+  @media (max-width: 550px) {
+    display: none;
   }
 `;
 

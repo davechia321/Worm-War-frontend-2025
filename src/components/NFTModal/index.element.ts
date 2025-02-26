@@ -32,7 +32,7 @@ export const ModalOverlay = styled.div`
   align-items: center;
   z-index: 1000;
   animation: ${fadeIn} 0.4s ease-out;
-  padding: 20px;
+  padding: 1rem;
   overflow-y: auto;
 `;
 
@@ -47,11 +47,6 @@ export const ModalContent = styled.div`
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
   border: 1px solid rgba(255, 255, 255, 0.1);
   margin: auto;
-
-  @media (max-width: 667px) and (max-height: 375px) {
-    padding: 1rem;
-    max-width: 80%;
-  }
 `;
 
 export const NFTImage = styled.img`
@@ -66,11 +61,6 @@ export const NFTImage = styled.img`
   transform: scale(1);
   transition: transform 0.3s ease;
 
-  @media (max-width: 667px) and (max-height: 375px) {
-    margin-bottom: 1rem;
-    max-height: 40vh;
-  }
-
   &:hover {
     transform: scale(1.02);
   }
@@ -81,11 +71,6 @@ export const NFTTitle = styled.h2`
   color: #ffffff;
   margin-bottom: 1rem;
   text-align: center;
-
-  @media (max-width: 667px) and (max-height: 375px) {
-    font-size: 1rem;
-    margin-bottom: 0.5rem;
-  }
 `;
 
 export const NFTDescription = styled.p`
@@ -94,12 +79,6 @@ export const NFTDescription = styled.p`
   line-height: 1.6;
   text-align: center;
   margin-bottom: 1rem;
-
-  @media (max-width: 667px) and (max-height: 375px) {
-    font-size: 0.875rem;
-    line-height: 1.4;
-    margin-bottom: 0.5rem;
-  }
 `;
 
 export const CloseButton = styled.button`
@@ -111,8 +90,8 @@ export const CloseButton = styled.button`
   color: white;
   font-size: 1.5rem;
   cursor: pointer;
-  width: 32px;
-  height: 32px;
+  width: 1.5rem;
+  height: 1.5rem;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -126,13 +105,5 @@ export const CloseButton = styled.button`
 
   &:active {
     transform: scale(0.95);
-  }
-
-  @media (max-width: 667px) and (max-height: 375px) {
-    top: 0.3rem;
-    right: 0.3rem;
-    width: 15px;
-    height: 15px;
-    font-size: 1.25rem;
   }
 `;

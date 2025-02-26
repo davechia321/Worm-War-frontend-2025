@@ -12,12 +12,14 @@ import {
 
 import { ConnectButton } from '@rainbow-me/rainbowkit';
 import useUser from '../../../hooks/useUser';
+import useBattle from '../../../hooks/useSingleBattle';
 import { useEthersSigner } from '../../../utils/getSigner';
 import { useSocket } from '../../../hooks/socketServer';
 import useNFTcard from '../../../hooks/useContract';
 
 const HeaderComponent: React.FC = () => {
   const signer = useEthersSigner();
+  const { battle } = useBattle();
   const { userInfo, login, getUserInfo, walletConnectState, walletDisconnect, isWalletConnected } = useUser();
   const { setSocket } = useSocket();
   const [isOpen, setIsOpen] = useState(false);
@@ -83,12 +85,15 @@ const HeaderComponent: React.FC = () => {
 
   return (
     <>
-      <HeaderWrapper style={{
-        padding: scrolled ? '0.7rem 4rem' : '1rem 4rem',
-        background: scrolled
-          ? 'rgba(13, 12, 34, 0.98)'
-          : 'rgba(13, 12, 34, 0.95)'
-      }}>
+      <HeaderWrapper 
+        scrolled={scrolled}
+        style={{
+          padding: scrolled ? '0.7rem 4rem' : '1rem 4rem',
+          background: scrolled
+            ? 'rgba(13, 12, 34, 0.88)'
+            : 'rgba(13, 12, 34, 0.85)'
+        }}
+      >
         <Logo to="/">Hogwarz</Logo>
         <HamburgerButton onClick={toggleMenu} isOpen={isOpen}>
           <span />
@@ -99,7 +104,7 @@ const HeaderComponent: React.FC = () => {
 
           {!!isWalletConnected && userInfo?.address && (
             <>
-            <NavLinkButton onClick={() => navigate("/game")}>Battle</NavLinkButton>
+            <NavLinkButton onClick={() => navigate("/game")}>Battle&nbsp;{battle?.battleId}</NavLinkButton>
             <NavLinkButton onClick={() => navigate("./contract-panel")}>notification</NavLinkButton>
               {!!userInfo && userInfo?.address === process.env.REACT_APP_ADMIN_PUBLIC_KEY &&
                 <>

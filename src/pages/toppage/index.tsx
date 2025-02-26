@@ -111,14 +111,37 @@ const TopPage: React.FC = () => {
       >
         {
           !!localStorage.getItem("signature") && isWalletConnected ? (
-            (nftCards && nftCards.length > 0) ? nftCards?.map((nft: any, index: any) => (
-                <NFTCard
-                  key={`nft-${index}`}
-                  image={nft?.imgUrl || cardImage}
-                  title={nft?.name || "Unknown"}
-                  description={nft?.description || "Unknown"}
-                  onClick={() => handleCardClick(nft)}
-                />
+            (nftCards && nftCards.length > 0) ? nftCards?.map((nft: any, index: number) => (
+              <>
+              <NFTCard
+                key={`nft-${index}`}
+                image={nft?.imgUrl || cardImage}
+                title={nft?.name || "Unknown"}
+                description={nft?.description || "Unknown"}
+                onClick={() => handleCardClick(nft)}
+              />
+              <NFTCard
+                key={`nft-${index}`}
+                image={nft?.imgUrl || cardImage}
+                title={nft?.name || "Unknown"}
+                description={nft?.description || "Unknown"}
+                onClick={() => handleCardClick(nft)}
+              />
+              <NFTCard
+                key={`nft-${index}`}
+                image={nft?.imgUrl || cardImage}
+                title={nft?.name || "Unknown"}
+                description={nft?.description || "Unknown"}
+                onClick={() => handleCardClick(nft)}
+              />
+              <NFTCard
+                key={`nft-${index}`}
+                image={nft?.imgUrl || cardImage}
+                title={nft?.name || "Unknown"}
+                description={nft?.description || "Unknown"}
+                onClick={() => handleCardClick(nft)}
+              />
+              </>
             )) : <></>
           ) : (
             <div style={{

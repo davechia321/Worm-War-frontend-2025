@@ -31,6 +31,8 @@ const GamePage: React.FC = () => {
     const { summoning, isActionLoading, ActionLoadingTrue, ActionLoadingFalse, isImgGenerate }: any = useLoading();
     const { nftCards, makeNFTCard, getNFTCards }: any = useContract();
     const [level, setLevel] = useState(1)
+    const [isFooterVisible, setIsFooterVisible] = useState(true);
+    const [lastScrollY, setLastScrollY] = useState(0);
     
     // useEffect(() => {
     //     if (!battle) {
@@ -54,6 +56,28 @@ const GamePage: React.FC = () => {
             console.log(battle)
         }
     }, [battle])
+
+    useEffect(() => {
+        const handleScroll = () => {
+            const currentScrollY = window.scrollY-50;
+            
+            if (currentScrollY > lastScrollY) {
+                // Scrolling down
+                setIsFooterVisible(false);
+            } else {
+                // Scrolling up
+                setIsFooterVisible(true);
+            }
+            
+            setLastScrollY(currentScrollY);
+        };
+
+        window.addEventListener('scroll', handleScroll, { passive: true });
+
+        return () => {
+            window.removeEventListener('scroll', handleScroll);
+        };
+    }, [lastScrollY]);
 
     const summon = async () => {
 
@@ -235,7 +259,7 @@ const GamePage: React.FC = () => {
                 </ButtonSection>
             </BattleSection>
 
-            <GameFooter>
+            <GameFooter $isVisible={isFooterVisible}>
                 <GameFooterArea
                     battle={battle}
                     nftCards={nftCards}

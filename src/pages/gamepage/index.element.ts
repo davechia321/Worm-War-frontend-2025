@@ -20,27 +20,38 @@ const vsTextAnimation = keyframes`
 
 export const GamePageContainer = styled.div<{ backgroundImg?: string }>`
   position: relative;
-  min-height: calc(100vh - 160px);
-  margin: 40px 0;
+  min-height: calc(100vh - 10rem);
+  margin: 0;
   background: ${props => `url(${props.backgroundImg}) no-repeat center center fixed`};
   background-size: cover;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  padding: 6rem 1rem;
   overflow-x: hidden;
   overflow-y: auto;
 
-  @media (max-width: 1440px) {
-    padding: 2rem 1rem;
+  @media (max-width: 1000px) {
+    min-height: 100vh;
+    margin: 0;
+    padding: 4rem 0;
+    justify-content: flex-start;
   }
 
-  // @media (max-width: 667px) and (max-height: 375px) {
-  //   min-height: 100vh;
-  //   margin: 0;
-  //   padding: 2vh 2vw;
-  //   justify-content: flex-start;
-  // }
+  @media (max-width: 950px) {
+    min-height: 100vh;
+    margin: 0;
+    padding: 5rem 0;
+    justify-content: flex-start;
+  }
+
+  @media (max-width: 800px) {
+    min-height: 100vh;
+    margin: 0;
+    padding: 6rem 0;
+    justify-content: flex-start;
+  }
 
   &::before {
     content: '';
@@ -62,8 +73,8 @@ export const BattleSection = styled.div`
   align-items: center;
   gap: 1rem;
   width: 95%;
-  max-width: 1200px;
-  min-height: 500px;
+  max-width: 60rem;
+  min-height: 25rem;
   position: relative;
   padding: 3rem 3rem;
   background: rgba(255, 255, 255, 0.02);
@@ -74,54 +85,6 @@ export const BattleSection = styled.div`
     0 0 80px rgba(156, 39, 176, 0.05);
   backdrop-filter: blur(10px);
   animation: ${battleFlashAnimation} 3s ease-in-out infinite;
-
-  @media (max-width: 1024px) {
-    min-height: 450px;
-    padding: 2.5rem 2rem;
-    gap: 2rem;
-  }
-
-  @media (max-width: 768px) {
-    width: 98%;
-    min-height: 400px;
-    padding: 2rem 1.5rem;
-    gap: 1.5rem;
-  }
-
-  // @media (max-width: 667px) and (max-height: 375px) {
-  //   min-height: 55vh;
-  //   max-height: 60vh;
-  //   padding: 1vh 2vw;
-  //   width: calc(100% - 4vw);
-  //   gap: 1vh;
-  //   margin: 1vh auto;
-    
-  //   &::before {  // VS text
-  //     font-size: 12vw;
-  //     opacity: 0.03;
-  //   }
-
-  //   .corner {
-  //     width: 4vw;
-  //     height: 4vw;
-      
-  //     &.top-left, &.top-right {
-  //       top: 1vh;
-  //     }
-      
-  //     &.bottom-left, &.bottom-right {
-  //       bottom: 1vh;
-  //     }
-      
-  //     &.top-left, &.bottom-left {
-  //       left: 1vw;
-  //     }
-      
-  //     &.top-right, &.bottom-right {
-  //       right: 1vw;
-  //     }
-  //   }
-  // }
 
   &::before {
     content: 'VS';
@@ -167,14 +130,14 @@ export const BattleSection = styled.div`
   .corner {
     position: absolute;
     display: none;
-    width: 50px;
-    height: 50px;
+    width: 2.5rem;
+    height: 2.5rem;
     border: 2px solid rgba(255, 255, 255, 0.2);
     transition: all 0.3s ease;
     
     &.top-left {
-      top: 20px;
-      left: 20px;
+      top: 1rem;
+      left: 1rem;
       border-right: none;
       border-bottom: none;
       border-radius: 12px 0 0 0;
@@ -182,8 +145,8 @@ export const BattleSection = styled.div`
     }
     
     &.top-right {
-      top: 20px;
-      right: 20px;
+      top: 1rem;
+      right: 1rem;
       border-left: none;
       border-bottom: none;
       border-radius: 0 12px 0 0;
@@ -191,8 +154,8 @@ export const BattleSection = styled.div`
     }
     
     &.bottom-left {
-      bottom: 20px;
-      left: 20px;
+      bottom: 1rem;
+      left: 1rem;
       border-right: none;
       border-top: none;
       border-radius: 0 0 0 12px;
@@ -200,8 +163,8 @@ export const BattleSection = styled.div`
     }
     
     &.bottom-right {
-      bottom: 20px;
-      right: 20px;
+      bottom: 1rem;
+      right: 1rem;
       border-left: none;
       border-top: none;
       border-radius: 0 0 12px 0;
@@ -256,50 +219,22 @@ export const BattleLevel = styled.div`
     margin: 0;
     font-size: 1.4rem;
   }
-
-  @media (max-width: 667px) and (max-height: 375px) {
-    margin-top: 7vh;
-    font-size: 3vh;
-  }
 `;
 
 
 export const ButtonSection = styled.div`
   display: flex;
-  // // gap: 1.5rem;
-  // // margin-top: 0.5rem;
-  // z-index: 1;
-  // background: rgba(255,255,255,0.05);
-  // padding: 1.5rem 2rem;
-  // border-radius: 20px;
-  // backdrop-filter: blur(10px);
+  z-index: 1;
+  background: rgba(255,255,255,0.05);
+  padding: 1.5rem 2rem;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
   flex-wrap: wrap;
   justify-content: center;
-
-  @media (max-width: 768px) {
-    gap: 1rem;
-    padding: 1rem;
-    width: 100%;
-  }
-
-  @media (max-width: 667px) and (max-height: 375px) {
-    gap: 1vh;
-    padding: 1vh;
-    
-    .new-card-button {
-      gap: 1vw;
-    }
-  }
 
   .new-card-button {
     display: flex;
     gap: 1.5rem;
-
-    @media (max-width: 768px) {
-      gap: 1rem;
-      width: 100%;
-      justify-content: center;
-    }
   }
 `;
 
@@ -312,19 +247,6 @@ export const ActionButton = styled.button<{ variant?: string }>`
   text-transform: uppercase;
   letter-spacing: 1px;
   position: relative;
-  
-  @media (max-width: 768px) {
-    padding: 0.8rem 1.5rem;
-    font-size: 0.9rem;
-    width: ${props => props.variant === 'retry' || props.variant === 'next' ? '100%' : 'auto'};
-  }
-
-  @media (max-width: 667px) and (max-height: 375px) {
-    padding: 1vh 2vw;
-    font-size: 1.8vh;
-    border-radius: 1vh;
-    max-width: 15vw;
-  }
 
   &:hover {
     opacity: 0.9;
@@ -399,31 +321,24 @@ export const ActionButton = styled.button<{ variant?: string }>`
   }}
 `;
 
-export const GameFooter = styled.div`
+export const GameFooter = styled.div<{ $isVisible: boolean }>`
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
   height: 150px;
-
-  @media (max-width: 768px) {
-    height: 120px;
-  }
-
-  @media (max-width: 667px) and (max-height: 375px) {
-    height: 25vh;
-    padding: 1vh 1vw;
-  }
-
   background: linear-gradient(
     to bottom,
     transparent,
     rgba(26, 16, 52, 0.95) 20%
   );
   backdrop-filter: blur(20px);
-  padding: 1.5rem;
+  padding: 1rem;
   border-top: 1px solid rgba(255,255,255,0.1);
-  
+  transition: transform 0.3s ease-in-out;
+  transform: translateY(${props => props.$isVisible ? '0' : '100%'});
+  z-index: 1000;
+
   &::before {
     content: '';
     position: absolute;

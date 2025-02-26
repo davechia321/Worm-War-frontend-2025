@@ -1,8 +1,12 @@
 import styled from 'styled-components';
 import { Link } from 'react-router-dom';
 
-export const HeaderWrapper = styled.header`
-  position: fixed;
+interface HeaderWrapperProps {
+  scrolled?: boolean;
+}
+
+export const HeaderWrapper = styled.header<HeaderWrapperProps>`
+  position: ${({ scrolled }) => scrolled ? 'relative' : 'fixed'};
   top: 0;
   left: 0;
   right: 0;
@@ -10,26 +14,10 @@ export const HeaderWrapper = styled.header`
   justify-content: space-between;
   align-items: center;
   padding: 1rem 4rem;
-  background: rgba(16, 24, 48, 0.95);
+  background: rgba(16, 24, 48, 0.5);
   backdrop-filter: blur(8px);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
   z-index: 1000;
-
-  @media (max-width: 768px) {
-    padding: 1rem 2rem;
-  }
-
-  @media (max-width: 667px) and (max-height: 375px) {
-    // padding: 5px 2rem;
-    // height: 10px;
-    // min-height: 10px;
-  }
-
-  @media (max-width: 896px) and (max-height: 414px) {
-    // padding: 5px 2rem;
-    // height: 10px;
-    // min-height: 10px;
-  }
 `;
 
 export const Logo = styled(Link)`
@@ -38,14 +26,6 @@ export const Logo = styled(Link)`
   color: #ffffff;
   text-decoration: none;
   letter-spacing: 1px;
-
-  @media (max-width: 667px) and (max-height: 375px) {
-    font-size: 1.2rem;
-  }
-
-  @media (max-width: 896px) and (max-height: 414px) {
-    font-size: 1.2rem;
-  }
 `;
 
 export const Nav = styled.nav<{ isOpen: boolean }>`
@@ -53,7 +33,7 @@ export const Nav = styled.nav<{ isOpen: boolean }>`
   gap: 1.5rem;
   align-items: center;
 
-  @media (max-width: 768px) {
+  @media (max-width: 870px) {
     position: fixed;
     top: 0;
     right: 0;
@@ -64,14 +44,6 @@ export const Nav = styled.nav<{ isOpen: boolean }>`
     padding: 5rem 1.5rem;
     transform: translateX(${({ isOpen }) => (isOpen ? '0' : '100%')});
     transition: transform 0.3s ease;
-  }
-
-  @media (max-width: 667px) and (max-height: 375px) {
-    padding-top: 2rem;
-  }
-
-  @media (max-width: 896px) and (max-height: 414px) {
-    padding-top: 2rem;
   }
 `;
 
@@ -90,20 +62,6 @@ export const NavLinkButton = styled.button`
     background: rgba(255, 255, 255, 0.2);
     border-color: rgba(255, 255, 255, 0.3);
   }
-
-  @media (max-width: 768px) {
-    width: 100%;
-  }
-
-  @media (max-width: 667px) and (max-height: 375px) {
-    padding: 0.4rem 1rem;
-    font-size: 0.5rem;
-  }
-
-  @media (max-width: 896px) and (max-height: 414px) {
-    padding: 0.4rem 1rem;
-    font-size: 0.9rem;
-  }
 `;
 
 export const HamburgerButton = styled.button<{ isOpen: boolean }>`
@@ -114,28 +72,10 @@ export const HamburgerButton = styled.button<{ isOpen: boolean }>`
   padding: 0.5rem;
   z-index: 1001;
 
-  @media (max-width: 768px) {
+  @media (max-width: 870px) {
     display: flex;
     flex-direction: column;
     gap: 6px;
-  }
-
-  @media (max-width: 667px) and (max-height: 375px) {
-    padding: 0.3rem;
-    
-    span {
-      width: 20px;
-      height: 1px;
-    }
-  }
-
-  @media (max-width: 896px) and (max-height: 414px) {
-    padding: 0.3rem;
-    
-    span {
-      width: 20px;
-      height: 1px;
-    }
   }
 
   span {
@@ -164,7 +104,7 @@ export const HamburgerButton = styled.button<{ isOpen: boolean }>`
 export const Overlay = styled.div<{ isOpen: boolean }>`
   display: none;
   
-  @media (max-width: 768px) {
+  @media (max-width: 870px) {
     display: block;
     position: fixed;
     top: 0;
@@ -194,28 +134,5 @@ export const Gold = styled.div`
   &::before {
     content: '🪙';
     font-size: 1.2rem;
-  }
-
-  @media (max-width: 768px) {
-    width: 100%;
-    justify-content: center;
-  }
-
-  @media (max-width: 667px) and (max-height: 375px) {
-    padding: 0.4rem 1rem;
-    font-size: 0.9rem;
-
-    &::before {
-      font-size: 1rem;
-    }
-  }
-
-  @media (max-width: 896px) and (max-height: 414px) {
-    padding: 0.4rem 1rem;
-    font-size: 0.9rem;
-
-    &::before {
-      font-size: 1rem;
-    }
   }
 `;

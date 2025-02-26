@@ -11,37 +11,33 @@ const scrollLeft = keyframes`
 
 export const TopPageWrapper = styled.div`
   width: 100%;
-  height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   padding: 2rem;
-  overflow-y: auto;
-
-  @media (max-width: 667px) and (max-height: 375px) {
-    padding: 1rem;
-  }
+  overflow: auto;
 `;
 
 export const NFTCardGrid = styled.div<{ isPaused: boolean; shouldAnimate: boolean }>`
   display: flex;
   gap: 2rem;
   padding: 2rem;
+  width: 90%; // Account for parent padding
   overflow-x: auto;
-  width: 100%;
-  flex-wrap: wrap;
-  justify-content: center;
   align-items: flex-start;
+  justify-content: flex-start;
   flex: 1;
-  max-width: 1600px;
+  height: 45vh;
   margin: 0 auto;
-
-  @media (max-width: 667px) and (max-height: 375px) {
-    padding: 1rem;
-    gap: 1rem;
-    max-width: 100%;
+  scroll-behavior: smooth;
+  
+  /* Ensure cards don't shrink */
+  & > * {
+    flex: 0 0 20rem; // Fixed width of 20rem, no growing or shrinking
   }
+  
+  /* For better touch scrolling on mobile */
+  -webkit-overflow-scrolling: touch;
 
   /* Hide scrollbar but keep functionality */
   &::-webkit-scrollbar {
@@ -55,11 +51,11 @@ export const StartButton = styled.button`
   background: linear-gradient(45deg, #4568ff, #6B8AFF);
   border: none;
   border-radius: 30px;
-  padding: 16px 48px;
+  padding: 1rem 2rem;
   font-size: 1.2rem;
   color: white;
   cursor: pointer;
-  margin-top: 100px;
+  // margin-top: 10vh;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   text-transform: uppercase;
   font-weight: bold;
@@ -73,25 +69,14 @@ export const StartButton = styled.button`
   &:active {
     transform: translateY(0);
   }
-
-  @media (max-width: 667px) and (max-height: 375px) {
-    padding: 10px 32px;
-    font-size: 1rem;
-    margin-top: 10px;
-  }
 `;
 
 export const Title = styled.h1`
   color: white;
   font-size: 2.5rem;
-  margin-bottom: 10px;
+  margin-top: 10vh;
+  margin-bottom: 0.2rem;
   text-align: center;
   font-weight: bold;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-
-  @media (max-width: 667px) and (max-height: 375px) {
-    margin-top: 10vh;
-    font-size: 0.8rem;
-    margin-bottom: 5px;
-  }
 `; 
