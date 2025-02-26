@@ -32,13 +32,13 @@ export const ModalOverlay = styled.div`
   align-items: center;
   z-index: 1000;
   animation: ${fadeIn} 0.4s ease-out;
-  padding: 1rem;
+  padding: 1vh;
   overflow-y: auto;
 `;
 
 export const ModalContent = styled.div`
   background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
-  padding: 3rem;
+  padding: 3vh;
   border-radius: 20px;
   width: auto;
   max-width: 80%;
@@ -56,7 +56,7 @@ export const NFTImage = styled.img`
   max-height: 70vh;
   object-fit: contain;
   border-radius: 15px;
-  margin-bottom: 2rem;
+  margin-bottom: 2vh;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
   transform: scale(1);
   transition: transform 0.3s ease;
@@ -67,31 +67,31 @@ export const NFTImage = styled.img`
 `;
 
 export const NFTTitle = styled.h2`
-  font-size: 2rem;
+  font-size: 2vh;
   color: #ffffff;
-  margin-bottom: 1rem;
+  margin-bottom: 1vh;
   text-align: center;
 `;
 
 export const NFTDescription = styled.p`
   color: #cccccc;
-  font-size: 1.1rem;
+  font-size: 1.1vh;
   line-height: 1.6;
   text-align: center;
-  margin-bottom: 1rem;
+  margin-bottom: 1vh;
 `;
 
 export const CloseButton = styled.button`
   position: absolute;
-  top: 1rem;
-  right: 1rem;
+  top: 1vh;
+  right: 1vh;
   background: none;
   border: none;
   color: white;
-  font-size: 1.5rem;
+  font-size: 1.5vh;
   cursor: pointer;
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 2.5vh;
+  height: 2.5vh;
   border-radius: 50%;
   display: flex;
   align-items: center;

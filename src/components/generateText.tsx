@@ -23,7 +23,7 @@ const Container = styled.div`
   justify-content: center;
   height: 100%;
   width: 200%;
-  gap: 30px;
+  gap: 3vh;
   background: rgba(23, 27, 33, 0.85);
   backdrop-filter: blur(12px);
   position: relative;
@@ -45,8 +45,8 @@ const Container = styled.div`
 
 const LoadingContainer = styled.div`
   position: relative;
-  width: 80px;
-  height: 80px;
+  width: 8vh;
+  height: 8vh;
   animation: ${float} 3s ease-in-out infinite;
 `;
 
@@ -67,18 +67,18 @@ const Circle = styled.div`
   }
 
   &::before {
-    top: 10px;
-    left: 10px;
-    width: 15px;
-    height: 15px;
+    top: 1vh;
+    left: 1vh;
+    width: 1.5vh;
+    height: 1.5vh;
     opacity: 0.8;
   }
 
   &::after {
-    bottom: 15px;
-    right: 15px;
-    width: 10px;
-    height: 10px;
+    bottom: 1vh;
+    right: 1vh;
+    width: 1vh;
+    height: 1vh;
     opacity: 0.6;
   }
 `;
@@ -97,7 +97,7 @@ const InnerCircle = styled.div`
 `;
 
 const Text = styled.div`
-  font-size: 16px;
+  font-size: 1.6vh;
   font-weight: 500;
   color: #4A90E2;
   text-align: center;
@@ -111,11 +111,11 @@ const Text = styled.div`
   &::after {
     content: '';
     position: absolute;
-    bottom: -8px;
+    bottom: -0.8vh;
     left: 50%;
     transform: translateX(-50%);
-    width: 30px;
-    height: 2px;
+    width: 3vh;
+    height: 0.2vh;
     background: #4A90E2;
     border-radius: 2px;
     opacity: 0.6;

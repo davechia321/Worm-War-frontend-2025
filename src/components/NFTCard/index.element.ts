@@ -4,9 +4,9 @@ export const NFTCardWrapper = styled.div`
   background: rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(20px);
   border-radius: 24px;
-  padding: 1rem;
+  padding: 1vh;
   max-width: 20vw;
-  margin: 1rem;
+  margin: 1vh;
   border: 1px solid rgba(255, 255, 255, 0.1);
   transition: all 0.4s ease;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
@@ -38,7 +38,7 @@ export const NFTImage = styled.img`
 
 export const NFTTitle = styled.h3`
   color: #ffffff;
-  font-size: 0.8rem;
+  font-size: 1.5vh;
   margin: 0;
   font-weight: 600;
   text-align: center;
@@ -50,8 +50,8 @@ export const NFTTitle = styled.h3`
 
 export const NFTDescription = styled.p`
   color: rgba(255, 255, 255, 0.8);
-  font-size: 1rem;
+  font-size: 1vh;
   text-align: center;
   line-height: 1.5;
-  margin-top: 0.5rem;
+  margin-top: 0.5vh;
 `; 

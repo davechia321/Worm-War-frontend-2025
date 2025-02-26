@@ -88,12 +88,12 @@ const ContentWrapper = styled.div`
   position: relative;
   z-index: 1;
   text-align: center;
-  padding: 2rem;
+  padding: 2vh;
   animation: ${float} 6s ease-in-out infinite;
 `;
 
 const ErrorCodeText = styled.h1`
-  font-size: 12rem;
+  font-size: 12vh;
   font-weight: 900;
   margin: 0;
   background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
@@ -102,43 +102,43 @@ const ErrorCodeText = styled.h1`
   text-shadow: 2px 2px 30px rgba(255, 107, 107, 0.2);
 
   @media (max-width: 768px) {
-    font-size: 8rem;
+    font-size: 8vh;
   }
 `;
 
 const ErrorTitle = styled.h2`
-  font-size: 2.5rem;
+  font-size: 2.5vh;
   margin: 1rem 0;
   color: #ffffff;
   text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
 `;
 
 const Divider = styled.div`
-  width: 60px;
-  height: 4px;
+  width: 6vh;
+  height: 0.4vh;
   background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
-  margin: 2rem auto;
-  border-radius: 2px;
+  margin: 2vh auto;
+  border-radius: 0.2vh;
 `;
 
 const ErrorDescription = styled.p`
-  font-size: 1.2rem;
+  font-size: 1.2vh;
   color: #e0e0e0;
-  margin-bottom: 2rem;
-  max-width: 500px;
-  margin: 0 auto 2rem;
+  margin-bottom: 2vh;
+  max-width: 50vh;
+  margin: 0 auto 2vh;
 `;
 
 const ButtonGroup = styled.div`
   display: flex;
-  gap: 1rem;
+  gap: 1vh;
   justify-content: center;
-  margin-top: 2rem;
+  margin-top: 2vh;
 `;
 
 const BaseButton = styled.button`
-  padding: 1rem 2rem;
-  font-size: 1.1rem;
+  padding: 1vh 2vh;
+  font-size: 1.1vh;
   font-weight: 600;
   border: none;
   border-radius: 50px;
@@ -146,7 +146,7 @@ const BaseButton = styled.button`
   transition: all 0.3s ease;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.5vh;
   
   &:hover {
     transform: translateY(-3px);
@@ -177,7 +177,7 @@ const RetryButton = styled(BaseButton)`
 `;
 
 const ButtonIcon = styled.span`
-  font-size: 1.2rem;
+  font-size: 1.2vh;
 `;
 
 const Particles = styled.div`
@@ -191,8 +191,8 @@ const Particles = styled.div`
 
 const Particle = styled.div<{ delay: number }>`
   position: absolute;
-  width: 10px;
-  height: 10px;
+  width: 1vh;
+  height: 1vh;
   background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
   border-radius: 50%;
   --translate-x: ${() => Math.random() * 200 - 100}px;

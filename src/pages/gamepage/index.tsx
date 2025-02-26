@@ -259,7 +259,7 @@ const GamePage: React.FC = () => {
                 </ButtonSection>
             </BattleSection>
 
-            <GameFooter $isVisible={isFooterVisible}>
+            <GameFooter>
                 <GameFooterArea
                     battle={battle}
                     nftCards={nftCards}

@@ -7,7 +7,9 @@ import {
   Overlay,
   HamburgerButton,
   Gold,
-  NavLinkButton
+  NavLinkButton,
+  HeaderContent,
+  HeaderTopText
 } from './index.element';
 
 import { ConnectButton } from '@rainbow-me/rainbowkit';
@@ -16,6 +18,7 @@ import useBattle from '../../../hooks/useSingleBattle';
 import { useEthersSigner } from '../../../utils/getSigner';
 import { useSocket } from '../../../hooks/socketServer';
 import useNFTcard from '../../../hooks/useContract';
+import FooterComponent from '../footer';
 
 const HeaderComponent: React.FC = () => {
   const signer = useEthersSigner();
@@ -26,7 +29,7 @@ const HeaderComponent: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const { getAdminReward } = useNFTcard();
   const navigate = useNavigate();
-
+  const [isLogoHovered, setIsLogoHovered] = useState(false);
 
   const toggleMenu = () => {
     setIsOpen(!isOpen);
@@ -84,16 +87,9 @@ const HeaderComponent: React.FC = () => {
   }, []);
 
   return (
-    <>
-      <HeaderWrapper 
-        scrolled={scrolled}
-        style={{
-          padding: scrolled ? '0.7rem 4rem' : '1rem 4rem',
-          background: scrolled
-            ? 'rgba(13, 12, 34, 0.88)'
-            : 'rgba(13, 12, 34, 0.85)'
-        }}
-      >
+    <HeaderWrapper>
+      <HeaderTopText>copyright 2025 Hogwarz Battle. All rights reserved.</HeaderTopText>
+      <HeaderContent>
         <Logo to="/">Hogwarz</Logo>
         <HamburgerButton onClick={toggleMenu} isOpen={isOpen}>
           <span />
@@ -101,31 +97,34 @@ const HeaderComponent: React.FC = () => {
           <span />
         </HamburgerButton>
         <Nav isOpen={isOpen}>
-
           {!!isWalletConnected && userInfo?.address && (
             <>
-            <NavLinkButton onClick={() => navigate("/game")}>Battle&nbsp;{battle?.battleId}</NavLinkButton>
-            <NavLinkButton onClick={() => navigate("./contract-panel")}>notification</NavLinkButton>
-              {!!userInfo && userInfo?.address === process.env.REACT_APP_ADMIN_PUBLIC_KEY &&
-                <>
-                <NavLinkButton onClick={() => getAdminReward()}>getAdminReward</NavLinkButton>
-                </>
-              }
               <Gold>GOLD: {userInfo?.gold}</Gold>
+              <NavLinkButton onClick={() => navigate("/")}>
+                Home
+              </NavLinkButton>
+              <NavLinkButton onClick={() => navigate("/game")}>
+                Battle {battle?.battleId}
+              </NavLinkButton>
+              <NavLinkButton onClick={() => navigate("./contract-panel")}>
+                Notification
+              </NavLinkButton>
+              {userInfo?.address === process.env.REACT_APP_ADMIN_PUBLIC_KEY && (
+                <NavLinkButton onClick={() => getAdminReward()}>
+                  Get Admin Reward
+                </NavLinkButton>
+              )}
             </>
           )}
-
           {isWalletConnected ? (
             <NavLinkButton onClick={disconnect}>Disconnect</NavLinkButton>
           ) : (
             <ConnectButton />
           )}
         </Nav>
-
         <Overlay isOpen={isOpen} onClick={closeMenu} />
-      </HeaderWrapper>
-
-    </>
+      </HeaderContent>
+    </HeaderWrapper>
   );
 };
 

@@ -97,12 +97,44 @@ const TopPage: React.FC = () => {
     };
   }, [handleWheel]);
 
+  useEffect(() => {
+    const createMagicParticle = () => {
+      const particle = document.createElement('div');
+      particle.style.position = 'absolute';
+      particle.style.width = '2px';
+      particle.style.height = '2px';
+      particle.style.background = `rgba(${Math.random() * 255}, ${Math.random() * 255}, 255, 0.7)`;
+      particle.style.borderRadius = '50%';
+      particle.style.pointerEvents = 'none';
+      
+      // Random starting position
+      particle.style.left = Math.random() * 100 + 'vw';
+      particle.style.top = Math.random() * 100 + 'vh';
+      
+      // Add animation
+      particle.animate([
+        { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+        { transform: 'translateY(-100vh) rotate(360deg)', opacity: 0 }
+      ], {
+        duration: Math.random() * 3000 + 2000,
+        easing: 'ease-out'
+      });
+
+      document.querySelector('.TopPageWrapper')?.appendChild(particle);
+      
+      setTimeout(() => particle.remove(), 5000);
+    };
+
+    const interval = setInterval(createMagicParticle, 200);
+    return () => clearInterval(interval);
+  }, []);
+
   if (isPageLoading) {
     return <PageLoading />
   }
 
   return (
-    <TopPageWrapper>
+    <TopPageWrapper className="TopPageWrapper">
       <Title>Your NFT Collection</Title>
       <NFTCardGrid
         ref={gridRef}
@@ -112,51 +144,31 @@ const TopPage: React.FC = () => {
         {
           !!localStorage.getItem("signature") && isWalletConnected ? (
             (nftCards && nftCards.length > 0) ? nftCards?.map((nft: any, index: number) => (
-              <>
-              <NFTCard
-                key={`nft-${index}`}
-                image={nft?.imgUrl || cardImage}
-                title={nft?.name || "Unknown"}
-                description={nft?.description || "Unknown"}
-                onClick={() => handleCardClick(nft)}
-              />
-              <NFTCard
-                key={`nft-${index}`}
-                image={nft?.imgUrl || cardImage}
-                title={nft?.name || "Unknown"}
-                description={nft?.description || "Unknown"}
-                onClick={() => handleCardClick(nft)}
-              />
-              <NFTCard
-                key={`nft-${index}`}
-                image={nft?.imgUrl || cardImage}
-                title={nft?.name || "Unknown"}
-                description={nft?.description || "Unknown"}
-                onClick={() => handleCardClick(nft)}
-              />
-              <NFTCard
-                key={`nft-${index}`}
-                image={nft?.imgUrl || cardImage}
-                title={nft?.name || "Unknown"}
-                description={nft?.description || "Unknown"}
-                onClick={() => handleCardClick(nft)}
-              />
-              </>
+                <NFTCard
+                  key={`nft-${index}`}
+                  image={nft?.imgUrl || cardImage}
+                  title={nft?.name || "Unknown"}
+                  description={nft?.description || "Unknown"}
+                  onClick={() => handleCardClick(nft)}
+                />
             )) : <></>
           ) : (
             <div style={{
               display: 'flex',
               justifyContent: 'center',
               alignItems: 'center',
-              padding: '2rem',
-              backgroundColor: 'rgba(255, 255, 255, 0.1)',
+              textAlign: 'center',
+              padding: '2vh 10vh',
+              height: '40vh',
+              // backgroundColor: 'rgba(255, 255, 255, 0.1)',
               borderRadius: '12px',
             }}>
               <p style={{
                 color: '#fff',
                 fontSize: '0.8rem',
                 fontWeight: 500,
-                textAlign: 'center'
+                textAlign: 'center',
+                margin: 'auto'
               }}>Please connect your wallet to view your NFT collection.</p>
             </div>
           )

@@ -35,10 +35,10 @@ export const FooterButtonContainer = styled.div`
   justify-content: center;
   align-items: center;
 
-  @media (max-width: 550px) {
-    flex-direction: column;
-    gap: 0.3rem;
-  }
+  // @media (max-width: 550px) {
+  //   flex-direction: column;
+  //   gap: 0.3rem;
+  // }
 `;
 
 export const CardList = styled.div`
@@ -46,10 +46,10 @@ export const CardList = styled.div`
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  gap: 1rem;
-  padding: 1rem;
-  max-width: 35%;
-  width: 26%;
+  gap: 1vh;
+  padding: 1vh;
+  max-width: 40vw;
+  width: 26vw;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-behavior: smooth;
@@ -68,16 +68,16 @@ export const CardList = styled.div`
 `;
 
 export const FooterButton = styled.button`
-  padding: 0.5rem 1rem;
+  padding: 1vh 1.5vh;
   max-width: 10rem;
   border-radius: 10px;
   background: linear-gradient(135deg, #2ed573, #7bed9f);
   border: 1px solid rgba(255, 255, 255, 0.2);
   color: white;
   font-weight: 600;
-  font-size: calc(10px + 0.3vmin);
+  font-size: 1.2vh;
   cursor: pointer;
-  margin-left: 1rem;
+  margin-left: 1vh;
   text-transform: uppercase;
   letter-spacing: 1px;
   box-shadow: 0 4px 15px rgba(46,213,115,0.3);
@@ -92,16 +92,16 @@ export const FooterButton = styled.button`
 `;
 
 export const FooterButtonDisabled = styled.button`
-  padding: 0.5rem 1rem;
+  padding: 1vh 1.5vh;
   max-width: 10rem;
   border-radius: 10px;
   background: linear-gradient(135deg, #1a472a, #2d5a3f);
   border: 1px solid rgba(255, 255, 255, 0.2);
   color: rgba(255, 255, 255, 0.6);
   font-weight: 600;
-  font-size: calc(10px + 0.3vmin);
+  font-size: 1.2vh;
   cursor: not-allowed;
-  margin-left: 1rem;
+  margin-left: 1vh;
   text-transform: uppercase;
   letter-spacing: 1px;
   opacity: 0.7;
@@ -139,11 +139,11 @@ export const BattleCard3 = styled.div<{ small?: boolean; isRecruitActive?: boole
   ${battleCardBase}
   border-radius: ${props => props.small ? '12px' : '20px'};
   min-padding: ${props => props.small ? '0.5rem' : '1rem'};
-  min-width: ${props => props.small ? '100px' : '250px'};
-  min-height: ${props => props.small ? '120px' : '300px'};
+  min-width: ${props => props.small ? '10vh' : '25vh'};
+  min-height: ${props => props.small ? '12vh' : '30vh'};
   max-padding: ${props => props.small ? '0.5rem' : '1rem'};
-  max-width: ${props => props.small ? '100px' : '250px'};
-  max-height: ${props => props.small ? '120px' : '300px'};
+  max-width: ${props => props.small ? '10vh' : '25vh'};
+  max-height: ${props => props.small ? '12vh' : '30vh'};
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -181,12 +181,12 @@ export const MintButton = styled.button`
   bottom: 5px;
   left: 50%;
   transform: translateX(-50%);
-  padding: 4px 8px;
+  padding: 0.2vh 0.5vh;
   border-radius: 6px;
   background: linear-gradient(135deg, #2ed573, #7bed9f);
   border: 1px solid rgba(255, 255, 255, 0.2);
   color: white;
-  font-size: 10px;
+  font-size: 1.2vh;
   font-weight: 600;
   cursor: pointer;
   text-transform: uppercase;
@@ -208,7 +208,7 @@ export const MintButton = styled.button`
 export const CardName1 = styled.span`
   color:rgb(255, 238, 238);  // Light purple color
   text-align: center;
-  font-size: 12px;
+  font-size: 1.2vh;
   text-wrap: nowrap;
   font-family: 'Poppins', sans-serif;
   text-shadow: 
@@ -217,7 +217,7 @@ export const CardName1 = styled.span`
   
   h3 {
     margin: 0;
-    font-size: 1.4rem;
+    font-size: 1.4vh;
   }
 
 `;

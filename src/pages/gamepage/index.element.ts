@@ -20,7 +20,7 @@ const vsTextAnimation = keyframes`
 
 export const GamePageContainer = styled.div<{ backgroundImg?: string }>`
   position: relative;
-  min-height: calc(100vh - 10rem);
+  min-height: 90vh;
   margin: 0;
   background: ${props => `url(${props.backgroundImg}) no-repeat center center fixed`};
   background-size: cover;
@@ -28,30 +28,29 @@ export const GamePageContainer = styled.div<{ backgroundImg?: string }>`
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 6rem 1rem;
-  overflow-x: hidden;
-  overflow-y: auto;
+  padding: 6vh 1vh;
+  overflow: hidden;
 
-  @media (max-width: 1000px) {
-    min-height: 100vh;
-    margin: 0;
-    padding: 4rem 0;
-    justify-content: flex-start;
-  }
+  // @media (max-width: 1000px) {
+  //   min-height: 100vh;
+  //   margin: 0;
+  //   padding: 4vh 0;
+  //   justify-content: flex-start;
+  // }
 
-  @media (max-width: 950px) {
-    min-height: 100vh;
-    margin: 0;
-    padding: 5rem 0;
-    justify-content: flex-start;
-  }
+  // @media (max-width: 950px) {
+  //   min-height: 100vh;
+  //   margin: 0;
+  //   padding: 5rem 0;
+  //   justify-content: flex-start;
+  // }
 
-  @media (max-width: 800px) {
-    min-height: 100vh;
-    margin: 0;
-    padding: 6rem 0;
-    justify-content: flex-start;
-  }
+  // @media (max-width: 800px) {
+  //   min-height: 100vh;
+  //   margin: 0;
+  //   padding: 6rem 0;
+  //   justify-content: flex-start;
+  // }
 
   &::before {
     content: '';
@@ -71,12 +70,12 @@ export const BattleSection = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
-  width: 95%;
-  max-width: 60rem;
-  min-height: 25rem;
+  gap: 1vh;
+  width: 60%;
+  max-width: 100vw;
+  min-height: 25vh;
   position: relative;
-  padding: 3rem 3rem;
+  padding: 3vh 3vh;
   background: rgba(255, 255, 255, 0.02);
   border-radius: 30px;
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -92,7 +91,7 @@ export const BattleSection = styled.div`
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    font-size: 8rem;
+    font-size: 8vh;
     font-weight: 900;
     background: linear-gradient(135deg, 
       rgba(255, 255, 255, 0.1),
@@ -207,9 +206,9 @@ export const BattleSection = styled.div`
 export const BattleLevel = styled.div`
   color:rgb(255, 251, 192);  // Light purple color
   text-align: center;
-  margin-top: 1rem;
+  margin-top: 1vh;
   font-weight: 600;
-  font-size: 2rem;
+  font-size: 2vh;
   font-family: 'Poppins', sans-serif;
   text-shadow: 
     0 0 10px rgba(165, 180, 252, 0.5),
@@ -217,7 +216,7 @@ export const BattleLevel = styled.div`
   
   h3 {
     margin: 0;
-    font-size: 1.4rem;
+    font-size: 1.4vh;
   }
 `;
 
@@ -226,8 +225,8 @@ export const ButtonSection = styled.div`
   display: flex;
   z-index: 1;
   background: rgba(255,255,255,0.05);
-  padding: 1.5rem 2rem;
-  border-radius: 20px;
+  padding: 1.5vh 2vh;
+  border-radius: 2vh;
   backdrop-filter: blur(10px);
   flex-wrap: wrap;
   justify-content: center;
@@ -239,10 +238,11 @@ export const ButtonSection = styled.div`
 `;
 
 export const ActionButton = styled.button<{ variant?: string }>`
-  padding: 1rem 2rem;
+  padding: 1vh 2vh;
   border-radius: 12px;
   border: none;
   font-weight: 700;
+  font-size: 1.5vh;
   cursor: pointer;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -321,22 +321,21 @@ export const ActionButton = styled.button<{ variant?: string }>`
   }}
 `;
 
-export const GameFooter = styled.div<{ $isVisible: boolean }>`
+export const GameFooter = styled.div`
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
-  height: 150px;
+  height: 15vh;
   background: linear-gradient(
     to bottom,
     transparent,
     rgba(26, 16, 52, 0.95) 20%
   );
   backdrop-filter: blur(20px);
-  padding: 1rem;
+  padding: 0.5vh;
   border-top: 1px solid rgba(255,255,255,0.1);
   transition: transform 0.3s ease-in-out;
-  transform: translateY(${props => props.$isVisible ? '0' : '100%'});
   z-index: 1000;
 
   &::before {
