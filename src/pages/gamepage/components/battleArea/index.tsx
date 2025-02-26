@@ -1,6 +1,16 @@
-import React from 'react';
-import { BattleCard1, BattleCard2, CardContainer, CardName, EnemyCardImage, SummonedCardImage, BattleResultNotification, BattleResultReason, VSDisplay, BattleEffects } from '../index.element';
-import questionMark from "../../../assets/images/question-mark.webp";
+import { 
+  BattleCard1, 
+  BattleCard2, 
+  CardContainer, 
+  CardName, 
+  EnemyCardImage, 
+  SummonedCardImage, 
+  BattleResultNotification, 
+  BattleResultReason, 
+  VSDisplay, 
+  BattleEffects 
+} from './index.element';
+import questionMark from "../../../../assets/images/question-mark.webp";
 
 interface BattleAreaProps {
   battle: any;
@@ -8,7 +18,7 @@ interface BattleAreaProps {
   summoning: boolean;
 }
 
-const BattleArea: React.FC<BattleAreaProps> = ({ battle, judgement, summoning }) => {
+const BattleArea = ({ battle, judgement, summoning }: any) => {
   return (
     <>
       <CardContainer>
@@ -21,7 +31,7 @@ const BattleArea: React.FC<BattleAreaProps> = ({ battle, judgement, summoning })
               display: "flex",
               position: "absolute",
               color: "rgba(255, 0, 0, 0.7)",
-              fontSize: "112px",
+              fontSize: "min(15vw, 112px)",
               zIndex: 20,
               inset: 0,
               alignItems: "center",
@@ -56,7 +66,7 @@ const BattleArea: React.FC<BattleAreaProps> = ({ battle, judgement, summoning })
             <h2 style={{
               position: "absolute",
               color: "rgba(255, 0, 0, 0.7)",
-              fontSize: "112px",
+              fontSize: "min(15vw, 112px)",
               zIndex: 20,
               inset: 0,
               display: "flex",

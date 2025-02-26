@@ -128,11 +128,10 @@ const TopPage: React.FC = () => {
               padding: '2rem',
               backgroundColor: 'rgba(255, 255, 255, 0.1)',
               borderRadius: '12px',
-              margin: '1rem'
             }}>
               <p style={{
                 color: '#fff',
-                fontSize: '1.2rem',
+                fontSize: '0.8rem',
                 fontWeight: 500,
                 textAlign: 'center'
               }}>Please connect your wallet to view your NFT collection.</p>

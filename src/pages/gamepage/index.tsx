@@ -1,14 +1,13 @@
 import React, { useEffect, useRef, useState } from "react";
-import { BattleCard3, BattleCard2, BattleCard1, BattleLevel, BattleSection, CardContainer, GameFooter, GamePageContainer, CardName, EnemyCardImage, SummonedCardImage, BattleResultNotification, BattleResultReason, ActionButton, FooterContent, FooterButtonContainer, CardList, FooterButtonDisabled, FooterButton, CardImage, CardName1, ButtonSection, RestartButton, BattleEffects, VSDisplay } from "./index.element";
+import { BattleLevel, BattleSection, GameFooter, GamePageContainer, ActionButton, ButtonSection } from "./index.element";
 import useBattle from "../../hooks/useSingleBattle";
 import { useNavigate } from "react-router-dom";
 
-import questionMark from "../../assets/images/question-mark.webp";
 import useLoading from "../../hooks/useLoading";
 import useUser from "../../hooks/useUser";
 import useContract from "../../hooks/useContract";
-import BattleArea from './components/BattleArea';
-import GameFooterArea from './components/GameFooterArea';
+import BattleArea from './components/battleArea';
+import GameFooterArea from './components/footer';
 
 const GamePage: React.FC = () => {
 

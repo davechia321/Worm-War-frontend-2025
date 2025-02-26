@@ -1,6 +1,6 @@
 import React from 'react';
-import { FooterContent, FooterButtonContainer, CardList, FooterButtonDisabled, FooterButton, BattleCard3, CardImage, CardName1, MintButton } from '../index.element';
-import questionMark from "../../../assets/images/question-mark.webp";
+import { FooterContent, FooterButtonContainer, CardList, FooterButtonDisabled, FooterButton, BattleCard3, CardImage, CardName1, MintButton } from './index.element';
+import questionMark from "../../../../assets/images/question-mark.webp";
 
 interface GameFooterAreaProps {
   battle: any;

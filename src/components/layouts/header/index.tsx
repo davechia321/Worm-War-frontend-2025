@@ -99,6 +99,7 @@ const HeaderComponent: React.FC = () => {
 
           {!!isWalletConnected && userInfo?.address && (
             <>
+            <NavLinkButton onClick={() => navigate("/game")}>Battle</NavLinkButton>
             <NavLinkButton onClick={() => navigate("./contract-panel")}>notification</NavLinkButton>
               {!!userInfo && userInfo?.address === process.env.REACT_APP_ADMIN_PUBLIC_KEY &&
                 <>
