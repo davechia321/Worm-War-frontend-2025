@@ -286,7 +286,7 @@ export const VSDisplay = styled.div`
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 5;
-  font-size: 4vh;
+  font-size: 8vh;
   font-weight: 900;
   color: rgba(255, 255, 255, 0.8);
   text-shadow: 

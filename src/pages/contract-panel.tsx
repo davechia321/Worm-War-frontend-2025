@@ -2,8 +2,12 @@ import React, { useEffect } from "react";
 import useNotification from "../hooks/useNotification";
 import styled from "styled-components";
 
+interface RowProps {
+  isHeader?: boolean;
+}
+
 const Container = styled.div`
-  margin-top : 6%;
+  margin-top: 6%;
   background: linear-gradient(145deg, #1e1e1e, #2a2a2a);
   color: #e0e0e0;
   padding: 20px;
@@ -12,56 +16,46 @@ const Container = styled.div`
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 `;
 
-const PanelHeader = styled.div`
-  display: flex;
-  border-bottom: 2px solid #444;
-  padding-bottom: 10px;
-  background: linear-gradient(145deg, #333, #444);
-  border-radius: 8px 8px 0 0;
-`;
-
-const PanelRow = styled.div`
-  display: flex;
-  padding: 12px 0;
+const Row = styled.div<RowProps>`
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
   border-bottom: 1px solid #555;
   transition: background-color 0.3s ease;
 
-  &:nth-child(even) {
-    background-color: #2a2a2a;
-  }
-
   &:hover {
-    background-color: #3a3a3a;
+    background-color: ${props => props.isHeader ? 'transparent' : '#3a3a3a'};
   }
 `;
 
-const PanelCell = styled.div`
-  width: 20%;
+const HeaderRow = styled(Row)`
+  background: linear-gradient(145deg, #333, #444);
+  border-radius: 8px 8px 0 0;
+  margin-bottom: 10px;
+  padding: 15px 12px;
+`;
+
+const Col = styled.div`
   text-align: center;
   padding: 8px;
-  box-sizing: border-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 `;
 
-const HeaderCell = styled(PanelCell)`
+const HeaderCol = styled(Col)`
   font-weight: bold;
-  background: linear-gradient(145deg, #444, #555);
   color: #ffd700;
-  border-radius: 8px 8px 0 0;
+  font-size: 1.1em;
+  text-transform: uppercase;
 `;
 
-const StatusCell = styled(PanelCell)<{ status: string }>`
-  color: ${props => {
-    switch (props.status) {
-      case 'completed':
-        return '#4caf50';
-      case 'pending':
-        return '#ff9800';
-      case 'failed':
-        return '#f44336';
-      default:
-        return '#e0e0e0';
-    }
-  }};
+const ContentWrapper = styled.div`
+  & ${Row}:nth-child(even) {
+    background-color: #2a2a2a;
+  }
 `;
 
 const ContractPanel = () => {
@@ -73,25 +67,23 @@ const ContractPanel = () => {
 
   return (
     <Container>
-      <PanelHeader>
-        <HeaderCell>User</HeaderCell>
-        <HeaderCell>Title</HeaderCell>
-        <HeaderCell>Description</HeaderCell>
-        <HeaderCell>Status</HeaderCell>
-        <HeaderCell>Created</HeaderCell>
-      </PanelHeader>
+      <HeaderRow isHeader>
+        <HeaderCol>User</HeaderCol>
+        <HeaderCol>Title</HeaderCol>
+        <HeaderCol>Description</HeaderCol>
+        <HeaderCol>Created</HeaderCol>
+      </HeaderRow>
 
-      <div>
+      <ContentWrapper>
         {notifications.map((notification: any, index: number) => (
-          <PanelRow key={index}>
-            <PanelCell>{notification?.user}</PanelCell>
-            <PanelCell>{notification?.title}</PanelCell>
-            <PanelCell>{notification?.description}</PanelCell>
-            <StatusCell status={notification?.status}>{notification?.status}</StatusCell>
-            <PanelCell>{notification?.created}</PanelCell>
-          </PanelRow>
+          <Row key={index}>
+            <Col>{notification?.user}</Col>
+            <Col>{notification?.title}</Col>
+            <Col>{notification?.description}</Col>
+            <Col>{notification?.created}</Col>
+          </Row>
         ))}
-      </div>
+      </ContentWrapper>
     </Container>
   );
 };

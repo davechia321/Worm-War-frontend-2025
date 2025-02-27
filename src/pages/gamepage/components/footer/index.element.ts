@@ -63,14 +63,15 @@ export const CardList = styled.div`
 `;
 
 export const FooterButton = styled.button`
-  padding: 1vh 1.5vh;
-  max-width: 10rem;
+  padding: 1.5vh 2vh;
+  height: 8vh;
+  width: 10vw;
   border-radius: 10px;
   background: linear-gradient(135deg, #2ed573, #7bed9f);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(80, 80, 80, 0.2);
   color: white;
   font-weight: 600;
-  font-size: 1.2vh;
+  font-size: clamp(1vh, 1.5vh, 2vh);
   cursor: pointer;
   margin-left: 1vh;
   text-transform: uppercase;
@@ -87,14 +88,16 @@ export const FooterButton = styled.button`
 `;
 
 export const FooterButtonDisabled = styled.button`
-  padding: 1vh 1.5vh;
+  padding: 1.5vh 2vh;
+  height: 8vh;
+  width: 10vw;
   max-width: 10rem;
   border-radius: 10px;
   background: linear-gradient(135deg, #1a472a, #2d5a3f);
   border: 1px solid rgba(255, 255, 255, 0.2);
   color: rgba(255, 255, 255, 0.6);
   font-weight: 600;
-  font-size: 1.2vh;
+  font-size: clamp(1vh, 1.5vh, 2vh);
   cursor: not-allowed;
   margin-left: 1vh;
   text-transform: uppercase;

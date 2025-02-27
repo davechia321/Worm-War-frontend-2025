@@ -185,7 +185,7 @@ export const BattleSection = styled.div`
 export const BattleLevel = styled.div`
   color:rgb(255, 251, 192);  // Light purple color
   text-align: center;
-  margin-top: 1vh;
+  margin-top: 5vh;
   font-weight: 600;
   font-size: 3vh;
   font-family: 'Poppins', sans-serif;
