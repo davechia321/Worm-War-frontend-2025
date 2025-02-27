@@ -169,7 +169,7 @@ const TopPage: React.FC = () => {
             }}>
               <p style={{
                 color: '#fff',
-                fontSize: '0.8rem',
+                fontSize: '1.5vh',
                 fontWeight: 500,
                 textAlign: 'center',
                 margin: 'auto'
