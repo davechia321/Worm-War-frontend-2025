@@ -17,11 +17,11 @@ import useLoading from '../../hooks/useLoading';
 import useUser from '../../hooks/useUser';
 import PageLoading from '../../components/pageLoading';
 import { useGlobalContext } from '../../context';
-
+import { useAccount } from 'wagmi';
 const TopPage: React.FC = () => {
   const navigate = useNavigate();
   const { state }: any = useGlobalContext();
-  const { isWalletConnected } = useUser();
+  const { isConnected } = useAccount();
   const { getInitBattle, battle } = useBattle();
   const { nftCards, getNFTCards } = useContract();
   const { getCardImage } = useCards();
@@ -36,8 +36,8 @@ const TopPage: React.FC = () => {
   const gridRef = useRef<HTMLDivElement>(null);
 
   const handleStart = async () => {
-    if(localStorage.getItem("signature")&&localStorage.getItem("signature")!==""){
-      if(!state.isWalletConnected){
+    if(!!localStorage.getItem("signature")){
+      if(!isConnected){
         alert("Please login again.");
         localStorage.removeItem("signature");
         return;
@@ -47,6 +47,10 @@ const TopPage: React.FC = () => {
         navigate('/game');
         PageLoadingFalse();
       }
+    } else {
+      alert("Please login again.");
+      localStorage.removeItem("signature");
+      return;
     }
   };
 
@@ -59,10 +63,10 @@ const TopPage: React.FC = () => {
   };
 
   useEffect(() => {
-    if(localStorage.getItem("signature") && isWalletConnected) {
+    if(localStorage.getItem("signature") && isConnected) {
       getNFTCards();
     }
-  }, [isWalletConnected]);
+  }, [isConnected]);
 
   useEffect(() => {
     const checkOverflow = () => {
@@ -142,7 +146,7 @@ const TopPage: React.FC = () => {
         shouldAnimate={shouldAnimate}
       >
         {
-          !!localStorage.getItem("signature") && isWalletConnected ? (
+          !!localStorage.getItem("signature") && isConnected ? (
             (nftCards && nftCards.length > 0) ? nftCards?.map((nft: any, index: number) => (
                 <NFTCard
                   key={`nft-${index}`}

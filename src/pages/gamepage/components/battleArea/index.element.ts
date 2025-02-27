@@ -236,7 +236,7 @@ export const BattleResultNotification = styled.span`
 export const BattleResultReason = styled.span`
   color: #e2e8f0;  // Changed to lighter color
   text-align: center;
-  font-size: 1.2vh;  // Increased from 20px
+  font-size: 2vh;  // Increased from 20px
   font-weight: 400;  // Increased from 400
   text-shadow: 
     0 0 15px rgba(226, 232, 240, 0.5),

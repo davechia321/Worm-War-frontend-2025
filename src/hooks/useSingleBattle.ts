@@ -49,6 +49,7 @@ const useBattle = () => {
             SummonLoadingTrue();
             const result = await singleBattleProvider.summonCard();
             const { battle, judgement }: any = result;
+            console.log("battle", battle)
             SummonLoadingFalse();
 
             update({ battle: battle, judgement: judgement });
@@ -180,6 +181,9 @@ const useBattle = () => {
             let card: any;
             if (index === -1) {
                 card = state.nftCards.find((nft: any) => nft.id == cardId);
+                if(card.energy === 0){
+                    throw new Error("energy is not enough");
+                }
             } else {
                 card = _myCards[index];
             }

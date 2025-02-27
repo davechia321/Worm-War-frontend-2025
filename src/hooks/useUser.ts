@@ -1,9 +1,6 @@
-import { provider } from "../blockchain";
-import { ethers } from "ethers";
 import { useGlobalContext } from "../context"
 import { userProvider } from "../service"
 import { useEthersSigner } from "../utils/getSigner"
-import { config } from "../config";
 import { useDisconnect } from "wagmi";
 import { toast } from "react-toastify";
 
@@ -18,7 +15,7 @@ const useUser = () => {
         try {
             const message = "Hello, Welcome to the world!"
             const signature: any = await signer?.signMessage(message)
-
+            console.log(signature);
             if (!signature) {
                 throw new Error("You can't make signature");
             }
@@ -29,7 +26,6 @@ const useUser = () => {
         } catch (error: any) {
             // toast.error("Failed to login");
             toast.error(error.message);
-
             console.log(error.message);
         }
     }
@@ -81,36 +77,20 @@ const useUser = () => {
 
 
 
-    const walletConnectState = async () => {
-        if (!!signer) {
-            update({ isWalletConnected: true })
-        }
-        else {
-            update({ isWalletConnected: false })
-        }
-    }
-
     const walletDisconnect = async () => {
         disconnect();
         localStorage.removeItem("signature");
-        update({ isWalletConnected: false })
     }
-
-
-
-
 
 
     return {
         signature: state.signature,
-        isWalletConnected: state.isWalletConnected,
         userInfo: state.userInfo,
 
         login,
         getUserInfo,
         updateuserInfo,
         getInitUserInfo,
-        walletConnectState,
         walletDisconnect
 
     }

@@ -13,24 +13,56 @@ import {
 } from './index.element';
 
 import { ConnectButton } from '@rainbow-me/rainbowkit';
+import { useAccount, useChainId } from 'wagmi';
+
 import useUser from '../../../hooks/useUser';
 import useBattle from '../../../hooks/useSingleBattle';
 import { useEthersSigner } from '../../../utils/getSigner';
-import { useSocket } from '../../../hooks/socketServer';
 import useNFTcard from '../../../hooks/useContract';
 import FooterComponent from '../footer';
+import { config } from '../../../config';
 
 const HeaderComponent: React.FC = () => {
+  const { isConnected } = useAccount()
   const signer = useEthersSigner();
   const { battle } = useBattle();
-  const { userInfo, login, getUserInfo, walletConnectState, walletDisconnect, isWalletConnected } = useUser();
-  const { setSocket } = useSocket();
+  const { userInfo, login, getUserInfo, walletDisconnect } = useUser();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { getAdminReward } = useNFTcard();
   const navigate = useNavigate();
   const [isLogoHovered, setIsLogoHovered] = useState(false);
+  const chainId = useChainId()
 
+  useEffect(() => {
+    if (chainId !== config.CHAIN_ID && isConnected) {
+      switchNetwork()
+    }
+  }, [chainId, isConnected])
+
+  async function switchNetwork() {
+    if(window.ethereum){
+      try{
+        await window.ethereum.request({
+          method: 'wallet_switchEthereumChain',
+          params: [{ chainId: `0x${config.CHAIN_ID.toString(16)}` }],
+        })
+      } catch (error: any) {
+        if (error.code === 4902) {
+          await window.ethereum.request({
+            method: 'wallet_addEthereumChain',
+            params: [{
+              chainId: `0x${config.CHAIN_ID.toString(16)}`,
+              chainName: 'holesky',
+              nativeCurrency: { name: 'ETH', symbol: 'ETH', decimals: 18 },
+              rpcUrls: ['https://holesky.drpc.org'],
+              blockExplorerUrls: ['https://holesky.etherscan.io'],
+            }]
+          })
+        }
+      }
+    }
+  }
   const toggleMenu = () => {
     setIsOpen(!isOpen);
   };
@@ -65,7 +97,7 @@ const HeaderComponent: React.FC = () => {
   }, [isOpen]);
 
   useEffect(() => {
-    walletConnectState();
+    // walletConnectState();
     if (!!signer) {
       if (!localStorage.getItem("signature")) {
         login();
@@ -97,7 +129,7 @@ const HeaderComponent: React.FC = () => {
           <span />
         </HamburgerButton>
         <Nav isOpen={isOpen}>
-          {!!isWalletConnected && userInfo?.address && (
+          {!!isConnected && userInfo?.address && (
             <>
               <Gold>GOLD: {userInfo?.gold}</Gold>
               <NavLinkButton onClick={() => navigate("/")}>
@@ -116,7 +148,7 @@ const HeaderComponent: React.FC = () => {
               )}
             </>
           )}
-          {isWalletConnected ? (
+          {isConnected ? (
             <NavLinkButton onClick={disconnect}>Disconnect</NavLinkButton>
           ) : (
             <ConnectButton />
