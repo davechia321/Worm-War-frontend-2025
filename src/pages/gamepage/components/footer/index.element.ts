@@ -34,11 +34,6 @@ export const FooterButtonContainer = styled.div`
   flex-direction: row;
   justify-content: center;
   align-items: center;
-
-  // @media (max-width: 550px) {
-  //   flex-direction: column;
-  //   gap: 0.3rem;
-  // }
 `;
 
 export const CardList = styled.div`

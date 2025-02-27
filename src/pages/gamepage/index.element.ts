@@ -30,28 +30,7 @@ export const GamePageContainer = styled.div<{ backgroundImg?: string }>`
   align-items: center;
   padding: 6vh 1vh;
   overflow: hidden;
-
-  // @media (max-width: 1000px) {
-  //   min-height: 100vh;
-  //   margin: 0;
-  //   padding: 4vh 0;
-  //   justify-content: flex-start;
-  // }
-
-  // @media (max-width: 950px) {
-  //   min-height: 100vh;
-  //   margin: 0;
-  //   padding: 5rem 0;
-  //   justify-content: flex-start;
-  // }
-
-  // @media (max-width: 800px) {
-  //   min-height: 100vh;
-  //   margin: 0;
-  //   padding: 6rem 0;
-  //   justify-content: flex-start;
-  // }
-
+  
   &::before {
     content: '';
     position: absolute;
@@ -208,7 +187,7 @@ export const BattleLevel = styled.div`
   text-align: center;
   margin-top: 1vh;
   font-weight: 600;
-  font-size: 2vh;
+  font-size: 3vh;
   font-family: 'Poppins', sans-serif;
   text-shadow: 
     0 0 10px rgba(165, 180, 252, 0.5),

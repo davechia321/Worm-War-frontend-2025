@@ -77,10 +77,6 @@ export const CardContainer = styled.div`
   z-index: 1;
   width: 100%;
 
-  // @media (max-width: 550px) {
-  //   gap: 2rem;
-  // }
-
   // Add energy beam effect between cards
   &::before {
     content: '';
@@ -153,16 +149,6 @@ export const EnemyCardImage = styled(CardImage) <{ isQuestionMark: boolean; isEn
   display: block;
   aspect-ratio: 1;
 
-  // @media (max-width: 1024px) {
-  //   width: ${props => props.isQuestionMark ? '15vw' : '100%'};
-  //   height: ${props => props.isQuestionMark ? '15vh' : '100%'};
-  // }
-
-  // @media (max-width: 768px) {
-  //   width: ${props => props.isQuestionMark ? 'min(120px, 100%)' : '100%'};
-  //   height: ${props => props.isQuestionMark ? 'min(120px, 100%)' : '100%'};
-  // }
-
   img& {
     transform-origin: center;
     ${props => props.loser && css`
@@ -194,23 +180,6 @@ export const SummonedCardImage = styled(CardImage) <{ isQuestionMark: boolean; i
   margin: ${props => props.isQuestionMark ? 'auto' : '0'};
   display: block;
   aspect-ratio: 1;
-
-  // @media (max-width: 1024px) {
-  //   width: ${props => props.isQuestionMark ? '15vw' : '100%'};
-  //   height: ${props => props.isQuestionMark ? '15vh' : '100%'};
-  // }
-
-  // @media (max-width: 768px) {
-  //   width: ${props => props.isQuestionMark ? 'min(120px, 100%)' : '100%'};
-  //   height: ${props => props.isQuestionMark ? 'min(120px, 100%)' : '100%'};
-  // }
-
-  // @media (max-width: 667px) and (max-height: 375px) {
-  //   width: ${props => props.isQuestionMark ? '25vh' : '100%'};
-  //   height: ${props => props.isQuestionMark ? '25vh' : '100%'};
-  //   padding: ${props => props.isQuestionMark ? '1vh' : '0'};
-  // }
-
   
   img& {
     transform-origin: center;
