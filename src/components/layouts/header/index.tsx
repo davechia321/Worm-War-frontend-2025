@@ -21,6 +21,7 @@ import { useEthersSigner } from '../../../utils/getSigner';
 import useNFTcard from '../../../hooks/useContract';
 import FooterComponent from '../footer';
 import { config } from '../../../config';
+import logo from '../../../assets/images/logo.png';
 
 const HeaderComponent: React.FC = () => {
   const { isConnected } = useAccount()
@@ -122,7 +123,9 @@ const HeaderComponent: React.FC = () => {
     <HeaderWrapper>
       <HeaderTopText>copyright 2025 Hogwarz Battle. All rights reserved.</HeaderTopText>
       <HeaderContent>
-        <Logo to="/">Hogwarz</Logo>
+        <Logo to="/">
+          <img src={logo} alt="logo" />
+        </Logo>
         <HamburgerButton onClick={toggleMenu} isOpen={isOpen}>
           <span />
           <span />

@@ -58,7 +58,7 @@ export const NFTCardGrid = styled.div<{ isPaused: boolean; shouldAnimate: boolea
   align-items: flex-start;
   justify-content: center;
   flex: 1;
-  height: 45vh;
+  min-height: 45vh;
   margin: 0 auto;
   scroll-behavior: smooth;
   position: relative;

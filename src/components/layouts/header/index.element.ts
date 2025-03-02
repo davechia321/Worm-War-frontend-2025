@@ -13,11 +13,55 @@ export const HeaderWrapper = styled.header`
   flex-direction: column;
   align-items: center;
   padding: 1vh 4vh;
-  background: rgba(20, 10, 48, 0.95);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(
+    180deg,
+    rgba(20, 10, 48, 0.97) 0%,
+    rgba(15, 7, 35, 0.95) 100%
+  );
+  backdrop-filter: blur(10px);
+  box-shadow: 
+    0 2px 15px rgba(0, 0, 0, 0.4),
+    0 0 40px rgba(20, 10, 48, 0.2),
+    inset 0 1px rgba(255, 255, 255, 0.02);
   z-index: 1000;
-  border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+  border-bottom: 1px solid rgba(255, 215, 0, 0.15);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 215, 0, 0.2),
+      rgba(255, 215, 0, 0.1),
+      transparent
+    );
+    opacity: 0.5;
+    filter: blur(1px);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(
+        circle at 20% 0%,
+        rgba(255, 215, 0, 0.03) 0%,
+        transparent 50%
+      ),
+      radial-gradient(
+        circle at 80% 0%,
+        rgba(255, 215, 0, 0.02) 0%,
+        transparent 50%
+      );
+    pointer-events: none;
+    opacity: 0.8;
+  }
 `;
 
 export const HeaderTopText = styled.h5`
@@ -46,28 +90,17 @@ export const HeaderContent = styled.div`
 `;
 
 export const Logo = styled(Link)`
-  font-size: 5vh;
-  font-weight: 800;
-  font-family: 'Harry Potter', 'Luminari', fantasy;
-  text-decoration: none;
-  position: relative;
-  padding: 0.5vh 2vh;
+  width: 7vh;
+  height: 7vh;
+  object-fit: contain;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
   
   /* Magical gradient text */
-  background: linear-gradient(
-    300deg,
-    #FFD700 0%,    /* Gold */
-    #FF4500 25%,   /* Red-Orange */
-    #9400D3 50%,   /* Purple */
-    #4B0082 75%,   /* Indigo */
-    #FFD700 100%   /* Gold */
-  );
-  background-size: 200% auto;
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  animation: magicShine 6s linear infinite;
-
   /* Magical border */
   &::before {
     content: '';
